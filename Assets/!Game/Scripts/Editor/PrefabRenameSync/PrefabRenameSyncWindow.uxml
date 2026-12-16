@@ -1,0 +1,49 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="project://database/Assets/!Game/Scripts/Editor/Core/EditorToolCommon.uss" />
+  <ui:VisualElement name="rootContainer" class="root">
+    <ui:VisualElement class="header">
+      <ui:VisualElement class="header-titles">
+        <ui:Label text="Prefab Rename Sync" class="header-title" />
+        <ui:Label text="Синхронизация имени префаба во всех сценах и вложенных префабах проекта с сохранением стиля копий (.1, .2)" class="header-subtitle" />
+      </ui:VisualElement>
+      <ui:VisualElement class="tab-bar">
+        <ui:Button name="syncTabButton" text="Синхронизация" class="tab-button tab-button-active" />
+        <ui:Button name="guideTabButton" text="Инструкция" class="tab-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="syncTab" class="tab-content">
+      <ui:VisualElement class="toolbar">
+        <ui:VisualElement class="toolbar-row">
+          <ui:VisualElement name="prefabPickerHost" class="field-compact" />
+          <ui:TextField name="oldNameField" label="Старое имя" class="field-compact" />
+          <ui:Button name="scanButton" text="Найти использования" class="toolbar-button" />
+        </ui:VisualElement>
+        <ui:VisualElement class="toolbar-row">
+          <ui:DropdownField name="watcherModeDropdown" label="Авто-режим" class="dropdown-compact" />
+          <ui:Toggle name="scanAllScenesToggle" text="Все сцены проекта" value="true" class="toggle-compact" />
+          <ui:Toggle name="scanPrefabsToggle" text="Вложенные префабы" value="true" class="toggle-compact" />
+        </ui:VisualElement>
+        <ui:VisualElement class="toolbar-row-last">
+          <ui:Toggle name="normalizeDotToggle" text="Приводить копии к стилю .1 / .2" value="true" class="toggle-compact" />
+          <ui:Toggle name="includeCustomNamesToggle" text="Показывать кастомные имена" value="true" class="toggle-compact" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement class="bulk-bar">
+        <ui:Label name="summaryLabel" text="Выберите префаб или переименуйте любой префаб в Project" class="summary-label" />
+        <ui:VisualElement class="bulk-actions">
+          <ui:Button name="selectAllButton" text="Отметить все" class="toolbar-button" />
+          <ui:Button name="selectNoneButton" text="Снять отметки" class="toolbar-button" />
+          <ui:Button name="applyButton" text="Применить (0)" class="primary-button" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:ScrollView name="proposalsScrollView" class="list-scroll" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="guideTab" class="tab-content hidden">
+      <ui:ScrollView name="guideScrollView" class="list-scroll" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

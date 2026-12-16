@@ -1,0 +1,50 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Style src="project://database/Assets/!Game/Scripts/Editor/Core/EditorToolCommon.uss" />
+  <ui:VisualElement name="rootContainer" class="root">
+    <ui:VisualElement class="header">
+      <ui:VisualElement class="header-titles">
+        <ui:Label text="Asset Folder Organizer &amp; Watcher" class="header-title" />
+        <ui:Label text="Единый стандарт папок: поиск связанных файлов (модель, префаб, материал, текстуры, звук, коллизия) и слежение за переносами" class="header-subtitle" />
+      </ui:VisualElement>
+      <ui:VisualElement class="tab-bar">
+        <ui:Button name="organizerTabButton" text="Распределение" class="tab-button tab-button-active" />
+        <ui:Button name="standardTabButton" text="Стандарт папок" class="tab-button" />
+        <ui:Button name="guideTabButton" text="Инструкция" class="tab-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="organizerTab" class="tab-content">
+      <ui:VisualElement class="toolbar">
+        <ui:VisualElement class="toolbar-row">
+          <uie:ObjectField name="anchorAssetField" label="Эталон" class="field-compact" />
+          <ui:Button name="findRelatedButton" text="Найти связанные" class="toolbar-button" />
+          <ui:Button name="scanDriftButton" text="Найти все расхождения" class="toolbar-button" />
+        </ui:VisualElement>
+        <ui:VisualElement class="toolbar-row-last">
+          <ui:DropdownField name="watcherModeDropdown" label="Слежение" class="dropdown-compact" />
+          <ui:Toggle name="includeTestToggle" text="Учитывать папку Test" class="toggle-compact" />
+          <ui:TextField name="searchField" label="Поиск" class="field-compact" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement class="bulk-bar">
+        <ui:Label name="summaryLabel" text="Выберите файл или нажмите «Найти все расхождения»" class="summary-label" />
+        <ui:VisualElement class="bulk-actions">
+          <ui:Button name="selectAllMoveButton" text="Выбрать все" class="toolbar-button" />
+          <ui:Button name="selectNoneButton" text="Снять выбор" class="toolbar-button" />
+          <ui:Button name="applyMovesButton" text="Переместить выбранные (0)" class="primary-button" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:ScrollView name="proposalsScrollView" class="list-scroll" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="standardTab" class="tab-content hidden">
+      <ui:ScrollView name="standardScrollView" class="list-scroll" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="guideTab" class="tab-content hidden">
+      <ui:ScrollView name="guideScrollView" class="list-scroll" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

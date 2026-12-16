@@ -1,0 +1,45 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="project://database/Assets/!Game/Scripts/Editor/Core/EditorToolCommon.uss" />
+  <ui:VisualElement name="rootContainer" class="root">
+    <ui:VisualElement class="header">
+      <ui:VisualElement class="header-titles">
+        <ui:Label text="Scene Prefab Builder" class="header-title" />
+        <ui:Label text="Поиск всех не-префабных объектов на сцене, форма имени и папки для каждого, сохранение с (0,0,0) и замена копий (.1, .2)" class="header-subtitle" />
+      </ui:VisualElement>
+      <ui:VisualElement class="tab-bar">
+        <ui:Button name="builderTabButton" text="Сборка префабов" class="tab-button tab-button-active" />
+        <ui:Button name="guideTabButton" text="Инструкция" class="tab-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="builderTab" class="tab-content">
+      <ui:VisualElement class="toolbar">
+        <ui:VisualElement class="toolbar-row">
+          <ui:TextField name="searchField" label="Поиск" class="field-compact" />
+          <ui:Button name="scanSceneButton" text="Найти на сцене" class="toolbar-button" />
+        </ui:VisualElement>
+        <ui:VisualElement class="toolbar-row-last">
+          <ui:Toggle name="onlyModelsToggle" text="Только модели (FBX/OBJ)" value="false" class="toggle-compact" />
+          <ui:Toggle name="hideEmptyContainersToggle" text="Скрывать пустые контейнеры" value="false" class="toggle-compact" />
+          <ui:Toggle name="groupDuplicatesToggle" text="Объединять копии (Obj, Obj.1, Obj.2)" value="true" class="toggle-compact" />
+          <ui:Toggle name="overwriteToggle" text="Перезаписывать существующий префаб" value="false" class="toggle-compact" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement class="bulk-bar">
+        <ui:Label name="summaryLabel" text="Нажмите «Найти на сцене»" class="summary-label" />
+        <ui:VisualElement class="bulk-actions">
+          <ui:Button name="selectAllButton" text="Отметить все" class="toolbar-button" />
+          <ui:Button name="selectNoneButton" text="Снять отметки" class="toolbar-button" />
+          <ui:Button name="createAllButton" text="Создать префабы и заменить (0)" class="primary-button" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:ScrollView name="groupsScrollView" class="list-scroll" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="guideTab" class="tab-content hidden">
+      <ui:ScrollView name="guideScrollView" class="list-scroll" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

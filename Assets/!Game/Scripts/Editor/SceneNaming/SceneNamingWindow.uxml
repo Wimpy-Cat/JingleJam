@@ -1,0 +1,46 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="project://database/Assets/!Game/Scripts/Editor/Core/EditorToolCommon.uss" />
+  <ui:VisualElement name="rootContainer" class="root">
+    <ui:VisualElement class="header">
+      <ui:VisualElement class="header-titles">
+        <ui:Label text="Scene Object Naming Checker (snake_case)" class="header-title" />
+        <ui:Label text="Проверка и исправление названий объектов сцены: Canvas, Timeline, Light, Camera, Volume, VFX, Triggers, Groups" class="header-subtitle" />
+      </ui:VisualElement>
+      <ui:VisualElement class="tab-bar">
+        <ui:Button name="checkerTabButton" text="Проверка сцены" class="tab-button tab-button-active" />
+        <ui:Button name="rulesTabButton" text="Инструкция и правила" class="tab-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="checkerTab" class="tab-content">
+      <ui:VisualElement class="toolbar">
+        <ui:VisualElement class="toolbar-row">
+          <ui:TextField name="searchField" label="Поиск" class="field-compact" />
+          <ui:DropdownField name="categoryFilterDropdown" label="Тип" class="dropdown-compact" />
+          <ui:Button name="scanButton" text="Сканировать сцену" class="toolbar-button" />
+        </ui:VisualElement>
+        <ui:VisualElement class="toolbar-row-last">
+          <ui:Toggle name="showValidToggle" text="Показывать корректные" class="toggle-compact" />
+          <ui:Toggle name="skipPrefabChildrenToggle" text="Пропускать внутри префабов" value="true" class="toggle-compact" />
+          <ui:Toggle name="checkGroupsToggle" text="Проверять группы (grp_)" value="true" class="toggle-compact" />
+          <ui:Toggle name="checkPrefabsToggle" text="Проверять префабы (pf_)" value="false" class="toggle-compact" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement class="bulk-bar">
+        <ui:Label name="summaryLabel" text="Нажмите «Сканировать сцену»" class="summary-label" />
+        <ui:VisualElement class="bulk-actions">
+          <ui:Button name="setAllAutoButton" text="Всем: Авто" class="toolbar-button" />
+          <ui:Button name="setAllIgnoreButton" text="Всем: Ничего" class="toolbar-button" />
+          <ui:Button name="applyButton" text="Переименовать выбранные (0)" class="primary-button" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:ScrollView name="issuesScrollView" class="list-scroll" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="rulesTab" class="tab-content hidden">
+      <ui:ScrollView name="rulesScrollView" class="list-scroll" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

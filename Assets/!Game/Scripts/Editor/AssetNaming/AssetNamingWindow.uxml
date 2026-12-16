@@ -1,0 +1,88 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="AssetNamingWindow.uss" />
+  <ui:VisualElement name="rootContainer" class="root">
+    <ui:VisualElement name="headerBar" class="header">
+      <ui:VisualElement class="header-titles">
+        <ui:Label text="Asset Naming Checker (snake_case)" class="header-title" />
+        <ui:Label text="Проверка префиксов и snake_case для ассетов проекта с выбором действия по каждому файлу" class="header-subtitle" />
+      </ui:VisualElement>
+      <ui:VisualElement class="tab-bar">
+        <ui:Button name="checkerTabButton" text="Проверка файлов" class="tab-button tab-button-active" />
+        <ui:Button name="exclusionsTabButton" text="Исключения" class="tab-button" />
+        <ui:Button name="settingsTabButton" text="Настройки" class="tab-button" />
+        <ui:Button name="rulesTabButton" text="Инструкция и правила" class="tab-button" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="checkerTab" class="tab-content">
+      <ui:VisualElement class="toolbar">
+        <ui:VisualElement class="toolbar-row">
+          <ui:TextField name="rootFolderField" label="Папка" value="Assets/!Game" class="folder-field" />
+          <ui:Button name="browseFolderButton" text="Выбрать..." class="toolbar-button" />
+          <ui:Button name="scanButton" text="Сканировать" class="toolbar-button" />
+        </ui:VisualElement>
+        <ui:VisualElement class="toolbar-row-bottom">
+          <ui:TextField name="searchField" label="Поиск" class="search-field" />
+          <ui:DropdownField name="categoryFilterDropdown" label="Тип" class="category-filter" />
+          <ui:Toggle name="showValidToggle" text="Показывать корректные" class="valid-toggle" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement class="bulk-bar">
+        <ui:Label name="summaryLabel" text="Нажмите «Сканировать»" class="summary-label" />
+        <ui:VisualElement class="bulk-actions">
+          <ui:Button name="setAllAutoButton" text="Всем: Авто" class="toolbar-button" />
+          <ui:Button name="setAllIgnoreButton" text="Всем: Ничего" class="toolbar-button" />
+          <ui:Button name="applyButton" text="Применить выбранные (0)" class="primary-button" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:ScrollView name="issuesScrollView" class="list-scroll" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="exclusionsTab" class="tab-content hidden">
+      <ui:VisualElement class="toolbar">
+        <ui:VisualElement class="toolbar-row">
+          <ui:VisualElement name="exclusionObjectPickerHost" class="exclusion-picker-host" />
+          <ui:Button name="addPickedExclusionButton" text="Добавить" class="toolbar-button" />
+        </ui:VisualElement>
+        <ui:VisualElement class="toolbar-row-bottom">
+          <ui:Button name="addExcludedFolderButton" text="+ Папка..." class="toolbar-button" />
+          <ui:Button name="addExcludedAssetButton" text="+ Ассет..." class="toolbar-button" />
+          <ui:Button name="addSelectedExclusionsButton" text="+ Выделенные в Project" class="toolbar-button" />
+          <ui:Button name="clearExclusionsButton" text="Очистить все" class="danger-button" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="exclusionsDropZone" class="drop-zone">
+        <ui:Label name="exclusionsDropHint" text="Перетащите сюда папки или ассеты из окна Project, чтобы исключить их из проверки" class="drop-zone-label" />
+      </ui:VisualElement>
+
+      <ui:VisualElement class="bulk-bar">
+        <ui:Label name="exclusionsSummaryLabel" text="Исключений нет" class="summary-label" />
+        <ui:Label text="ProjectSettings/AssetNamingExclusions.json" class="exclusion-storage-hint" />
+      </ui:VisualElement>
+
+      <ui:ScrollView name="exclusionsScrollView" class="list-scroll" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="settingsTab" class="tab-content hidden">
+      <ui:ScrollView class="rules-scroll">
+        <ui:VisualElement class="rules-section">
+          <ui:Label text="Правила именования текстур (t_)" class="section-title" />
+          <ui:Toggle name="ignoreTextureChannelSuffixToggle" text="Не требовать суффикс типа текстуры (_bc, _n, _ms и т.д.)" class="settings-toggle" />
+          <ui:Label name="textureSuffixSettingHint" text="" class="settings-hint" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="bulk-bar">
+          <ui:Label text="ProjectSettings/AssetNamingSettings.json" class="exclusion-storage-hint" />
+          <ui:Button name="resetSettingsButton" text="Сбросить по умолчанию" class="toolbar-button" />
+        </ui:VisualElement>
+      </ui:ScrollView>
+    </ui:VisualElement>
+
+    <ui:VisualElement name="rulesTab" class="tab-content hidden">
+      <ui:ScrollView name="rulesScrollView" class="rules-scroll" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
