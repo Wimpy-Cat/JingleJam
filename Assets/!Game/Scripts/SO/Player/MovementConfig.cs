@@ -1,0 +1,99 @@
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "data_movement_config", menuName = "Data/Player/MovementConfig")]
+public class MovementConfig : ScriptableObject
+{
+    [Header("Run & Inertia (Default Surface)")]
+    [SerializeField] private float _runSpeed = 15f;
+    [SerializeField] private float _defaultGrundAcceleration = 85f;
+    [SerializeField] private float _defaultGroundDeceleration = 55f;
+    [SerializeField] private float _defaultSlideDeceleration = 9f;
+    [SerializeField] private SurfaceInertiaProfile[] _surfaceProfiles;
+
+    [Header("Air & Bunnyhop")]
+    [SerializeField] private float _airAcceleration = 28f;
+    [SerializeField] private float _airSpeedCap = 15f;
+    [SerializeField] private float _bhopSpeedGain = 1.8f;
+    [SerializeField] private float _bhopWindowTime = 0.12f;
+    [SerializeField] private float _maxHorizontalSpeed = 32f;
+
+    [Header("Jump & Gravity")]
+    [SerializeField] private float _jumpForce = 11.5f;
+    [SerializeField] private float _gravity = 30f;
+    [SerializeField] private float _coyoteTime = 0.12f;
+    [SerializeField] private float _jumpBufferTime = 0.14f;
+    [SerializeField] private float _groundedDownForce = -2f;
+
+    [Header("Slide")]
+    [SerializeField] private float _slideInitialSpeed = 22f;
+    [SerializeField] private float _slideMinSpeed = 6f;
+    [SerializeField] private float _slideSteerControl = 12f;
+    [SerializeField] private float _standingHeight = 2f;
+    [SerializeField] private float _slideHeight = 1f;
+    [SerializeField] private float _heightTransitionSpeed = 18f;
+    [SerializeField] private LayerMask _ceilingMask = ~0;
+
+    [Header("Camera")]
+    [SerializeField] private float _lookSensitivity = 0.15f;
+    [SerializeField] private float _maxPitchAngle = 89f;
+    [SerializeField] private float _standingCameraY = 0.75f;
+    [SerializeField] private float _slideCameraY = 0.15f;
+    [SerializeField] private float _strafeTiltAngle = 2f;
+    [SerializeField] private float _slideTiltAngle = 4f;
+    [SerializeField] private float _tiltSpeed = 12f;
+    [SerializeField] private float _baseFov = 95f;
+    [SerializeField] private float _maxSpeedFovBonus = 15f;
+    [SerializeField] private float _fovLerpSpeed = 10f;
+
+    public float RunSpees => _runSpeed;
+    public float AirAcceleration => _airAcceleration;
+    public float AirSpeedCap => _airSpeedCap;
+    public float BhopSpeedGain => _bhopSpeedGain;
+    public float BhopWindowTime => _bhopWindowTime;
+    public float MaxHorizontalSpeed => _maxHorizontalSpeed;
+    public float JumpForce => _jumpForce;
+    public float Gravity => _gravity;
+    public float CoyoteTime => _coyoteTime;
+    public float JumpBufferTime => _jumpBufferTime;
+    public float GroundedDownForce => _groundedDownForce;
+    public float SlideInitialSpeed => _slideInitialSpeed;
+    public float SlideMinSpeed => _slideMinSpeed;
+    public float SlideSteerControl => _slideSteerControl;
+    public float StandingHeight => _standingHeight;
+    public float SlideHeight => _slideHeight;
+    public float HeightTransitionSpeed => _heightTransitionSpeed;
+    public LayerMask CeilingMask => _ceilingMask;
+    public float LookSensitivity => _lookSensitivity;
+    public float MaxPitchAngle => _maxPitchAngle;
+    public float StandingCameraY => _standingCameraY;
+    public float SlideCameraY => _slideCameraY;
+    public float StrafeTiltAngle => _strafeTiltAngle;
+    public float SlideTiltAngle => _strafeTiltAngle;
+    public float TiltSpeed => _tiltSpeed;
+    public float BaseFov => _baseFov;
+    public float MaxSpeedFovBonus => _maxSpeedFovBonus;
+    public float FovLerpSpeed => _fovLerpSpeed;
+
+    public void GetSurfaceInertia(
+        PhysicsMaterial material,
+        out float acceleration,
+        out float deceleration,
+        out float slideDeceleration,
+        out float maxSpeedMultiplier)
+    {
+        for (int i = 0; i < _surfaceProfiles.Length; i++)
+        {
+            SurfaceInertiaProfile profile = _surfaceProfiles[i];
+            acceleration = profile.GroundAcceleration;
+            deceleration = profile.GroundDeceleration;
+            slideDeceleration = profile.SlideDeceleration;
+            maxSpeedMultiplier = profile.MaxSpeedMultiplier;
+            return;
+        }
+
+        acceleration = _defaultGroundAcceleration;
+        deceleration = _defaultGroundDeceleration;
+        slideDeceleration = _defaultSlideDeceleration;
+        maxSpeedMultiplier = 1f;
+    }
+}
