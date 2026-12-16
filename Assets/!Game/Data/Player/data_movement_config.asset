@@ -36,7 +36,7 @@ MonoBehaviour:
   _heightTransitionSpeed: 18
   _ceilingMask:
     serializedVersion: 2
-    m_Bits: 4294967231
+    m_Bits: 55
   _lookSensitivity: 0.15
   _maxPitchAngle: 89
   _standingCameraY: 1.65

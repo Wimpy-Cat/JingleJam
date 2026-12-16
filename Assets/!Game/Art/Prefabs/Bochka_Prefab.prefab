@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a9c4460f1e6c4944da1b7b183dc62f64, type: 2}
     - target: {fileID: 919132149155446097, guid: cdfa400039ff82b4da70bf41ea9b7467, type: 3}
       propertyPath: m_Name
-      value: Bochka_Model
+      value: Bochka_Prefab
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
