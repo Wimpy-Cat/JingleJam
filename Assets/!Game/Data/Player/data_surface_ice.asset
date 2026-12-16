@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd42aaea2cef0f144a22f5a04fe0a061, type: 3}
+  m_Name: data_surface_ice
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceInertiaProfile
+  _physicsMaterial: {fileID: 13400000, guid: 8bac45e88c295aa4cb20cbadc90ab590, type: 2}
+  _groundAcceleration: 25
+  _groundDeceleration: 6
+  _slideDeceleration: 1.5
+  _maxSpeedMultiplier: 1.15

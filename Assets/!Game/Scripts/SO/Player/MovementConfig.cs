@@ -5,7 +5,7 @@ public class MovementConfig : ScriptableObject
 {
     [Header("Run & Inertia (Default Surface)")]
     [SerializeField] private float _runSpeed = 15f;
-    [SerializeField] private float _defaultGrundAcceleration = 85f;
+    [SerializeField] private float _defaultGroundAcceleration = 85f;
     [SerializeField] private float _defaultGroundDeceleration = 55f;
     [SerializeField] private float _defaultSlideDeceleration = 9f;
     [SerializeField] private SurfaceInertiaProfile[] _surfaceProfiles;
@@ -36,8 +36,8 @@ public class MovementConfig : ScriptableObject
     [Header("Camera")]
     [SerializeField] private float _lookSensitivity = 0.15f;
     [SerializeField] private float _maxPitchAngle = 89f;
-    [SerializeField] private float _standingCameraY = 0.75f;
-    [SerializeField] private float _slideCameraY = 0.15f;
+    [SerializeField] private float _standingCameraY = 1.65f;
+    [SerializeField] private float _slideCameraY = 0.75f;
     [SerializeField] private float _strafeTiltAngle = 2f;
     [SerializeField] private float _slideTiltAngle = 4f;
     [SerializeField] private float _tiltSpeed = 12f;
@@ -45,7 +45,7 @@ public class MovementConfig : ScriptableObject
     [SerializeField] private float _maxSpeedFovBonus = 15f;
     [SerializeField] private float _fovLerpSpeed = 10f;
 
-    public float RunSpees => _runSpeed;
+    public float RunSpeed => _runSpeed;
     public float AirAcceleration => _airAcceleration;
     public float AirSpeedCap => _airSpeedCap;
     public float BhopSpeedGain => _bhopSpeedGain;
@@ -68,7 +68,7 @@ public class MovementConfig : ScriptableObject
     public float StandingCameraY => _standingCameraY;
     public float SlideCameraY => _slideCameraY;
     public float StrafeTiltAngle => _strafeTiltAngle;
-    public float SlideTiltAngle => _strafeTiltAngle;
+    public float SlideTiltAngle => _slideTiltAngle;
     public float TiltSpeed => _tiltSpeed;
     public float BaseFov => _baseFov;
     public float MaxSpeedFovBonus => _maxSpeedFovBonus;
@@ -81,14 +81,20 @@ public class MovementConfig : ScriptableObject
         out float slideDeceleration,
         out float maxSpeedMultiplier)
     {
-        for (int i = 0; i < _surfaceProfiles.Length; i++)
+        if (material != null)
         {
-            SurfaceInertiaProfile profile = _surfaceProfiles[i];
-            acceleration = profile.GroundAcceleration;
-            deceleration = profile.GroundDeceleration;
-            slideDeceleration = profile.SlideDeceleration;
-            maxSpeedMultiplier = profile.MaxSpeedMultiplier;
-            return;
+            for (int i = 0; i < _surfaceProfiles.Length; i++)
+            {
+                SurfaceInertiaProfile profile = _surfaceProfiles[i];
+                if (profile.PhysicsMaterial == material)
+                {
+                    acceleration = profile.GroundAcceleration;
+                    deceleration = profile.GroundDeceleration;
+                    slideDeceleration = profile.SlideDeceleration;
+                    maxSpeedMultiplier = profile.MaxSpeedMultiplier;
+                    return;
+                }
+            }
         }
 
         acceleration = _defaultGroundAcceleration;

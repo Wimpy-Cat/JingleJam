@@ -1,5 +1,4 @@
-using UnityEngine;
-using UnityEngine.Rendering;
+ï»¿using UnityEngine;
 
 [CreateAssetMenu(fileName = "data_surface_inertia_profile", menuName = "Data/Player/Surface Inertia Profile")]
 public class SurfaceInertiaProfile : ScriptableObject
@@ -7,19 +6,19 @@ public class SurfaceInertiaProfile : ScriptableObject
     [Header("Surface Link")]
     [SerializeField] private PhysicsMaterial _physicsMaterial;
 
-    [Header("Interia Multipliers / Values")]
-    [Tooltip("Óñîðêíåè íà ýòîé ïîâåðõíîñòè (åä/ñ^2). Ìåíüøå = áîëåå âÿçêèé èëè ñêîëüçêèé ðàçãîí.")]
+    [Header("Inertia Multipliers / Values")]
+    [Tooltip("Ð£ÑÐºÐ¾Ñ€ÐµÐ½Ð¸Ðµ Ð½Ð° ÑÑ‚Ð¾Ð¹ Ð¿Ð¾Ð²ÐµÑ€Ñ…Ð½Ð¾ÑÑ‚Ð¸ (ÐµÐ´/Ñ^2). ÐœÐµÐ½ÑŒÑˆÐµ = Ð±Ð¾Ð»ÐµÐµ Ð²ÑÐ·ÐºÐ¸Ð¹ Ð¸Ð»Ð¸ ÑÐºÐ¾Ð»ÑŒÐ·ÐºÐ¸Ð¹ Ñ€Ð°Ð·Ð³Ð¾Ð½.")]
     [SerializeField] private float _groundAcceleration = 75f;
-    [Tooltip("Òîðìîæåíèå áåç ââîäà (åä/ñ^2). Ìåíüøå = äîëüøå ñêîëüçèò ïî èíåðöèè (íàïðèìåð, ë¸ä).")]
+    [Tooltip("Ð¢Ð¾Ñ€Ð¼Ð¾Ð¶ÐµÐ½Ð¸Ðµ Ð±ÐµÐ· Ð²Ð²Ð¾Ð´Ð° (ÐµÐ´/Ñ^2). ÐœÐµÐ½ÑŒÑˆÐµ = Ð´Ð¾Ð»ÑŒÑˆÐµ ÑÐºÐ¾Ð»ÑŒÐ·Ð¸Ñ‚ Ð¿Ð¾ Ð¸Ð½ÐµÑ€Ñ†Ð¸Ð¸ (Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€, Ð»Ñ‘Ð´).")]
     [SerializeField] private float _groundDeceleration = 45f;
-    [Tooltip("Ïîòåðÿ ñêîðîñòè âî âðåìÿ ñëàéäà (åä/ñ^2)")]
-    [SerializeField] private float _sideDeceleration = 8f;
-    [Tooltip("Ìíîæèòåëü èàêñèìàëüíîé ñêîðîñòè áåãà íà ýòîé ïîâåðõíîñòè")]
+    [Tooltip("ÐŸÐ¾Ñ‚ÐµÑ€Ñ ÑÐºÐ¾Ñ€Ð¾ÑÑ‚Ð¸ Ð²Ð¾ Ð²Ñ€ÐµÐ¼Ñ ÑÐ»Ð°Ð¹Ð´Ð° (ÐµÐ´/Ñ^2).")]
+    [SerializeField] private float _slideDeceleration = 8f;
+    [Tooltip("ÐœÐ½Ð¾Ð¶Ð¸Ñ‚ÐµÐ»ÑŒ Ð¼Ð°ÐºÑÐ¸Ð¼Ð°Ð»ÑŒÐ½Ð¾Ð¹ ÑÐºÐ¾Ñ€Ð¾ÑÑ‚Ð¸ Ð±ÐµÐ³Ð° Ð½Ð° ÑÑ‚Ð¾Ð¹ Ð¿Ð¾Ð²ÐµÑ€Ñ…Ð½Ð¾ÑÑ‚Ð¸.")]
     [SerializeField] private float _maxSpeedMultiplier = 1f;
 
     public PhysicsMaterial PhysicsMaterial => _physicsMaterial;
     public float GroundAcceleration => _groundAcceleration;
     public float GroundDeceleration => _groundDeceleration;
-    public float SideDeceleration => _sideDeceleration;
+    public float SlideDeceleration => _slideDeceleration;
     public float MaxSpeedMultiplier => _maxSpeedMultiplier;
 }
