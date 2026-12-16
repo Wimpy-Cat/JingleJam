@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2499966592980637456}
   - component: {fileID: 7180032505149219579}
   m_Layer: 0
-  m_Name: HubEnerenceWall_Prefab
+  m_Name: pf_hub_enerence_wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

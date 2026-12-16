@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 86560407720166919}
   - component: {fileID: 5515984094064770977}
   m_Layer: 0
-  m_Name: HubFloor_Prefab
+  m_Name: pf_hub_floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
