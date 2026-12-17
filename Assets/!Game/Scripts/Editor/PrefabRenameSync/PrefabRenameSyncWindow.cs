@@ -47,7 +47,7 @@ namespace CoopGame.Editor.PrefabRenameSync
         private string _pendingOldName;
         private List<PrefabRenameProposal> _pendingProposals;
 
-        [MenuItem("Tools/CoopGame/Prefab Rename Sync", false, 35)]
+        [MenuItem("Tools/Prefab Rename Sync", false, 35)]
         public static void OpenWindow()
         {
             var window = GetWindow<PrefabRenameSyncWindow>();
@@ -505,7 +505,7 @@ namespace CoopGame.Editor.PrefabRenameSync
             VisualElement manualSection = EditorWindowUiHelper.CreateSection(
                 _guideScrollView,
                 "2. Ручная синхронизация уже переименованного префаба");
-            EditorWindowUiHelper.AddBullet(manualSection, "• Нажмите ПКМ по любому .prefab в Project -> Sync Prefab Name Everywhere (или откройте Tools -> CoopGame -> Prefab Rename Sync).");
+            EditorWindowUiHelper.AddBullet(manualSection, "• Нажмите ПКМ по любому .prefab в Project -> Sync Prefab Name Everywhere (или откройте Tools -> Prefab Rename Sync).");
             EditorWindowUiHelper.AddBullet(manualSection, "• Оставьте поле «Старое имя» пустым, чтобы найти все инстансы этого префаба, чьё имя расходится с именем файла префаба.");
             EditorWindowUiHelper.AddBullet(manualSection, "• Суффиксы копий сохраняются (.1, .2 и т.д.), а с галочкой «Приводить копии к стилю .1 / .2» старые (1) и _01 автоматически приводятся к проектному стилю.");
         }

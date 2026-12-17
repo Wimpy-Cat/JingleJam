@@ -37,7 +37,7 @@ namespace CoopGame.Editor.SceneNaming
         private readonly List<SceneAuditItem> _filteredItems = new List<SceneAuditItem>();
         private List<string> _categoryChoiceLabels;
 
-        [MenuItem("Tools/CoopGame/Scene Naming Checker", false, 40)]
+        [MenuItem("Tools/Scene Naming Checker", false, 40)]
         public static void OpenWindow()
         {
             var window = GetWindow<SceneNamingWindow>();

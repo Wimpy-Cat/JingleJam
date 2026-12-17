@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
   <ui:Style src="project://database/Assets/!Game/Scripts/Editor/Core/EditorToolCommon.uss" />
+  <ui:Style src="project://database/Assets/!Game/Scripts/Editor/AssetOrganizer/AssetOrganizerWindow.uss" />
   <ui:VisualElement name="rootContainer" class="root">
     <ui:VisualElement class="header">
       <ui:VisualElement class="header-titles">
@@ -8,6 +9,7 @@
       </ui:VisualElement>
       <ui:VisualElement class="tab-bar">
         <ui:Button name="organizerTabButton" text="Распределение" class="tab-button tab-button-active" />
+        <ui:Button name="exclusionsTabButton" text="Исключения" class="tab-button" />
         <ui:Button name="standardTabButton" text="Стандарт папок" class="tab-button" />
         <ui:Button name="guideTabButton" text="Инструкция" class="tab-button" />
       </ui:VisualElement>
@@ -37,6 +39,32 @@
       </ui:VisualElement>
 
       <ui:ScrollView name="proposalsScrollView" class="list-scroll" />
+    </ui:VisualElement>
+
+    <ui:VisualElement name="exclusionsTab" class="tab-content hidden">
+      <ui:VisualElement class="toolbar">
+        <ui:VisualElement class="toolbar-row">
+          <ui:VisualElement name="exclusionObjectPickerHost" class="exclusion-picker-host" />
+          <ui:Button name="addPickedExclusionButton" text="Добавить" class="toolbar-button" />
+        </ui:VisualElement>
+        <ui:VisualElement class="toolbar-row-bottom">
+          <ui:Button name="addExcludedFolderButton" text="+ Папка..." class="toolbar-button" />
+          <ui:Button name="addExcludedAssetButton" text="+ Ассет..." class="toolbar-button" />
+          <ui:Button name="addSelectedExclusionsButton" text="+ Выделенные в Project" class="toolbar-button" />
+          <ui:Button name="clearExclusionsButton" text="Очистить все" class="danger-button" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+
+      <ui:VisualElement name="exclusionsDropZone" class="drop-zone">
+        <ui:Label name="exclusionsDropHint" text="Перетащите сюда папки или ассеты из окна Project, чтобы исключить их из раскладки и слежения" class="drop-zone-label" />
+      </ui:VisualElement>
+
+      <ui:VisualElement class="bulk-bar">
+        <ui:Label name="exclusionsSummaryLabel" text="Исключений нет" class="summary-label" />
+        <ui:Label text="ProjectSettings/AssetOrganizerExclusions.json" class="exclusion-storage-hint" />
+      </ui:VisualElement>
+
+      <ui:ScrollView name="exclusionsScrollView" class="list-scroll" />
     </ui:VisualElement>
 
     <ui:VisualElement name="standardTab" class="tab-content hidden">

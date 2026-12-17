@@ -70,7 +70,7 @@ namespace CoopGame.Editor.AssetNaming
 
         private string _pendingInitialFolder;
 
-        [MenuItem("Tools/CoopGame/Asset Naming Checker", false, 10)]
+        [MenuItem("Tools/Asset Naming Checker", false, 10)]
         public static void OpenWindow()
         {
             var window = GetWindow<AssetNamingWindow>();
@@ -1417,7 +1417,7 @@ namespace CoopGame.Editor.AssetNaming
             AddRuleBullet(bundleSection, "• t_crate_wood_bc.png / _n.png / _ms.png -> Art/Textures/Objects/Crates/Wooden (текстуры)");
             AddRuleBullet(bundleSection, "• sfx_crate_wood_hit_01.wav -> Art/Audio/Sounds/Objects/Crates/Wooden (звук удара)");
             AddRuleBullet(bundleSection, "• data_crate_wood.asset -> Data/Objects/Crates/Wooden (конфиг ScriptableObject)");
-            AddRuleBullet(bundleSection, "• Для автоматической раскладки связанных файлов по таким папкам используйте Tools -> CoopGame -> Asset Folder Organizer.");
+            AddRuleBullet(bundleSection, "• Для автоматической раскладки связанных файлов по таким папкам используйте Tools -> Asset Folder Organizer.");
             _rulesScrollView.Add(bundleSection);
         }
 

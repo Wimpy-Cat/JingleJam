@@ -8,7 +8,7 @@ namespace CoopGame.Editor.GitHistory
     public static class GitProjectHoverTooltip
     {
         private const string ShowPrefKey = "CoopGame.GitOverlay.ShowOnHover";
-        private const string MenuPath = "Tools/CoopGame/Git History/Show on Project Hover";
+        private const string MenuPath = "Tools/Git History/Show on Project Hover";
 
         static GitProjectHoverTooltip()
         {

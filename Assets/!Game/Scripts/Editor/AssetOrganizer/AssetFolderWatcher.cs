@@ -63,6 +63,7 @@ namespace CoopGame.Editor.AssetOrganizer
                 return;
             }
 
+            AssetOrganizerExclusionStore exclusions = AssetOrganizerExclusionStore.Shared;
             bool addedAny = false;
             for (int i = 0; i < movedAssets.Length; i++)
             {
@@ -73,7 +74,7 @@ namespace CoopGame.Editor.AssetOrganizer
                     continue;
                 }
 
-                if (AssetDatabase.IsValidFolder(path))
+                if (AssetDatabase.IsValidFolder(path) || exclusions.IsExcluded(path))
                 {
                     continue;
                 }
@@ -110,7 +111,8 @@ namespace CoopGame.Editor.AssetOrganizer
             List<FolderMoveProposal> proposals = RelatedAssetFinder.FindProposalsForMovedBatch(
                 movedTo,
                 movedFrom,
-                IncludeTestFolder);
+                IncludeTestFolder,
+                AssetOrganizerExclusionStore.Shared);
 
             if (proposals.Count == 0)
             {

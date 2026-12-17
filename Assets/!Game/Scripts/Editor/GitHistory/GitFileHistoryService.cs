@@ -116,7 +116,7 @@ namespace CoopGame.Editor.GitHistory
             }
         }
 
-        [MenuItem("Tools/CoopGame/Git History/Refresh Cache", false, 50)]
+        [MenuItem("Tools/Git History/Refresh Cache", false, 50)]
         public static void RefreshAsync()
         {
             if (_isRefreshing)

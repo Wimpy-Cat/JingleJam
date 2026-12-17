@@ -9,7 +9,7 @@ namespace CoopGame.Editor.GitHistory
     public static class GitInspectorHeaderOverlay
     {
         private const string ShowPrefKey = "CoopGame.GitOverlay.ShowInInspector";
-        private const string MenuPath = "Tools/CoopGame/Git History/Show in Inspector";
+        private const string MenuPath = "Tools/Git History/Show in Inspector";
 
         static GitInspectorHeaderOverlay()
         {

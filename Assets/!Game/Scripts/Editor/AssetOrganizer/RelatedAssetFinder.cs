@@ -82,8 +82,11 @@ namespace CoopGame.Editor.AssetOrganizer
 
         public static List<FolderMoveProposal> FindProposalsForAnchor(
             string anchorPath,
-            bool includeTestFolder)
+            bool includeTestFolder,
+            AssetOrganizerExclusionStore exclusions = null)
         {
+            exclusions ??= AssetOrganizerExclusionStore.Shared;
+
             var proposals = new List<FolderMoveProposal>();
             if (string.IsNullOrEmpty(anchorPath) || !File.Exists(anchorPath))
             {
@@ -91,6 +94,11 @@ namespace CoopGame.Editor.AssetOrganizer
             }
 
             string normalizedAnchor = anchorPath.Replace('\\', '/');
+            if (exclusions != null && exclusions.IsExcluded(normalizedAnchor))
+            {
+                return proposals;
+            }
+
             if (!AssetNamingScanner.TryClassifyAsset(normalizedAnchor, out AssetCategory anchorCategory, out _, out _))
             {
                 return proposals;
@@ -101,7 +109,7 @@ namespace CoopGame.Editor.AssetOrganizer
                 return proposals;
             }
 
-            ProjectIndex index = BuildProjectIndex(FolderStandardConfig.ProjectGameRoot, includeTestFolder);
+            ProjectIndex index = BuildProjectIndex(FolderStandardConfig.ProjectGameRoot, includeTestFolder, exclusions);
 
             string anchorSubPath = ResolveAnchorSubPath(normalizedAnchor, anchorCategory);
             string anchorTargetFolder = FolderStandardConfig.BuildTargetFolder(anchorCategory, anchorSubPath);
@@ -163,11 +171,14 @@ namespace CoopGame.Editor.AssetOrganizer
 
         public static List<FolderMoveProposal> ScanAllFolderDrift(
             string rootFolder,
-            bool includeTestFolder)
+            bool includeTestFolder,
+            AssetOrganizerExclusionStore exclusions = null)
         {
+            exclusions ??= AssetOrganizerExclusionStore.Shared;
+
             var proposals = new List<FolderMoveProposal>();
             var proposedPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            ProjectIndex index = BuildProjectIndex(rootFolder, includeTestFolder);
+            ProjectIndex index = BuildProjectIndex(rootFolder, includeTestFolder, exclusions);
 
             // Pass 1: Assets placed in wrong Category Root (e.g., .mat inside Art/Models)
             foreach (KeyValuePair<string, ProjectAssetRecord> kvp in index.RecordsByPath)
@@ -277,17 +288,25 @@ namespace CoopGame.Editor.AssetOrganizer
         public static List<FolderMoveProposal> FindProposalsForMovedBatch(
             string[] movedAssets,
             string[] movedFromAssetPaths,
-            bool includeTestFolder)
+            bool includeTestFolder,
+            AssetOrganizerExclusionStore exclusions = null)
         {
+            exclusions ??= AssetOrganizerExclusionStore.Shared;
+
             var proposals = new List<FolderMoveProposal>();
             var proposedPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            ProjectIndex index = BuildProjectIndex(FolderStandardConfig.ProjectGameRoot, includeTestFolder);
+            ProjectIndex index = BuildProjectIndex(FolderStandardConfig.ProjectGameRoot, includeTestFolder, exclusions);
 
             for (int i = 0; i < movedAssets.Length; i++)
             {
                 string movedPath = movedAssets[i].Replace('\\', '/');
                 if (!includeTestFolder && FolderStandardConfig.IsInTestFolder(movedPath))
+                {
+                    continue;
+                }
+
+                if (exclusions != null && exclusions.IsExcluded(movedPath))
                 {
                     continue;
                 }
@@ -437,7 +456,10 @@ namespace CoopGame.Editor.AssetOrganizer
             }
         }
 
-        private static ProjectIndex BuildProjectIndex(string rootFolder, bool includeTestFolder)
+        private static ProjectIndex BuildProjectIndex(
+            string rootFolder,
+            bool includeTestFolder,
+            AssetOrganizerExclusionStore exclusions = null)
         {
             var index = new ProjectIndex();
             string scanRoot = AssetDatabase.IsValidFolder(rootFolder)
@@ -456,6 +478,11 @@ namespace CoopGame.Editor.AssetOrganizer
                 }
 
                 if (!includeTestFolder && FolderStandardConfig.IsInTestFolder(path))
+                {
+                    continue;
+                }
+
+                if (exclusions != null && exclusions.IsExcluded(path, guids[i]))
                 {
                     continue;
                 }

@@ -32,7 +32,7 @@ namespace CoopGame.Editor.ScenePrefabBuilder
 
         private readonly List<ScenePrefabGroup> _groups = new List<ScenePrefabGroup>();
 
-        [MenuItem("Tools/CoopGame/Scene Prefab Builder", false, 30)]
+        [MenuItem("Tools/Scene Prefab Builder", false, 30)]
         public static void OpenWindow()
         {
             var window = GetWindow<ScenePrefabBuilderWindow>();
