@@ -4,6 +4,131 @@
             "path": "Assets/!Game/Prefabs",
             "guid": "f7c2c3ece174d6543ac3ec4e4a52e6fd",
             "isFolder": true
+        },
+        {
+            "path": "Assets/!Game/Art/Materials/Environment/Crates/mat_wooden_black.mat",
+            "guid": "d8b8eecb64eeac34e8e16491fa57573c",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Materials/Environment/Objects/mat_wall.mat",
+            "guid": "a5d66aac18bce2c48abcc4e7796ca0b1",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Materials/mat_grass.mat",
+            "guid": "3b6f01d953abfe549964bbdc612d4ab5",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Materials/mat_hub_window.mat",
+            "guid": "f0febb2cfa4471945b3ca2d25a422573",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Materials/mat_stone_colone.mat",
+            "guid": "878dbef3065dfb04486d523ea7e7872b",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Materials/mat_stone_column.mat",
+            "guid": "5832d8101f02ede428a45fdbbc17d0b5",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Materials/mat_stone_floor.mat",
+            "guid": "fdb6879e1effc4f45901ce7c73cb57c4",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Materials/mat_wooden.mat",
+            "guid": "a9c4460f1e6c4944da1b7b183dc62f64",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Buildings/Columns/pf_hub_column.prefab",
+            "guid": "26ecfec5d4dfb774daf7ed2ed0e0c310",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Buildings/Columns/pf_hub_column_01.prefab",
+            "guid": "8d516bf0568fbf4488aab4d4882e4be3",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Buildings/Floors/pf_hub_floor.prefab",
+            "guid": "da4a84d8bf074a44883ebc987aff4ae2",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Buildings/Roofs/pf_hub_roof.prefab",
+            "guid": "1ef96ecd9ed98e54d930332877f13e6d",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Buildings/Walls/pf_main_enterence.prefab",
+            "guid": "77fd85a158d25ed44836e6d290e44d83",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Buildings/Windows/pf_hub_window.prefab",
+            "guid": "33d3f8c80258dc44a98a17e9a13b6708",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Environment/Crates/pf_hub_crate.prefab",
+            "guid": "3974bfe618167d541bd8120f72d1de10",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Environment/Crates/pf_hub_crate_black.prefab",
+            "guid": "f56ba79fa96d3ca4d808bf83fdae3bac",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Environment/Decorations/pf_hub_lenta.prefab",
+            "guid": "9750391e4d18c924987d888595dba4f4",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Environment/Decorations/pf_hub_venok.prefab",
+            "guid": "aba143dd1b119154dad18c6ce225b739",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Environment/Objects/pf_bochka.prefab",
+            "guid": "09a9c2b98bbd7be4fb9877c3890c592b",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Environment/Objects/pf_hub_cart.prefab",
+            "guid": "b0a1075f39f26e749a2e56584575632f",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Prefabs/Environment/Objects/pf_well.prefab",
+            "guid": "9fe75b00e39d7434d9665e9e02a387d9",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Textures/t_grass_bc.png",
+            "guid": "f53268503ca096b4d95bee096b7ac557",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Art/Textures/t_window_bc.jpeg",
+            "guid": "ba193710bf6d8e041a870455f1909f9b",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Shaders/mat_m_psx_final.mat",
+            "guid": "dca08db30ed971f41aecce8914ab364c",
+            "isFolder": false
+        },
+        {
+            "path": "Assets/!Game/Shaders/mat_m_psx_vertex_clipping.mat",
+            "guid": "7c5239ca96ae43eeab47592194fdf7d7",
+            "isFolder": false
         }
     ]
 }
