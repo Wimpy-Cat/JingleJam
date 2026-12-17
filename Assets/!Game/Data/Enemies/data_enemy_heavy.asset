@@ -25,3 +25,4 @@ MonoBehaviour:
   _hoverHeightOffset: 0
   _hoverBobAmplitude: 0
   _hoverBobFrequency: 0
+  _killHealAmount: 30

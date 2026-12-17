@@ -36,3 +36,7 @@ MonoBehaviour:
   _explosionRadius: 4.5
   _maxBounces: 0
   _explodeOnDirectHit: 1
+  _crosshairBaseSize: 10
+  _crosshairBloomPerShot: 14
+  _crosshairMaxSize: 32
+  _crosshairReturnSpeed: 8

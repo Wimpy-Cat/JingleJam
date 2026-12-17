@@ -52,6 +52,12 @@ public class WeaponConfig : ScriptableObject
     [SerializeField] private int _maxBounces;
     [SerializeField] private bool _explodeOnDirectHit = true;
 
+    [Header("Crosshair")]
+    [SerializeField] private float _crosshairBaseSize = 6f;
+    [SerializeField] private float _crosshairBloomPerShot = 8f;
+    [SerializeField] private float _crosshairMaxSize = 32f;
+    [SerializeField] private float _crosshairReturnSpeed = 12f;
+
     public string WeaponName => _weaponName;
     public int MaxAmmo => _maxAmmo;
     public bool InfiniteAmmo => _infiniteAmmo;
@@ -74,4 +80,8 @@ public class WeaponConfig : ScriptableObject
     public float ExplosionRadius => _explosionRadius;
     public int MaxBounces => _maxBounces;
     public bool ExplodeOnDirectHit => _explodeOnDirectHit;
+    public float CrosshairBaseSize => _crosshairBaseSize;
+    public float CrosshairBloomPerShot => _crosshairBloomPerShot;
+    public float CrosshairMaxSize => _crosshairMaxSize;
+    public float CrosshairReturnSpeed => _crosshairReturnSpeed;
 }

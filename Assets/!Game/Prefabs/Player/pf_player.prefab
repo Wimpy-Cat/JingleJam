@@ -20,6 +20,8 @@ GameObject:
   - component: {fileID: 6786940684537356160}
   - component: {fileID: 2729063489477920216}
   - component: {fileID: 210103305939458245}
+  - component: {fileID: 6513660437728365282}
+  - component: {fileID: 5318860512881979990}
   m_Layer: 6
   m_Name: pf_player
   m_TagString: Untagged
@@ -252,6 +254,33 @@ MonoBehaviour:
   _shellMaxSpeed: 4.2
   _shellSpread: 0.25
   _bulletVisualSpeed: 120
+--- !u!114 &6513660437728365282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644502235475737469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14965f9c464105d4abab192acb6a5094, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  _maxHealth: 100
+--- !u!114 &5318860512881979990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644502235475737469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81b94d75567ef334e8e6324ba931b381, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerKillHealer
+  _playerHealth: {fileID: 6513660437728365282}
+  _playerRoot: {fileID: 1644502235475737469}
 --- !u!1 &3281060675474572320
 GameObject:
   m_ObjectHideFlags: 0
