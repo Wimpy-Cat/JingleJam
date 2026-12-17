@@ -7,6 +7,7 @@ public class Health : MonoBehaviour, IDamageable
     [SerializeField] private float _maxHealth = 100f;
 
     public event Action<DamageInfo> Damaged;
+    public event Action<float> Healed;
     public event Action<float, float> HealthChanged;
     public event Action Died;
 
@@ -47,6 +48,24 @@ public class Health : MonoBehaviour, IDamageable
         {
             _isDead = true;
             Died?.Invoke();
+        }
+    }
+
+    public void Heal(float amount)
+    {
+        if (_isDead || amount <= 0f || _currentHealth >= _maxHealth)
+        {
+            return;
+        }
+
+        float previous = _currentHealth;
+        _currentHealth = Mathf.Min(_maxHealth, _currentHealth + amount);
+        float actualHealed = _currentHealth - previous;
+
+        if (actualHealed > 0f)
+        {
+            Healed?.Invoke(actualHealed);
+            HealthChanged?.Invoke(_currentHealth, _maxHealth);
         }
     }
 }

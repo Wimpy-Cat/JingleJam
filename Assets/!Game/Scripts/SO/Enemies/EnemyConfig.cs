@@ -28,6 +28,9 @@ public class EnemyConfig : ScriptableObject
     [SerializeField] private float _hoverBobAmplitude = 0.35f;
     [SerializeField] private float _hoverBobFrequency = 2.5f;
 
+    [Header("Kill Reward")]
+    [SerializeField] private float _killHealAmount = 10f;
+
     public float MaxHealth => _maxHealth;
     public float MoveSpeed => _moveSpeed;
     public float RotationSpeed => _rotationSpeed;
@@ -41,4 +44,5 @@ public class EnemyConfig : ScriptableObject
     public float HoverHeightOffset => _hoverHeightOffset;
     public float HoverBobAmplitude => _hoverBobAmplitude;
     public float HoverBobFrequency => _hoverBobFrequency;
+    public float KillHealAmount => _killHealAmount;
 }

@@ -9,10 +9,13 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] private Collider _mainCollider;
     [SerializeField] private Transform _target;
 
+    public static event Action<EnemyConfig, GameObject> AnyEnemyKilled;
+
     public event Action Attacked;
 
     protected Vector3 KnockbackVelocity;
     private IDamageable _targetDamageable;
+    private GameObject _lastDamageInstigator;
     private float _attackCooldownTimer;
 
     protected Transform Target => _target;
@@ -24,6 +27,7 @@ public abstract class EnemyBase : MonoBehaviour
         _health.Died += HandleDied;
 
         KnockbackVelocity = Vector3.zero;
+        _lastDamageInstigator = null;
         _attackCooldownTimer = 0f;
         _mainCollider.enabled = true;
 
@@ -127,6 +131,8 @@ public abstract class EnemyBase : MonoBehaviour
 
     private void HandleDamaged(DamageInfo damageInfo)
     {
+        _lastDamageInstigator = damageInfo.Instigator;
+
         float knockbackScale = 1f - _config.KnockbackResistance;
         if (knockbackScale <= 0f)
         {
@@ -138,6 +144,13 @@ public abstract class EnemyBase : MonoBehaviour
 
     private void HandleDied()
     {
+        AnyEnemyKilled?.Invoke(_config, _lastDamageInstigator);
         OnEnemyDied();
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticEvents()
+    {
+        AnyEnemyKilled = null;
     }
 }
