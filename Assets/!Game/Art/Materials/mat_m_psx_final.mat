@@ -90,7 +90,7 @@ Material:
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _ColorDepth: 32
+    - _ColorDepth: 64
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
@@ -107,11 +107,11 @@ Material:
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _ResolutionScale: 5
-    - _RunningNoiseScale: 0.1
+    - _ResolutionScale: 2.5
+    - _RunningNoiseScale: 1
     - _RunningNoiseSpeed: 24
-    - _RunningNoiseStrength: 0.03
-    - _ScanlineStrength: 0
+    - _RunningNoiseStrength: 0.02
+    - _ScanlineStrength: 0.3
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
