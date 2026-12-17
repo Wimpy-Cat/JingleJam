@@ -37,6 +37,10 @@ Shader "Custom/PSX_VertexClipping"
             #pragma fragment frag
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ _SHADOWS_SOFT
+            #pragma multi_compile _ LIGHTMAP_ON
+            #pragma multi_compile _ DIRLIGHTMAP_COMBINED
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_instancing
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -47,6 +51,7 @@ Shader "Custom/PSX_VertexClipping"
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
                 float2 uv : TEXCOORD0;
+                float2 staticLightmapUV : TEXCOORD1;
                 uint vertexID : SV_VertexID;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -57,6 +62,7 @@ Shader "Custom/PSX_VertexClipping"
                 float2 uv : TEXCOORD0;
                 float3 positionWS : TEXCOORD1;
                 float3 normalWS : NORMAL;
+                DECLARE_LIGHTMAP_OR_SH(staticLightmapUV, vertexSH, 2);
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -89,6 +95,8 @@ Shader "Custom/PSX_VertexClipping"
                 output.positionWS = posInputs.positionWS;
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                OUTPUT_LIGHTMAP_UV(input.staticLightmapUV, unity_LightmapST, output.staticLightmapUV);
+                OUTPUT_SH(output.normalWS, output.vertexSH);
 
                 // 2. Safe View-Space PSX Snapping (immune to near-plane division bugs)
                 float3 posVS = TransformWorldToView(posInputs.positionWS);
@@ -129,11 +137,13 @@ Shader "Custom/PSX_VertexClipping"
                 float4 texColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv) * _BaseColor;
 
                 // 3. Stylized Cel-Shaded Lighting
+                half3 normalWS = normalize((half3)input.normalWS);
+
                 Light mainLight = GetMainLight();
                 float3 lightDir = length(mainLight.direction) > 0.01 ? normalize(mainLight.direction) : normalize(float3(0.4, 0.9, -0.4));
                 float3 lightColor = dot(mainLight.color, float3(1, 1, 1)) > 0.01 ? mainLight.color : float3(1, 1, 1);
 
-                float NdotL = saturate(dot(normalize(input.normalWS), lightDir));
+                float NdotL = saturate(dot(normalWS, (half3)lightDir));
 
                 // Cel-shade step
                 float lightIntensity = smoothstep(_ShadowThreshold - 0.05, _ShadowThreshold + 0.05, NdotL);
@@ -145,10 +155,27 @@ Shader "Custom/PSX_VertexClipping"
                     lightIntensity *= shadowAtten;
                 #endif
 
+                half3 bakedGI = SAMPLE_GI(input.staticLightmapUV, input.vertexSH, normalWS);
                 float3 litColor = texColor.rgb * lightColor * lightIntensity;
-                float3 ambient = texColor.rgb * _AmbientColor.rgb * (1.0 - lightIntensity);
+                float3 ambient = texColor.rgb * max(_AmbientColor.rgb, bakedGI) * (1.0 - lightIntensity);
 
-                return float4(litColor + ambient + _EmissionColor.rgb, texColor.a);
+                // 4. Realtime Additional Lights (Forward / Forward+)
+                half3 additionalLighting = half3(0.0, 0.0, 0.0);
+                #if defined(_ADDITIONAL_LIGHTS) || defined(_CLUSTER_LIGHT_LOOP)
+                    InputData inputData = (InputData)0;
+                    inputData.positionWS = input.positionWS;
+                    inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+
+                    uint pixelLightCount = GetAdditionalLightsCount();
+                    LIGHT_LOOP_BEGIN(pixelLightCount)
+                        Light addLight = GetAdditionalLight(lightIndex, input.positionWS);
+                        half addNdotL = saturate(dot(normalWS, (half3)addLight.direction));
+                        half addStep = smoothstep((half)(_ShadowThreshold - 0.05), (half)(_ShadowThreshold + 0.05), addNdotL);
+                        additionalLighting += (half3)addLight.color * ((half)addLight.distanceAttenuation * addStep);
+                    LIGHT_LOOP_END
+                #endif
+
+                return float4(litColor + ambient + texColor.rgb * additionalLighting + _EmissionColor.rgb, texColor.a);
             }
             ENDHLSL
         }
