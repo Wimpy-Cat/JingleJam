@@ -28,6 +28,16 @@ MonoBehaviour:
   _coyoteTime: 0.12
   _jumpBufferTime: 0.14
   _groundedDownForce: -2
+  _wallJumpWindow: 0.18
+  _wallJumpBufferTime: 0.14
+  _wallJumpVerticalForce: 12
+  _wallJumpHorizontalSpeed: 16
+  _wallJumpSpeedGain: 2
+  _wallJumpMinNormalDot: 0.25
+  _wallMaxNormalY: 0.25
+  _wallMask:
+    serializedVersion: 2
+    m_Bits: 4294967103
   _slideInitialSpeed: 22
   _slideMinSpeed: 6
   _slideSteerControl: 12
@@ -36,7 +46,7 @@ MonoBehaviour:
   _heightTransitionSpeed: 18
   _ceilingMask:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 4294967103
   _lookSensitivity: 0.15
   _maxPitchAngle: 89
   _standingCameraY: 1.65
@@ -47,3 +57,7 @@ MonoBehaviour:
   _baseFov: 95
   _maxSpeedFovBonus: 15
   _fovLerpSpeed: 10
+  _heavySpeedMultiplier: 0.65
+  _heavyAccelerationMultiplier: 0.6
+  _heavyJumpMultiplier: 0.85
+  _heavySlideMultiplier: 0.75
