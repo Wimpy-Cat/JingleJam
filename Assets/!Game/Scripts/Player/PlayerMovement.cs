@@ -8,12 +8,20 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private MovementConfig _config;
     [SerializeField] private PlayerInputReader _inputReader;
     [SerializeField] private PlayerJumper _jumper;
+    [SerializeField] private PlayerWallJumper _wallJumper;
     [SerializeField] private PlayerSlider _slider;
+    [SerializeField] private PlayerWeaponController _weaponController;
 
     private Vector3 _velocity;
     private PhysicsMaterial _currentGroundMaterial;
+    private float _currentWeaponWeight;
 
     public float HorizontalSpeed => new Vector2(_velocity.x, _velocity.z).magnitude;
+
+    private void OnEnable()
+    {
+        _weaponController.WeaponEquipped += HandleWeaponEquipped;
+    }
 
     private void Update()
     {
@@ -21,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
         bool isGrounded = _characterController.isGrounded;
 
         _jumper.TickTimers(isGrounded, deltaTime);
+        _wallJumper.TickTimers(isGrounded, deltaTime);
 
         Vector3 wishDirection = CalculateWishDirection();
 
@@ -31,26 +40,44 @@ public class PlayerMovement : MonoBehaviour
             out float slideDeceleration,
             out float maxSpeedMultiplier);
 
-        _slider.TickSlide(isGrounded, wishDirection, ref _velocity, slideDeceleration, deltaTime);
+        _config.GetWeightModifiers(
+            _currentWeaponWeight,
+            out float weightSpeedMult,
+            out float weightAccelMult,
+            out float weightJumpMult,
+            out float weightSlideMult);
+
+        _slider.TickSlide(isGrounded, wishDirection, ref _velocity, slideDeceleration, weightSlideMult, deltaTime);
 
         if (!_slider.IsSliding)
         {
             if (isGrounded)
             {
-                ApplyGroundMovement(wishDirection, acceleration, deceleration, maxSpeedMultiplier, deltaTime);
+                ApplyGroundMovement(
+                    wishDirection,
+                    acceleration * weightAccelMult,
+                    deceleration,
+                    maxSpeedMultiplier * weightSpeedMult,
+                    deltaTime);
             }
             else
             {
-                ApplyAirMovement(wishDirection, deltaTime);
+                ApplyAirMovement(wishDirection, weightSpeedMult, weightAccelMult, deltaTime);
             }
         }
 
-        if (_jumper.TryConsumeJump(ref _velocity, _slider.IsSliding, out bool shouldCancelSlide))
+        if (_jumper.TryConsumeJump(ref _velocity, _slider.IsSliding, weightJumpMult, out bool shouldCancelSlide))
         {
             if (shouldCancelSlide)
             {
                 _slider.ForceStopSlide();
             }
+
+            _wallJumper.ClearBuffer();
+        }
+        else if (_wallJumper.TryConsumeWallJump(isGrounded, ref _velocity))
+        {
+            _slider.ForceStopSlide();
         }
 
         ApplyGravity(isGrounded, deltaTime);
@@ -68,7 +95,18 @@ public class PlayerMovement : MonoBehaviour
         if (hit.normal.y > 0.5f)
         {
             _currentGroundMaterial = hit.collider.sharedMaterial;
+            return;
         }
+
+        if (!_characterController.isGrounded && Mathf.Abs(hit.normal.y) <= _config.WallMaxNormalY)
+        {
+            _wallJumper.RegisterWallHit(hit, _velocity);
+        }
+    }
+
+    private void OnDisable()
+    {
+        _weaponController.WeaponEquipped -= HandleWeaponEquipped;
     }
 
     private Vector3 CalculateWishDirection()
@@ -119,7 +157,11 @@ public class PlayerMovement : MonoBehaviour
         _velocity.z = horizontalVelocity.z;
     }
 
-    private void ApplyAirMovement(Vector3 wishDirection, float deltaTime)
+    private void ApplyAirMovement(
+        Vector3 wishDirection,
+        float weightSpeedMultiplier,
+        float weightAccelMultiplier,
+        float deltaTime)
     {
         if (wishDirection.sqrMagnitude < 0.01f)
         {
@@ -127,15 +169,16 @@ public class PlayerMovement : MonoBehaviour
         }
 
         Vector3 horizontalVelocity = new Vector3(_velocity.x, 0f, _velocity.z);
+        float effectiveAirCap = _config.AirSpeedCap * weightSpeedMultiplier;
         float currentSpeedInWishDir = Vector3.Dot(horizontalVelocity, wishDirection);
-        float addSpeed = _config.AirSpeedCap - currentSpeedInWishDir;
+        float addSpeed = effectiveAirCap - currentSpeedInWishDir;
 
         if (addSpeed <= 0f)
         {
             return;
         }
 
-        float accelSpeed = _config.AirAcceleration * _config.AirSpeedCap * deltaTime;
+        float accelSpeed = _config.AirAcceleration * weightAccelMultiplier * effectiveAirCap * deltaTime;
         if (accelSpeed > addSpeed)
         {
             accelSpeed = addSpeed;
@@ -162,5 +205,10 @@ public class PlayerMovement : MonoBehaviour
         }
 
         _velocity.y -= _config.Gravity * deltaTime;
+    }
+
+    private void HandleWeaponEquipped(WeaponConfig weapon)
+    {
+        _currentWeaponWeight = weapon.Weight;
     }
 }

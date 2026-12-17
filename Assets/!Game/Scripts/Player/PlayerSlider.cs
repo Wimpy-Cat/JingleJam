@@ -21,9 +21,10 @@ public class PlayerSlider : MonoBehaviour
         Vector3 wishDirection,
         ref Vector3 velocity,
         float slideDeceleration,
+        float slideSpeedMultiplier,
         float deltaTime)
     {
-        UpdateSlideState(isGrounded, wishDirection, ref velocity);
+        UpdateSlideState(isGrounded, wishDirection, slideSpeedMultiplier, ref velocity);
         UpdateColliderHeight(deltaTime);
 
         if (!_isSliding)
@@ -45,13 +46,17 @@ public class PlayerSlider : MonoBehaviour
         SlideStateChanged?.Invoke(false);
     }
 
-    private void UpdateSlideState(bool isGrounded, Vector3 wishDirection, ref Vector3 velocity)
+    private void UpdateSlideState(
+        bool isGrounded,
+        Vector3 wishDirection,
+        float slideSpeedMultiplier,
+        ref Vector3 velocity)
     {
         bool wantsSlide = _inputReader.IsSlideHeld;
 
         if (wantsSlide && isGrounded && !_isSliding)
         {
-            StartSlide(wishDirection, ref velocity);
+            StartSlide(wishDirection, slideSpeedMultiplier, ref velocity);
             return;
         }
 
@@ -70,7 +75,7 @@ public class PlayerSlider : MonoBehaviour
         }
     }
 
-    private void StartSlide(Vector3 wishDirection, ref Vector3 velocity)
+    private void StartSlide(Vector3 wishDirection, float slideSpeedMultiplier, ref Vector3 velocity)
     {
         _isSliding = true;
 
@@ -91,7 +96,8 @@ public class PlayerSlider : MonoBehaviour
         }
 
         float currentSpeed = horizontalVelocity.magnitude;
-        float targetSpeed = Mathf.Clamp(currentSpeed, _config.SlideInitialSpeed, _config.MaxHorizontalSpeed);
+        float initialSlideSpeed = _config.SlideInitialSpeed * slideSpeedMultiplier;
+        float targetSpeed = Mathf.Clamp(currentSpeed, initialSlideSpeed, _config.MaxHorizontalSpeed);
 
         velocity.x = slideDirection.x * targetSpeed;
         velocity.z = slideDirection.z * targetSpeed;

@@ -56,7 +56,7 @@ public class PlayerJumper : MonoBehaviour
         _wasGrounded = isGrounded;
     }
 
-    public bool TryConsumeJump(ref Vector3 velocity, bool isSliding, out bool shouldCancelSlide)
+    public bool TryConsumeJump(ref Vector3 velocity, bool isSliding, float jumpMultiplier, out bool shouldCancelSlide)
     {
         if (_jumpBufferTimer <= 0f || _coyoteTimer <= 0f)
         {
@@ -79,7 +79,7 @@ public class PlayerJumper : MonoBehaviour
         }
 
         shouldCancelSlide = isSliding;
-        velocity.y = _config.JumpForce;
+        velocity.y = _config.JumpForce * jumpMultiplier;
 
         _jumpBufferTimer = 0f;
         _coyoteTimer = 0f;
