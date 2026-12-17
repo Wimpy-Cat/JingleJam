@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d9434836001fa041b775595890fe448, type: 3}
+  m_Name: data_weapon_grenade_launcher
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
+  _weaponName: Grenade Launcher
+  _maxAmmo: 10
+  _infiniteAmmo: 0
+  _weight: 0.7
+  _fireMode: 0
+  _deliveryType: 1
+  _roundsPerMinute: 90
+  _spinUpTime: 0
+  _damage: 80
+  _knockbackImpulse: 16
+  _pelletsPerShot: 1
+  _spreadAngle: 0
+  _range: 100
+  _hitRadius: 0
+  _hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967103
+  _projectilePrefab: {fileID: 7379100228962193453, guid: 3ae13d0621ea1814ab44353b377562d9, type: 3}
+  _projectileSpeed: 26
+  _projectileGravityScale: 1.2
+  _projectileLifetime: 2.5
+  _explosionRadius: 5
+  _maxBounces: 2
+  _explodeOnDirectHit: 1

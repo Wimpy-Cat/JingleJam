@@ -24,6 +24,16 @@ public class MovementConfig : ScriptableObject
     [SerializeField] private float _jumpBufferTime = 0.14f;
     [SerializeField] private float _groundedDownForce = -2f;
 
+    [Header("Wall Jump")]
+    [SerializeField] private float _wallJumpWindow = 0.18f;
+    [SerializeField] private float _wallJumpBufferTime = 0.14f;
+    [SerializeField] private float _wallJumpVerticalForce = 12f;
+    [SerializeField] private float _wallJumpHorizontalSpeed = 16f;
+    [SerializeField] private float _wallJumpSpeedGain = 2f;
+    [SerializeField] private float _wallJumpMinNormalDot = 0.25f;
+    [SerializeField] private float _wallMaxNormalY = 0.25f;
+    [SerializeField] private LayerMask _wallMask = ~0;
+
     [Header("Slide")]
     [SerializeField] private float _slideInitialSpeed = 22f;
     [SerializeField] private float _slideMinSpeed = 6f;
@@ -45,6 +55,12 @@ public class MovementConfig : ScriptableObject
     [SerializeField] private float _maxSpeedFovBonus = 15f;
     [SerializeField] private float _fovLerpSpeed = 10f;
 
+    [Header("Weapon Weight Impact")]
+    [SerializeField] private float _heavySpeedMultiplier = 0.65f;
+    [SerializeField] private float _heavyAccelerationMultiplier = 0.6f;
+    [SerializeField] private float _heavyJumpMultiplier = 0.85f;
+    [SerializeField] private float _heavySlideMultiplier = 0.75f;
+
     public float RunSpeed => _runSpeed;
     public float AirAcceleration => _airAcceleration;
     public float AirSpeedCap => _airSpeedCap;
@@ -56,6 +72,14 @@ public class MovementConfig : ScriptableObject
     public float CoyoteTime => _coyoteTime;
     public float JumpBufferTime => _jumpBufferTime;
     public float GroundedDownForce => _groundedDownForce;
+    public float WallJumpWindow => _wallJumpWindow;
+    public float WallJumpBufferTime => _wallJumpBufferTime;
+    public float WallJumpVerticalForce => _wallJumpVerticalForce;
+    public float WallJumpHorizontalSpeed => _wallJumpHorizontalSpeed;
+    public float WallJumpSpeedGain => _wallJumpSpeedGain;
+    public float WallJumpMinNormalDot => _wallJumpMinNormalDot;
+    public float WallMaxNormalY => _wallMaxNormalY;
+    public LayerMask WallMask => _wallMask;
     public float SlideInitialSpeed => _slideInitialSpeed;
     public float SlideMinSpeed => _slideMinSpeed;
     public float SlideSteerControl => _slideSteerControl;
@@ -101,5 +125,19 @@ public class MovementConfig : ScriptableObject
         deceleration = _defaultGroundDeceleration;
         slideDeceleration = _defaultSlideDeceleration;
         maxSpeedMultiplier = 1f;
+    }
+
+    public void GetWeightModifiers(
+        float weight,
+        out float speedMultiplier,
+        out float accelerationMultiplier,
+        out float jumpMultiplier,
+        out float slideMultiplier)
+    {
+        float clampedWeight = Mathf.Clamp01(weight);
+        speedMultiplier = Mathf.Lerp(1f, _heavySpeedMultiplier, clampedWeight);
+        accelerationMultiplier = Mathf.Lerp(1f, _heavyAccelerationMultiplier, clampedWeight);
+        jumpMultiplier = Mathf.Lerp(1f, _heavyJumpMultiplier, clampedWeight);
+        slideMultiplier = Mathf.Lerp(1f, _heavySlideMultiplier, clampedWeight);
     }
 }

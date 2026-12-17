@@ -9,18 +9,22 @@ public class PlayerInputReader : MonoBehaviour
     [SerializeField] private InputActionReference _lookAction;
     [SerializeField] private InputActionReference _jumpAction;
     [SerializeField] private InputActionReference _slideAction;
+    [SerializeField] private InputActionReference _attackAction;
 
     public event Action JumpPressed;
     public event Action SlidePressed;
     public event Action SlideReleased;
+    public event Action AttackPressed;
 
     private Vector2 _moveInput;
     private Vector2 _lookInput;
     private bool _isSlideHeld;
+    private bool _isAttackHeld;
 
     public Vector2 MoveInput => _moveInput;
     public Vector2 LookInput => _lookInput;
     public bool IsSlideHeld => _isSlideHeld;
+    public bool IsAttackHeld => _isAttackHeld;
 
     private void OnEnable()
     {
@@ -38,6 +42,10 @@ public class PlayerInputReader : MonoBehaviour
         _slideAction.action.Enable();
         _slideAction.action.performed += HandleSlidePerformed;
         _slideAction.action.canceled += HandleSlideCanceled;
+
+        _attackAction.action.Enable();
+        _attackAction.action.performed += HandleAttackPerformed;
+        _attackAction.action.canceled += HandleAttackCanceled;
     }
 
     private void OnDisable()
@@ -52,6 +60,9 @@ public class PlayerInputReader : MonoBehaviour
 
         _slideAction.action.performed -= HandleSlidePerformed;
         _slideAction.action.canceled -= HandleSlideCanceled;
+
+        _attackAction.action.performed -= HandleAttackPerformed;
+        _attackAction.action.canceled -= HandleAttackCanceled;
     }
 
     private void HandleMovePerformed(InputAction.CallbackContext context)
@@ -89,5 +100,16 @@ public class PlayerInputReader : MonoBehaviour
     {
         _isSlideHeld = false;
         SlideReleased?.Invoke();
+    }
+
+    private void HandleAttackPerformed(InputAction.CallbackContext context)
+    {
+        _isAttackHeld = true;
+        AttackPressed?.Invoke();
+    }
+
+    private void HandleAttackCanceled(InputAction.CallbackContext context)
+    {
+        _isAttackHeld = false;
     }
 }

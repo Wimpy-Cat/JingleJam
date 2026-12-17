@@ -1,0 +1,77 @@
+using UnityEngine;
+
+public enum WeaponFireMode
+{
+    SemiAuto,
+    FullAuto
+}
+
+public enum WeaponDeliveryType
+{
+    Hitscan,
+    Projectile
+}
+
+[CreateAssetMenu(fileName = "data_weapon_config", menuName = "Data/Weapons/Weapon Config")]
+public class WeaponConfig : ScriptableObject
+{
+    [Header("Identity & Ammo")]
+    [SerializeField] private string _weaponName = "Weapon";
+    [SerializeField] private int _maxAmmo = 30;
+    [SerializeField] private bool _infiniteAmmo;
+
+    [Header("Weight & Movement")]
+    [Range(0f, 1f)]
+    [SerializeField] private float _weight;
+
+    [Header("Fire Behaviour")]
+    [SerializeField] private WeaponFireMode _fireMode = WeaponFireMode.SemiAuto;
+    [SerializeField] private WeaponDeliveryType _deliveryType = WeaponDeliveryType.Hitscan;
+    [SerializeField] private float _roundsPerMinute = 400f;
+    [Tooltip("Задержка раскрутки перед стрельбой (например, 0.6 для минигана, 0 для остальных).")]
+    [SerializeField] private float _spinUpTime;
+
+    [Header("Damage & Spread")]
+    [SerializeField] private float _damage = 20f;
+    [SerializeField] private float _knockbackImpulse = 5f;
+    [SerializeField] private int _pelletsPerShot = 1;
+    [SerializeField] private float _spreadAngle;
+
+    [Header("Hitscan / Melee")]
+    [SerializeField] private float _range = 100f;
+    [Tooltip("0 = точный Raycast (пули). > 0 = SphereCast (широкий хитбокс для ближнего боя).")]
+    [SerializeField] private float _hitRadius;
+    [SerializeField] private LayerMask _hitMask = ~0;
+
+    [Header("Projectile (Rockets / Grenades / Flame / Snow)")]
+    [SerializeField] private Projectile _projectilePrefab;
+    [SerializeField] private float _projectileSpeed = 35f;
+    [SerializeField] private float _projectileGravityScale;
+    [SerializeField] private float _projectileLifetime = 4f;
+    [SerializeField] private float _explosionRadius;
+    [SerializeField] private int _maxBounces;
+    [SerializeField] private bool _explodeOnDirectHit = true;
+
+    public string WeaponName => _weaponName;
+    public int MaxAmmo => _maxAmmo;
+    public bool InfiniteAmmo => _infiniteAmmo;
+    public float Weight => _weight;
+    public WeaponFireMode FireMode => _fireMode;
+    public WeaponDeliveryType DeliveryType => _deliveryType;
+    public float FireInterval => 60f / Mathf.Max(1f, _roundsPerMinute);
+    public float SpinUpTime => _spinUpTime;
+    public float Damage => _damage;
+    public float KnockbackImpulse => _knockbackImpulse;
+    public int PelletsPerShot => _pelletsPerShot;
+    public float SpreadAngle => _spreadAngle;
+    public float Range => _range;
+    public float HitRadius => _hitRadius;
+    public LayerMask HitMask => _hitMask;
+    public Projectile ProjectilePrefab => _projectilePrefab;
+    public float ProjectileSpeed => _projectileSpeed;
+    public float ProjectileGravityScale => _projectileGravityScale;
+    public float ProjectileLifetime => _projectileLifetime;
+    public float ExplosionRadius => _explosionRadius;
+    public int MaxBounces => _maxBounces;
+    public bool ExplodeOnDirectHit => _explodeOnDirectHit;
+}
