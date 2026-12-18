@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class WaveGiftSpawner : MonoBehaviour
@@ -8,28 +9,44 @@ public class WaveGiftSpawner : MonoBehaviour
     [SerializeField] private ArenaSpawnLocator _spawnLocator;
     [SerializeField] private GiftPickup _giftPrefab;
 
+    [Header("Pool")]
+    [SerializeField] private int _prewarmCount = 4;
+
     public event Action<Vector3> GiftSpawned;
 
-    private GiftPickup _reusableGift;
-    private bool _hasSpawnedThisWave;
+    private readonly List<GiftPickup> _giftPool = new List<GiftPickup>(8);
+
+    private int _spawnedCount;
+    private int _maxGiftsThisWave;
+
+    public int SpawnedCount => _spawnedCount;
+    public int MaxGiftsThisWave => _maxGiftsThisWave;
+    public bool CanSpawnMore => _spawnedCount < _maxGiftsThisWave;
 
     private void Awake()
     {
-        _reusableGift = Instantiate(_giftPrefab);
-        _reusableGift.gameObject.SetActive(false);
+        for (int i = 0; i < _prewarmCount; i++)
+        {
+            CreatePooledGift();
+        }
     }
 
-    public void ResetForNewWave()
+    public void ConfigureForNewWave(int maxGifts)
     {
-        _hasSpawnedThisWave = false;
-        _reusableGift.gameObject.SetActive(false);
+        _spawnedCount = 0;
+        _maxGiftsThisWave = Mathf.Max(0, maxGifts);
+
+        for (int i = 0; i < _giftPool.Count; i++)
+        {
+            _giftPool[i].gameObject.SetActive(false);
+        }
     }
 
     public bool TrySpawnGift()
     {
-        if (_hasSpawnedThisWave)
+        if (_spawnedCount >= _maxGiftsThisWave)
         {
-            return true;
+            return false;
         }
 
         if (!_spawnLocator.TryFindSpawnPoint(out Vector3 navPoint))
@@ -37,11 +54,34 @@ public class WaveGiftSpawner : MonoBehaviour
             return false;
         }
 
-        _hasSpawnedThisWave = true;
+        GiftPickup gift = GetAvailableGift();
         Vector3 giftPosition = navPoint + Vector3.up * _config.GiftSpawnYOffset;
-        _reusableGift.transform.SetPositionAndRotation(giftPosition, Quaternion.identity);
-        _reusableGift.gameObject.SetActive(true);
+        gift.transform.SetPositionAndRotation(giftPosition, Quaternion.identity);
+        gift.gameObject.SetActive(true);
+
+        _spawnedCount++;
         GiftSpawned?.Invoke(giftPosition);
         return true;
+    }
+
+    private GiftPickup GetAvailableGift()
+    {
+        for (int i = 0; i < _giftPool.Count; i++)
+        {
+            if (!_giftPool[i].gameObject.activeSelf)
+            {
+                return _giftPool[i];
+            }
+        }
+
+        return CreatePooledGift();
+    }
+
+    private GiftPickup CreatePooledGift()
+    {
+        GiftPickup gift = Instantiate(_giftPrefab, transform);
+        gift.gameObject.SetActive(false);
+        _giftPool.Add(gift);
+        return gift;
     }
 }

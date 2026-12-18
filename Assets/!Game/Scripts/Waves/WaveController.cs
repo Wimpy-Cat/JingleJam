@@ -26,7 +26,6 @@ public class WaveController : MonoBehaviour
     private float _phaseTimer;
     private float _spawnTimer;
     private float _giftTimer;
-    private bool _giftSpawned;
 
     private float _currentSpawnInterval;
     private int _currentMaxAlive;
@@ -82,11 +81,10 @@ public class WaveController : MonoBehaviour
             out WavePoolEntry[] enemyPool);
 
         _enemySpawner.ConfigureWave(enemyPool, healthMultiplier, speedMultiplier, damageMultiplier);
-        _giftSpawner.ResetForNewWave();
+        _giftSpawner.ConfigureForNewWave(_config.GetMaxGiftsForWave(_currentWave));
 
         _spawnTimer = 0.5f;
-        _giftTimer = _config.GiftSpawnDelay;
-        _giftSpawned = false;
+        _giftTimer = _giftSpawner.TrySpawnGift() ? _config.GiftSpawnInterval : 0f;
 
         WaveStarted?.Invoke(_currentWave);
         OnStateTicked?.Invoke(_currentPhase, _currentWave, _phaseTimer);
@@ -96,12 +94,12 @@ public class WaveController : MonoBehaviour
     {
         _phaseTimer -= deltaTime;
 
-        if (!_giftSpawned)
+        if (_giftSpawner.CanSpawnMore)
         {
             _giftTimer -= deltaTime;
             if (_giftTimer <= 0f)
             {
-                _giftSpawned = _giftSpawner.TrySpawnGift();
+                _giftTimer = _giftSpawner.TrySpawnGift() ? _config.GiftSpawnInterval : 0f;
             }
         }
 

@@ -26,6 +26,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 50b4dd6619839a547953ac8bf2b27571, type: 2}
     - {fileID: 11400000, guid: 94d6a041f6c971a4fbc2051c19f35b67, type: 2}
     - {fileID: 11400000, guid: 5e3bf993f857a634d9afb3f7783e6ba5, type: 2}
+    _giftsPerWave: 2
   - _durationSeconds: 105
     _spawnInterval: 1.8
     _maxAliveEnemies: 14
@@ -41,6 +42,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: f9c5798a205139b4aa97c9d1cb8458ee, type: 2}
     - {fileID: 11400000, guid: faf4c21462d9f564f851c609b4998409, type: 2}
     - {fileID: 11400000, guid: 225f522f2671b044397eb8fff3d15e3b, type: 2}
+    _giftsPerWave: 3
   - _durationSeconds: 120
     _spawnInterval: 1.5
     _maxAliveEnemies: 18
@@ -58,6 +60,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 4aa1d5d9c14034048b19502c2cc89fa1, type: 2}
     - {fileID: 11400000, guid: 2dc8c19ad7db4d249a6be9fdc2bc0a3f, type: 2}
     - {fileID: 11400000, guid: 5a3e2f67819880a41be5e400d13dc46d, type: 2}
+    _giftsPerWave: 4
   _extraDurationPerWave: 15
   _maxWaveDuration: 240
   _spawnIntervalDecayPerWave: 0.92
@@ -67,6 +70,8 @@ MonoBehaviour:
   _healthMultiplierStep: 0.2
   _speedMultiplierStep: 0.06
   _damageMultiplierStep: 0.15
+  _extraGiftsPerWave: 1
+  _maxGiftsPerWave: 5
   _enrageSpeedMultiplier: 1.65
   _enrageDamageMultiplier: 1.25
   _intermissionDuration: 25
@@ -75,5 +80,5 @@ MonoBehaviour:
   _navMeshSampleDistance: 4
   _maxSpawnAttempts: 12
   _flyingSpawnHeightOffset: 2
-  _giftSpawnDelay: 12
+  _giftSpawnInterval: 20
   _giftSpawnYOffset: 0.6
