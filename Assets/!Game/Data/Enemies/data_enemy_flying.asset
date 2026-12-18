@@ -14,14 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyConfig
   _maxHealth: 60
   _moveSpeed: 7.5
-  _rotationSpeed: 9
+  _rotationSpeed: 16
   _stoppingDistance: 2.4
   _knockbackResistance: 0.25
-  _knockbackDamping: 6
+  _knockbackDamping: 10
   _attackDamage: 12
   _attackRange: 2.8
   _attackCooldown: 1
   _pathUpdateInterval: 0.15
+  _acceleration: 70
+  _brakingDeceleration: 120
   _hoverHeightOffset: 2.2
   _hoverBobAmplitude: 0.35
   _hoverBobFrequency: 2.5

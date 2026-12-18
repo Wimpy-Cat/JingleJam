@@ -21,7 +21,9 @@ public class EnemyConfig : ScriptableObject
     [SerializeField] private float _attackCooldown = 1f;
 
     [Header("Ground (NavMesh)")]
-    [SerializeField] private float _pathUpdateInterval = 0.15f;
+    [SerializeField] private float _pathUpdateInterval = 0.12f;
+    [SerializeField] private float _acceleration = 70f;
+    [SerializeField] private float _brakingDeceleration = 120f;
 
     [Header("Flying")]
     [SerializeField] private float _hoverHeightOffset = 2f;
@@ -41,6 +43,8 @@ public class EnemyConfig : ScriptableObject
     public float AttackRange => _attackRange;
     public float AttackCooldown => _attackCooldown;
     public float PathUpdateInterval => _pathUpdateInterval;
+    public float Acceleration => _acceleration;
+    public float BrakingDeceleration => _brakingDeceleration;
     public float HoverHeightOffset => _hoverHeightOffset;
     public float HoverBobAmplitude => _hoverBobAmplitude;
     public float HoverBobFrequency => _hoverBobFrequency;

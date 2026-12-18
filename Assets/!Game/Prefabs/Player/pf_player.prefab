@@ -27,6 +27,7 @@ GameObject:
   - component: {fileID: 9096639266916337977}
   - component: {fileID: 1137458289175789530}
   - component: {fileID: 6442090254375152874}
+  - component: {fileID: 2448025009184353039}
   m_Layer: 6
   m_Name: pf_player
   m_TagString: Untagged
@@ -374,8 +375,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBloodVfxHandler
   _vfxPool: {fileID: 2729063489477920216}
+  _stainPool: {fileID: 2448025009184353039}
   _hitBloodPrefab: {fileID: 6566173600881187413, guid: 244f47508ff56a24d986f044c76fb7c4, type: 3}
   _deathBloodPrefab: {fileID: 1753039379205371623, guid: c5305f8a23ed31c449c520e758e318e0, type: 3}
+  _hitStainMinSize: 0.55
+  _hitStainMaxSize: 0.95
+  _deathPoolMinSize: 1.4
+  _deathPoolMaxSize: 2.1
+  _deathSplashCount: 3
+  _deathSplashRadius: 1.15
+  _deathSplashMinSize: 0.45
+  _deathSplashMaxSize: 0.85
+--- !u!114 &2448025009184353039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644502235475737469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa535acea8676b498f537ceaf4f0008, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloodStainPool
+  _stainPrefab: {fileID: 6121121925814889274, guid: e37e060fffef3c745b5f023a3e12aebe, type: 3}
+  _maxStains: 48
+  _surfaceOffset: 0.02
+  _stainLifetime: 18
+  _fadeOutDuration: 3
+  _surfaceMask:
+    serializedVersion: 2
+    m_Bits: 179
+  _maxCastDistance: 5
 --- !u!1 &3281060675474572320
 GameObject:
   m_ObjectHideFlags: 0

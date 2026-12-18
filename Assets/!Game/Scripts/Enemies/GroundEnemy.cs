@@ -14,9 +14,9 @@ public class GroundEnemy : EnemyBase
         base.OnEnable();
 
         _navMeshAgent.enabled = true;
-        _navMeshAgent.speed = _config.MoveSpeed * EffectiveMoveSpeedMultiplier;
+        _navMeshAgent.autoBraking = true;
         _navMeshAgent.stoppingDistance = _config.StoppingDistance;
-        _navMeshAgent.angularSpeed = _config.RotationSpeed * 60f;
+        ApplyMovementStats();
 
         _pathUpdateTimer = Random.Range(0f, _config.PathUpdateInterval);
     }
@@ -47,13 +47,29 @@ public class GroundEnemy : EnemyBase
             _pathUpdateTimer = _config.PathUpdateInterval;
             _navMeshAgent.SetDestination(Target.position);
         }
+
+        Vector3 horizontalToTarget = new Vector3(toTarget.x, 0f, toTarget.z);
+        float stopDistSqr = _config.StoppingDistance * _config.StoppingDistance;
+        if (horizontalToTarget.sqrMagnitude <= stopDistSqr)
+        {
+            _navMeshAgent.velocity = Vector3.MoveTowards(
+                _navMeshAgent.velocity,
+                Vector3.zero,
+                _config.BrakingDeceleration * EffectiveMoveSpeedMultiplier * deltaTime);
+
+            if (horizontalToTarget.sqrMagnitude > 0.01f)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(horizontalToTarget);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _config.RotationSpeed * deltaTime);
+            }
+        }
     }
 
     protected override void OnEnraged()
     {
         if (_navMeshAgent.enabled)
         {
-            _navMeshAgent.speed = _config.MoveSpeed * EffectiveMoveSpeedMultiplier;
+            ApplyMovementStats();
         }
     }
 
@@ -66,5 +82,13 @@ public class GroundEnemy : EnemyBase
 
         _navMeshAgent.enabled = false;
         base.OnEnemyDied();
+    }
+
+    private void ApplyMovementStats()
+    {
+        float speedMult = EffectiveMoveSpeedMultiplier;
+        _navMeshAgent.speed = _config.MoveSpeed * speedMult;
+        _navMeshAgent.acceleration = _config.Acceleration * speedMult;
+        _navMeshAgent.angularSpeed = _config.RotationSpeed * 90f;
     }
 }
