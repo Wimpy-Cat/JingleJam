@@ -13,6 +13,8 @@ public class PlayerWallJumper : MonoBehaviour
     private Vector3 _incomingDirection;
     private float _wallContactTimer;
     private float _wallJumpBufferTimer;
+    private float _wallJumpCooldownTimer;
+    private int _consecutiveWallJumps;
     private bool _hasIncomingDirection;
 
     private void OnEnable()
@@ -27,10 +29,26 @@ public class PlayerWallJumper : MonoBehaviour
 
     public void TickTimers(bool isGrounded, float deltaTime)
     {
+        if (_wallJumpCooldownTimer > 0f)
+        {
+            _wallJumpCooldownTimer -= deltaTime;
+
+            if (_wallJumpCooldownTimer <= 0f)
+            {
+                _wallJumpCooldownTimer = 0f;
+                _consecutiveWallJumps = 0;
+            }
+        }
+
         if (isGrounded)
         {
             _wallContactTimer = 0f;
             _hasIncomingDirection = false;
+
+            if (_wallJumpCooldownTimer <= 0f)
+            {
+                _consecutiveWallJumps = 0;
+            }
         }
         else if (_wallContactTimer > 0f)
         {
@@ -85,7 +103,7 @@ public class PlayerWallJumper : MonoBehaviour
 
     public bool TryConsumeWallJump(bool isGrounded, ref Vector3 velocity)
     {
-        if (isGrounded || _wallContactTimer <= 0f || _wallJumpBufferTimer <= 0f)
+        if (isGrounded || _wallJumpCooldownTimer > 0f || _wallContactTimer <= 0f || _wallJumpBufferTimer <= 0f)
         {
             return false;
         }
@@ -102,6 +120,12 @@ public class PlayerWallJumper : MonoBehaviour
         _wallContactTimer = 0f;
         _wallJumpBufferTimer = 0f;
         _hasIncomingDirection = false;
+
+        _consecutiveWallJumps++;
+        if (_consecutiveWallJumps >= _config.MaxConsecutiveWallJumps)
+        {
+            _wallJumpCooldownTimer = _config.WallJumpCooldown;
+        }
 
         WallJumped?.Invoke(bounceDirection);
         return true;
