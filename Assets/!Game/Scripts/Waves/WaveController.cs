@@ -1,0 +1,163 @@
+using System;
+using UnityEngine;
+
+public enum WavePhase
+{
+    Combat,
+    OvertimeEnrage,
+    Intermission
+}
+
+public class WaveController : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private WaveSystemConfig _config;
+    [SerializeField] private WaveEnemySpawner _enemySpawner;
+    [SerializeField] private WaveGiftSpawner _giftSpawner;
+
+    public event Action<int> WaveStarted;
+    public event Action WaveOvertimeStarted;
+    public event Action<int> WaveCompleted;
+    public event Action<float> IntermissionStarted;
+    public event Action<WavePhase, int, float> OnStateTicked;
+
+    private WavePhase _currentPhase;
+    private int _currentWave;
+    private float _phaseTimer;
+    private float _spawnTimer;
+    private float _giftTimer;
+    private bool _giftSpawned;
+
+    private float _currentSpawnInterval;
+    private int _currentMaxAlive;
+
+    public WavePhase CurrentPhase => _currentPhase;
+    public int CurrentWave => _currentWave;
+    public float PhaseTimer => _phaseTimer;
+
+    private void OnEnable()
+    {
+        _enemySpawner.AllEnemiesDefeated += HandleAllEnemiesDefeated;
+    }
+
+    private void Start()
+    {
+        StartWave(1);
+    }
+
+    private void Update()
+    {
+        float deltaTime = Time.deltaTime;
+
+        if (_currentPhase == WavePhase.Combat)
+        {
+            TickCombatPhase(deltaTime);
+        }
+        else if (_currentPhase == WavePhase.Intermission)
+        {
+            TickIntermissionPhase(deltaTime);
+        }
+
+        OnStateTicked?.Invoke(_currentPhase, _currentWave, _phaseTimer);
+    }
+
+    private void OnDisable()
+    {
+        _enemySpawner.AllEnemiesDefeated -= HandleAllEnemiesDefeated;
+    }
+
+    private void StartWave(int waveNumber)
+    {
+        _currentWave = waveNumber;
+        _currentPhase = WavePhase.Combat;
+
+        _config.GetWaveParameters(
+            _currentWave,
+            out _phaseTimer,
+            out _currentSpawnInterval,
+            out _currentMaxAlive,
+            out float healthMultiplier,
+            out float speedMultiplier,
+            out float damageMultiplier,
+            out WavePoolEntry[] enemyPool);
+
+        _enemySpawner.ConfigureWave(enemyPool, healthMultiplier, speedMultiplier, damageMultiplier);
+        _giftSpawner.ResetForNewWave();
+
+        _spawnTimer = 0.5f;
+        _giftTimer = _config.GiftSpawnDelay;
+        _giftSpawned = false;
+
+        WaveStarted?.Invoke(_currentWave);
+        OnStateTicked?.Invoke(_currentPhase, _currentWave, _phaseTimer);
+    }
+
+    private void TickCombatPhase(float deltaTime)
+    {
+        _phaseTimer -= deltaTime;
+
+        if (!_giftSpawned)
+        {
+            _giftTimer -= deltaTime;
+            if (_giftTimer <= 0f)
+            {
+                _giftSpawned = _giftSpawner.TrySpawnGift();
+            }
+        }
+
+        _spawnTimer -= deltaTime;
+        if (_spawnTimer <= 0f)
+        {
+            _spawnTimer = _currentSpawnInterval;
+            if (_enemySpawner.AliveCount < _currentMaxAlive)
+            {
+                _enemySpawner.TrySpawnEnemy();
+            }
+        }
+
+        if (_phaseTimer <= 0f)
+        {
+            _phaseTimer = 0f;
+            EnterOvertimeOrComplete();
+        }
+    }
+
+    private void TickIntermissionPhase(float deltaTime)
+    {
+        _phaseTimer -= deltaTime;
+        if (_phaseTimer <= 0f)
+        {
+            StartWave(_currentWave + 1);
+        }
+    }
+
+    private void EnterOvertimeOrComplete()
+    {
+        if (_enemySpawner.AliveCount == 0)
+        {
+            CompleteCurrentWave();
+            return;
+        }
+
+        _currentPhase = WavePhase.OvertimeEnrage;
+        _enemySpawner.EnrageAliveEnemies(_config.EnrageSpeedMultiplier, _config.EnrageDamageMultiplier);
+        WaveOvertimeStarted?.Invoke();
+    }
+
+    private void HandleAllEnemiesDefeated()
+    {
+        if (_currentPhase == WavePhase.OvertimeEnrage)
+        {
+            CompleteCurrentWave();
+        }
+    }
+
+    private void CompleteCurrentWave()
+    {
+        WaveCompleted?.Invoke(_currentWave);
+
+        _currentPhase = WavePhase.Intermission;
+        _phaseTimer = _config.IntermissionDuration;
+        IntermissionStarted?.Invoke(_phaseTimer);
+    }
+}

@@ -14,11 +14,19 @@ public class GroundEnemy : EnemyBase
         base.OnEnable();
 
         _navMeshAgent.enabled = true;
-        _navMeshAgent.speed = _config.MoveSpeed;
+        _navMeshAgent.speed = _config.MoveSpeed * EffectiveMoveSpeedMultiplier;
         _navMeshAgent.stoppingDistance = _config.StoppingDistance;
         _navMeshAgent.angularSpeed = _config.RotationSpeed * 60f;
 
         _pathUpdateTimer = Random.Range(0f, _config.PathUpdateInterval);
+    }
+
+    public override void HandleSpawned(Vector3 position)
+    {
+        if (_navMeshAgent.enabled)
+        {
+            _navMeshAgent.Warp(position);
+        }
     }
 
     protected override void TickMovement(Vector3 toTarget, float deltaTime)
@@ -38,6 +46,14 @@ public class GroundEnemy : EnemyBase
         {
             _pathUpdateTimer = _config.PathUpdateInterval;
             _navMeshAgent.SetDestination(Target.position);
+        }
+    }
+
+    protected override void OnEnraged()
+    {
+        if (_navMeshAgent.enabled)
+        {
+            _navMeshAgent.speed = _config.MoveSpeed * EffectiveMoveSpeedMultiplier;
         }
     }
 

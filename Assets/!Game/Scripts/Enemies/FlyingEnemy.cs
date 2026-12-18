@@ -39,7 +39,7 @@ public class FlyingEnemy : EnemyBase
         float horizontalDist = new Vector2(toTarget.x, toTarget.z).magnitude;
         if (horizontalDist > _config.StoppingDistance)
         {
-            _desiredVelocity = toDesiredPoint.normalized * _config.MoveSpeed;
+            _desiredVelocity = toDesiredPoint.normalized * (_config.MoveSpeed * EffectiveMoveSpeedMultiplier);
         }
         else
         {
