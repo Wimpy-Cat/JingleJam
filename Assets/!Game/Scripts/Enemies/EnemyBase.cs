@@ -12,17 +12,27 @@ public abstract class EnemyBase : MonoBehaviour
     public static event Action<EnemyConfig, GameObject> AnyEnemyKilled;
 
     public event Action Attacked;
+    public event Action<EnemyBase> Defeated;
 
     protected Vector3 KnockbackVelocity;
     private IDamageable _targetDamageable;
     private GameObject _lastDamageInstigator;
+    private EnemyPool _pool;
+    private EnemyBase _poolPrefab;
     private float _attackCooldownTimer;
+    private float _healthMultiplier = 1f;
+    private float _speedMultiplier = 1f;
+    private float _damageMultiplier = 1f;
+    private float _enrageSpeedMultiplier = 1f;
+    private float _enrageDamageMultiplier = 1f;
+    private bool _isEnraged;
 
     protected Transform Target => _target;
+    protected float EffectiveMoveSpeedMultiplier => _speedMultiplier * (_isEnraged ? _enrageSpeedMultiplier : 1f);
 
     protected virtual void OnEnable()
     {
-        _health.ResetHealth(_config.MaxHealth);
+        _health.ResetHealth(_config.MaxHealth * _healthMultiplier);
         _health.Damaged += HandleDamaged;
         _health.Died += HandleDied;
 
@@ -70,6 +80,47 @@ public abstract class EnemyBase : MonoBehaviour
     {
         _health.Damaged -= HandleDamaged;
         _health.Died -= HandleDied;
+
+        _healthMultiplier = 1f;
+        _speedMultiplier = 1f;
+        _damageMultiplier = 1f;
+        _enrageSpeedMultiplier = 1f;
+        _enrageDamageMultiplier = 1f;
+        _isEnraged = false;
+    }
+
+    public void AssignPool(EnemyPool pool, EnemyBase poolPrefab)
+    {
+        _pool = pool;
+        _poolPrefab = poolPrefab;
+    }
+
+    public void PrepareForSpawn(Transform target, float healthMultiplier, float speedMultiplier, float damageMultiplier)
+    {
+        _target = target;
+        _healthMultiplier = healthMultiplier;
+        _speedMultiplier = speedMultiplier;
+        _damageMultiplier = damageMultiplier;
+        _enrageSpeedMultiplier = 1f;
+        _enrageDamageMultiplier = 1f;
+        _isEnraged = false;
+    }
+
+    public virtual void HandleSpawned(Vector3 position)
+    {
+    }
+
+    public void SetEnraged(float speedMultiplier, float damageMultiplier)
+    {
+        if (_isEnraged)
+        {
+            return;
+        }
+
+        _isEnraged = true;
+        _enrageSpeedMultiplier = speedMultiplier;
+        _enrageDamageMultiplier = damageMultiplier;
+        OnEnraged();
     }
 
     public void SetTarget(Transform target)
@@ -80,9 +131,21 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected abstract void TickMovement(Vector3 toTarget, float deltaTime);
 
+    protected virtual void OnEnraged()
+    {
+    }
+
     protected virtual void OnEnemyDied()
     {
         _mainCollider.enabled = false;
+        Defeated?.Invoke(this);
+
+        if (_pool != null)
+        {
+            _pool.Return(_poolPrefab, this);
+            return;
+        }
+
         gameObject.SetActive(false);
     }
 
@@ -116,8 +179,9 @@ public abstract class EnemyBase : MonoBehaviour
         if (_targetDamageable != null)
         {
             Vector3 direction = toTarget.sqrMagnitude > 0.001f ? toTarget.normalized : transform.forward;
+            float damage = _config.AttackDamage * _damageMultiplier * (_isEnraged ? _enrageDamageMultiplier : 1f);
             DamageInfo info = new DamageInfo(
-                _config.AttackDamage,
+                damage,
                 _target.position,
                 -direction,
                 direction * 4f,
