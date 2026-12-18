@@ -15,6 +15,7 @@ MonoBehaviour:
   _weaponName: Melee
   _maxAmmo: 1
   _infiniteAmmo: 1
+  _killHealMultiplier: 2.5
   _weight: 0
   _fireMode: 0
   _deliveryType: 0

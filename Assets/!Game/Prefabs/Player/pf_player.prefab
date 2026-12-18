@@ -23,6 +23,8 @@ GameObject:
   - component: {fileID: 6513660437728365282}
   - component: {fileID: 5318860512881979990}
   - component: {fileID: 6562381874410118350}
+  - component: {fileID: 1758875248360595691}
+  - component: {fileID: 9096639266916337977}
   m_Layer: 6
   m_Name: pf_player
   m_TagString: Untagged
@@ -89,6 +91,10 @@ MonoBehaviour:
   _jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _slideAction: {fileID: 7040659881675835329, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _interactAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _meleeAction: {fileID: -8519945339677039126, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _slot1Action: {fileID: 2411907206095950430, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _slot2Action: {fileID: 7476244043514120974, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!114 &3540759666947924813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,7 +217,7 @@ MonoBehaviour:
   _muzzleTransform: {fileID: 1290277601223816135}
   _projectilePool: {fileID: 3117557680407086567}
   _instigatorRoot: {fileID: 1644502235475737469}
-  _starterWeapon: {fileID: 11400000, guid: 94d6a041f6c971a4fbc2051c19f35b67, type: 2}
+  _starterWeapon: {fileID: 11400000, guid: e185bcd34ddd1b6459d398ed177ce892, type: 2}
   _emptyDiscardDelay: 0.35
 --- !u!114 &2729063489477920216
 MonoBehaviour:
@@ -295,6 +301,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 020af079a7f539b4996e67f6146edc09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGiftWallet
+--- !u!114 &1758875248360595691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644502235475737469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bd6d0c4e8fe5784ba48ea17ffafbb18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMeleeAttacker
+  _inputReader: {fileID: 677430532088505983}
+  _weaponController: {fileID: 6786940684537356160}
+  _meleeWeapon: {fileID: 11400000, guid: 3599e860caee59b449add7d1480f28ad, type: 2}
+  _cameraTransform: {fileID: 3269830156621385347}
+  _instigatorRoot: {fileID: 1644502235475737469}
+  _meleeCooldown: 0.45
+  _fireLockAfterMelee: 0
+--- !u!114 &9096639266916337977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644502235475737469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16ee4e18597f15749b8f3ce302f3e00b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
+  _inputReader: {fileID: 677430532088505983}
+  _cameraTransform: {fileID: 3269830156621385347}
+  _playerRoot: {fileID: 1644502235475737469}
+  _interactDistance: 4
+  _interactRadius: 0.35
+  _interactMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &3281060675474572320
 GameObject:
   m_ObjectHideFlags: 0
