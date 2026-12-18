@@ -12,10 +12,13 @@ public class PlayerWeaponController : MonoBehaviour
 
     [Header("Loadout")]
     [SerializeField] private WeaponConfig _starterWeapon;
+    [SerializeField] private float _emptyDiscardDelay = 0.35f;
 
     public event Action<WeaponConfig> WeaponEquipped;
     public event Action<int, int> AmmoChanged;
     public event Action<WeaponConfig> Fired;
+    public event Action<WeaponConfig> DryFired;
+    public event Action<WeaponConfig> WeaponDiscarded;
     public event Action<Vector3, Vector3, bool> HitscanPelletFired;
     public event Action<float> OnSpinningUp;
 
@@ -26,6 +29,8 @@ public class PlayerWeaponController : MonoBehaviour
     private float _fireCooldownTimer;
     private float _spinUpTimer;
     private bool _semiAutoFireQueued;
+    private bool _isWaitingEmptyDiscard;
+    private int _equipVersion;
 
     public WeaponConfig CurrentWeapon => _currentWeapon;
     public int CurrentAmmo => _currentAmmo;
@@ -66,6 +71,8 @@ public class PlayerWeaponController : MonoBehaviour
 
     public void EquipWeapon(WeaponConfig newWeapon)
     {
+        _equipVersion++;
+        _isWaitingEmptyDiscard = false;
         _currentWeapon = newWeapon;
         _currentAmmo = newWeapon.InfiniteAmmo ? -1 : newWeapon.MaxAmmo;
         _fireCooldownTimer = 0f;
@@ -78,7 +85,7 @@ public class PlayerWeaponController : MonoBehaviour
 
     private void HandleAttackPressed()
     {
-        if (Cursor.lockState != CursorLockMode.Locked)
+        if (Cursor.lockState != CursorLockMode.Locked || _isWaitingEmptyDiscard)
         {
             return;
         }
@@ -91,12 +98,17 @@ public class PlayerWeaponController : MonoBehaviour
 
     private void ProcessTrigger(float deltaTime)
     {
+        if (_isWaitingEmptyDiscard)
+        {
+            return;
+        }
+
         if (_currentWeapon.FireMode == WeaponFireMode.SemiAuto)
         {
             if (_semiAutoFireQueued && _fireCooldownTimer <= 0f)
             {
                 _semiAutoFireQueued = false;
-                ExecuteShot();
+                TryFireOrDryFire();
             }
 
             return;
@@ -105,6 +117,16 @@ public class PlayerWeaponController : MonoBehaviour
         if (!_inputReader.IsAttackHeld)
         {
             ResetSpin();
+            return;
+        }
+
+        if (!_currentWeapon.InfiniteAmmo && _currentAmmo <= 0)
+        {
+            if (_fireCooldownTimer <= 0f)
+            {
+                TriggerEmptyShot();
+            }
+
             return;
         }
 
@@ -130,6 +152,48 @@ public class PlayerWeaponController : MonoBehaviour
 
         _spinUpTimer = 0f;
         OnSpinningUp?.Invoke(0f);
+    }
+
+    private void TryFireOrDryFire()
+    {
+        if (!_currentWeapon.InfiniteAmmo && _currentAmmo <= 0)
+        {
+            TriggerEmptyShot();
+            return;
+        }
+
+        ExecuteShot();
+    }
+
+    private void TriggerEmptyShot()
+    {
+        _isWaitingEmptyDiscard = true;
+        ResetSpin();
+        DryFired?.Invoke(_currentWeapon);
+        DiscardEmptyWeaponAsync(_equipVersion);
+    }
+
+    private async void DiscardEmptyWeaponAsync(int equipVersion)
+    {
+        if (_emptyDiscardDelay > 0f)
+        {
+            try
+            {
+                await Awaitable.WaitForSecondsAsync(_emptyDiscardDelay, destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+        }
+
+        if (equipVersion != _equipVersion)
+        {
+            return;
+        }
+
+        WeaponDiscarded?.Invoke(_currentWeapon);
+        EquipWeapon(_starterWeapon);
     }
 
     private void ExecuteShot()
@@ -289,10 +353,5 @@ public class PlayerWeaponController : MonoBehaviour
 
         _currentAmmo--;
         AmmoChanged?.Invoke(_currentAmmo, _currentWeapon.MaxAmmo);
-
-        if (_currentAmmo <= 0)
-        {
-            EquipWeapon(_starterWeapon);
-        }
     }
 }

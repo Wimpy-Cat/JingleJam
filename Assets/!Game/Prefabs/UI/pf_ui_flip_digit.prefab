@@ -710,6 +710,11 @@ MonoBehaviour:
   _flapRect: {fileID: 999588227828960113}
   _flapShadowImage: {fileID: 123705373526670287}
   _flipDuration: 0.16
+  _plateImages:
+  - {fileID: 2725943480616233388}
+  - {fileID: 447836549134646794}
+  - {fileID: 5304133528011395072}
+  _alertPlateColor: {r: 0.58, g: 0.11, b: 0.11, a: 1}
 --- !u!1 &7779288817134593870
 GameObject:
   m_ObjectHideFlags: 0

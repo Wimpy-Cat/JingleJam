@@ -51,4 +51,12 @@ public class FlipClockCounter : MonoBehaviour
 
         _hasInitialValue = true;
     }
+
+    public void SetAlertState(bool isAlert)
+    {
+        for (int i = 0; i < _digits.Length; i++)
+        {
+            _digits[i].SetAlertState(isAlert);
+        }
+    }
 }

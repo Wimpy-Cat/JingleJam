@@ -24,11 +24,25 @@ public class FlipClockDigit : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private float _flipDuration = 0.16f;
 
+    [Header("Alert Tint")]
+    [SerializeField] private UnityEngine.UI.Image[] _plateImages;
+    [SerializeField] private Color _alertPlateColor = new Color(0.58f, 0.11f, 0.11f, 1f);
+
+    private Color[] _defaultPlateColors;
     private int _currentSymbolIndex = -1;
     private int _targetSymbolIndex = -1;
     private float _flipElapsed;
     private bool _isFlipping;
     private bool _enteredSecondHalf;
+
+    private void Awake()
+    {
+        _defaultPlateColors = new Color[_plateImages.Length];
+        for (int i = 0; i < _plateImages.Length; i++)
+        {
+            _defaultPlateColors[i] = _plateImages[i].color;
+        }
+    }
 
     private void Update()
     {
@@ -88,6 +102,14 @@ public class FlipClockDigit : MonoBehaviour
     public void FlipToSpecial(bool isInfinite)
     {
         StartFlipTo(isInfinite ? InfiniteIndex : DashIndex);
+    }
+
+    public void SetAlertState(bool isAlert)
+    {
+        for (int i = 0; i < _plateImages.Length; i++)
+        {
+            _plateImages[i].color = isAlert ? _alertPlateColor : _defaultPlateColors[i];
+        }
     }
 
     private void ApplySymbolImmediate(int index)

@@ -28,7 +28,7 @@ MonoBehaviour:
   _hitRadius: 0
   _hitMask:
     serializedVersion: 2
-    m_Bits: 4294967103
+    m_Bits: 311
   _projectilePrefab: {fileID: 7379100228962193453, guid: 3ae13d0621ea1814ab44353b377562d9, type: 3}
   _projectileSpeed: 26
   _projectileGravityScale: 1.2

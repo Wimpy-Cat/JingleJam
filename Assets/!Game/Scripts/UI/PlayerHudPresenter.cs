@@ -52,6 +52,7 @@ public class PlayerHudPresenter : MonoBehaviour
         if (weapon.InfiniteAmmo)
         {
             _ammoCounter.SetInfinite();
+            _ammoCounter.SetAlertState(false);
         }
     }
 
@@ -60,9 +61,11 @@ public class PlayerHudPresenter : MonoBehaviour
         if (current < 0)
         {
             _ammoCounter.SetInfinite();
+            _ammoCounter.SetAlertState(false);
             return;
         }
 
         _ammoCounter.SetValue(current);
+        _ammoCounter.SetAlertState(current == 0);
     }
 }
