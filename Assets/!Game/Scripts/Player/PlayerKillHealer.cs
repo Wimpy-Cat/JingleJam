@@ -16,13 +16,13 @@ public class PlayerKillHealer : MonoBehaviour
         EnemyBase.AnyEnemyKilled -= HandleAnyEnemyKilled;
     }
 
-    private void HandleAnyEnemyKilled(EnemyConfig config, GameObject instigator)
+    private void HandleAnyEnemyKilled(EnemyConfig config, GameObject instigator, float killHealMultiplier)
     {
         if (instigator != _playerRoot)
         {
             return;
         }
 
-        _playerHealth.Heal(config.KillHealAmount);
+        _playerHealth.Heal(config.KillHealAmount * killHealMultiplier);
     }
 }

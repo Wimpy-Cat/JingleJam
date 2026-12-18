@@ -9,7 +9,7 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] private Collider _mainCollider;
     [SerializeField] private Transform _target;
 
-    public static event Action<EnemyConfig, GameObject> AnyEnemyKilled;
+    public static event Action<EnemyConfig, GameObject, float> AnyEnemyKilled;
 
     public event Action Attacked;
     public event Action<EnemyBase> Defeated;
@@ -17,6 +17,7 @@ public abstract class EnemyBase : MonoBehaviour
     protected Vector3 KnockbackVelocity;
     private IDamageable _targetDamageable;
     private GameObject _lastDamageInstigator;
+    private float _lastDamageKillHealMultiplier = 1f;
     private EnemyPool _pool;
     private EnemyBase _poolPrefab;
     private float _attackCooldownTimer;
@@ -38,6 +39,7 @@ public abstract class EnemyBase : MonoBehaviour
 
         KnockbackVelocity = Vector3.zero;
         _lastDamageInstigator = null;
+        _lastDamageKillHealMultiplier = 1f;
         _attackCooldownTimer = 0f;
         _mainCollider.enabled = true;
 
@@ -196,6 +198,7 @@ public abstract class EnemyBase : MonoBehaviour
     private void HandleDamaged(DamageInfo damageInfo)
     {
         _lastDamageInstigator = damageInfo.Instigator;
+        _lastDamageKillHealMultiplier = damageInfo.KillHealMultiplier;
 
         float knockbackScale = 1f - _config.KnockbackResistance;
         if (knockbackScale <= 0f)
@@ -208,7 +211,7 @@ public abstract class EnemyBase : MonoBehaviour
 
     private void HandleDied()
     {
-        AnyEnemyKilled?.Invoke(_config, _lastDamageInstigator);
+        AnyEnemyKilled?.Invoke(_config, _lastDamageInstigator, _lastDamageKillHealMultiplier);
         OnEnemyDied();
     }
 
