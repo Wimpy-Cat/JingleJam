@@ -14,6 +14,7 @@ public class PlayerCameraController : MonoBehaviour
 
     private float _pitch;
     private float _currentTilt;
+    private bool _isUiBlocked;
 
     private void Start()
     {
@@ -22,9 +23,12 @@ public class PlayerCameraController : MonoBehaviour
 
     private void Update()
     {
-        HandleWebCursorLock();
+        if (!_isUiBlocked)
+        {
+            HandleWebCursorLock();
+        }
 
-        if (Cursor.lockState != CursorLockMode.Locked)
+        if (_isUiBlocked || Cursor.lockState != CursorLockMode.Locked)
         {
             return;
         }
@@ -38,6 +42,21 @@ public class PlayerCameraController : MonoBehaviour
         UpdateCameraHeight(deltaTime);
         UpdateCameraTilt(deltaTime);
         UpdateDynamicFov(deltaTime);
+    }
+
+    public void SetUiBlocked(bool isBlocked)
+    {
+        _isUiBlocked = isBlocked;
+
+        if (isBlocked)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            return;
+        }
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void HandleWebCursorLock()

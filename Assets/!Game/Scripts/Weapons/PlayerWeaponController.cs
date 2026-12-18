@@ -16,6 +16,7 @@ public class PlayerWeaponController : MonoBehaviour
 
     public event Action<WeaponConfig> WeaponEquipped;
     public event Action<int, int> AmmoChanged;
+    public event Action<int> SlotChanged;
     public event Action<WeaponConfig> Fired;
     public event Action<WeaponConfig> DryFired;
     public event Action<WeaponConfig> WeaponDiscarded;
@@ -25,24 +26,38 @@ public class PlayerWeaponController : MonoBehaviour
     private readonly RaycastHit[] _raycastBuffer = new RaycastHit[8];
 
     private WeaponConfig _currentWeapon;
+    private WeaponConfig _bonusWeapon;
     private int _currentAmmo;
+    private int _bonusAmmo;
+    private int _activeSlotIndex;
     private float _fireCooldownTimer;
     private float _spinUpTimer;
     private bool _semiAutoFireQueued;
     private bool _isWaitingEmptyDiscard;
+    private bool _isUiBlocked;
     private int _equipVersion;
 
     public WeaponConfig CurrentWeapon => _currentWeapon;
     public int CurrentAmmo => _currentAmmo;
+    public int ActiveSlotIndex => _activeSlotIndex;
+    public WeaponConfig BonusWeapon => _bonusWeapon;
+    public int BonusAmmo => _activeSlotIndex == 1 ? _currentAmmo : _bonusAmmo;
+    public bool HasBonusWeapon => _bonusWeapon != null;
 
     private void OnEnable()
     {
         _inputReader.AttackPressed += HandleAttackPressed;
+        _inputReader.Slot1Pressed += HandleSlot1Pressed;
+        _inputReader.Slot2Pressed += HandleSlot2Pressed;
     }
 
     private void Start()
     {
+        _activeSlotIndex = 0;
+        _bonusWeapon = null;
+        _bonusAmmo = 0;
         EquipWeapon(_starterWeapon);
+        SlotChanged?.Invoke(_activeSlotIndex);
     }
 
     private void Update()
@@ -54,7 +69,7 @@ public class PlayerWeaponController : MonoBehaviour
             _fireCooldownTimer -= deltaTime;
         }
 
-        if (Cursor.lockState != CursorLockMode.Locked)
+        if (_isUiBlocked || Cursor.lockState != CursorLockMode.Locked)
         {
             ResetSpin();
             _semiAutoFireQueued = false;
@@ -67,14 +82,93 @@ public class PlayerWeaponController : MonoBehaviour
     private void OnDisable()
     {
         _inputReader.AttackPressed -= HandleAttackPressed;
+        _inputReader.Slot1Pressed -= HandleSlot1Pressed;
+        _inputReader.Slot2Pressed -= HandleSlot2Pressed;
     }
 
     public void EquipWeapon(WeaponConfig newWeapon)
     {
+        int ammo = newWeapon.InfiniteAmmo ? -1 : newWeapon.MaxAmmo;
+        ApplyWeaponState(newWeapon, ammo);
+    }
+
+    public void EquipBonusWeapon(WeaponConfig newWeapon, int ammo)
+    {
+        _bonusWeapon = newWeapon;
+        _bonusAmmo = newWeapon.InfiniteAmmo ? -1 : ammo;
+        _activeSlotIndex = 1;
+        ApplyWeaponState(_bonusWeapon, _bonusAmmo);
+        SlotChanged?.Invoke(_activeSlotIndex);
+    }
+
+    public WeaponSlotEntry SwapBonusWeapon(WeaponConfig incomingWeapon, int incomingAmmo)
+    {
+        int outgoingAmmo = _activeSlotIndex == 1 ? _currentAmmo : _bonusAmmo;
+        WeaponSlotEntry previous = new WeaponSlotEntry(_bonusWeapon, outgoingAmmo);
+
+        _bonusWeapon = incomingWeapon;
+        _bonusAmmo = incomingWeapon.InfiniteAmmo ? -1 : incomingAmmo;
+        _activeSlotIndex = 1;
+        ApplyWeaponState(_bonusWeapon, _bonusAmmo);
+        SlotChanged?.Invoke(_activeSlotIndex);
+        return previous;
+    }
+
+    public void SwitchToSlot(int slotIndex)
+    {
+        if (_isWaitingEmptyDiscard || slotIndex == _activeSlotIndex)
+        {
+            return;
+        }
+
+        if (slotIndex == 0)
+        {
+            if (_activeSlotIndex == 1 && _bonusWeapon != null)
+            {
+                _bonusAmmo = _currentAmmo;
+            }
+
+            _activeSlotIndex = 0;
+            ApplyWeaponState(_starterWeapon, -1);
+            SlotChanged?.Invoke(_activeSlotIndex);
+            return;
+        }
+
+        if (slotIndex == 1 && _bonusWeapon != null)
+        {
+            _activeSlotIndex = 1;
+            ApplyWeaponState(_bonusWeapon, _bonusAmmo);
+            SlotChanged?.Invoke(_activeSlotIndex);
+        }
+    }
+
+    public void ApplyFireLock(float duration)
+    {
+        if (duration <= 0f)
+        {
+            return;
+        }
+
+        _fireCooldownTimer = Mathf.Max(_fireCooldownTimer, duration);
+    }
+
+    public void SetUiBlocked(bool isBlocked)
+    {
+        _isUiBlocked = isBlocked;
+
+        if (isBlocked)
+        {
+            ResetSpin();
+            _semiAutoFireQueued = false;
+        }
+    }
+
+    private void ApplyWeaponState(WeaponConfig weapon, int ammo)
+    {
         _equipVersion++;
         _isWaitingEmptyDiscard = false;
-        _currentWeapon = newWeapon;
-        _currentAmmo = newWeapon.InfiniteAmmo ? -1 : newWeapon.MaxAmmo;
+        _currentWeapon = weapon;
+        _currentAmmo = ammo;
         _fireCooldownTimer = 0f;
         _spinUpTimer = 0f;
         _semiAutoFireQueued = false;
@@ -83,9 +177,29 @@ public class PlayerWeaponController : MonoBehaviour
         AmmoChanged?.Invoke(_currentAmmo, _currentWeapon.MaxAmmo);
     }
 
+    private void HandleSlot1Pressed()
+    {
+        if (_isUiBlocked)
+        {
+            return;
+        }
+
+        SwitchToSlot(0);
+    }
+
+    private void HandleSlot2Pressed()
+    {
+        if (_isUiBlocked)
+        {
+            return;
+        }
+
+        SwitchToSlot(1);
+    }
+
     private void HandleAttackPressed()
     {
-        if (Cursor.lockState != CursorLockMode.Locked || _isWaitingEmptyDiscard)
+        if (_isUiBlocked || Cursor.lockState != CursorLockMode.Locked || _isWaitingEmptyDiscard)
         {
             return;
         }
@@ -193,7 +307,11 @@ public class PlayerWeaponController : MonoBehaviour
         }
 
         WeaponDiscarded?.Invoke(_currentWeapon);
-        EquipWeapon(_starterWeapon);
+        _bonusWeapon = null;
+        _bonusAmmo = 0;
+        _activeSlotIndex = 0;
+        ApplyWeaponState(_starterWeapon, -1);
+        SlotChanged?.Invoke(_activeSlotIndex);
     }
 
     private void ExecuteShot()
@@ -256,7 +374,8 @@ public class PlayerWeaponController : MonoBehaviour
                         closestHit.point,
                         closestHit.normal,
                         shotDirection * _currentWeapon.KnockbackImpulse,
-                        _instigatorRoot);
+                        _instigatorRoot,
+                        _currentWeapon.KillHealMultiplier);
 
                     damageable.TakeDamage(info);
                 }

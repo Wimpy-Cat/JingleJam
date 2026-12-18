@@ -21,6 +21,7 @@ public struct WavePreset
     [SerializeField] private float _speedMultiplier;
     [SerializeField] private float _damageMultiplier;
     [SerializeField] private WavePoolEntry[] _enemyPool;
+    [SerializeField] private WeaponConfig[] _rewardWeapons;
 
     public float DurationSeconds => _durationSeconds;
     public float SpawnInterval => _spawnInterval;
@@ -29,6 +30,7 @@ public struct WavePreset
     public float SpeedMultiplier => _speedMultiplier;
     public float DamageMultiplier => _damageMultiplier;
     public WavePoolEntry[] EnemyPool => _enemyPool;
+    public WeaponConfig[] RewardWeapons => _rewardWeapons;
 }
 
 [CreateAssetMenu(fileName = "data_wave_system_config", menuName = "Data/Waves/Wave System Config")]
@@ -118,5 +120,11 @@ public class WaveSystemConfig : ScriptableObject
         healthMultiplier = basePreset.HealthMultiplier + overflowWaves * _healthMultiplierStep;
         speedMultiplier = basePreset.SpeedMultiplier + overflowWaves * _speedMultiplierStep;
         damageMultiplier = basePreset.DamageMultiplier + overflowWaves * _damageMultiplierStep;
+    }
+
+    public WeaponConfig[] GetRewardWeapons(int waveNumber)
+    {
+        int clampedIndex = Mathf.Clamp(waveNumber - 1, 0, _presets.Length - 1);
+        return _presets[clampedIndex].RewardWeapons;
     }
 }

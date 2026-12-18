@@ -19,6 +19,7 @@ public class WeaponConfig : ScriptableObject
     [SerializeField] private string _weaponName = "Weapon";
     [SerializeField] private int _maxAmmo = 30;
     [SerializeField] private bool _infiniteAmmo;
+    [SerializeField] private float _killHealMultiplier = 1f;
 
     [Header("Weight & Movement")]
     [Range(0f, 1f)]
@@ -61,6 +62,7 @@ public class WeaponConfig : ScriptableObject
     public string WeaponName => _weaponName;
     public int MaxAmmo => _maxAmmo;
     public bool InfiniteAmmo => _infiniteAmmo;
+    public float KillHealMultiplier => _killHealMultiplier;
     public float Weight => _weight;
     public WeaponFireMode FireMode => _fireMode;
     public WeaponDeliveryType DeliveryType => _deliveryType;

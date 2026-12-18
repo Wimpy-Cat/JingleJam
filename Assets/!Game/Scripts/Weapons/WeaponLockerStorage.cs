@@ -1,0 +1,47 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class WeaponLockerStorage : MonoBehaviour
+{
+    public event Action ContentsChanged;
+
+    private readonly List<WeaponSlotEntry> _storedWeapons = new List<WeaponSlotEntry>(16);
+
+    public int StoredCount => _storedWeapons.Count;
+
+    public WeaponSlotEntry GetEntry(int index)
+    {
+        return _storedWeapons[index];
+    }
+
+    public void StoreWeapon(WeaponConfig weapon, int ammo)
+    {
+        int storedAmmo = weapon.InfiniteAmmo ? -1 : ammo;
+        _storedWeapons.Add(new WeaponSlotEntry(weapon, storedAmmo));
+        ContentsChanged?.Invoke();
+    }
+
+    public bool TrySwapWithPlayerSlot(int lockerIndex, PlayerWeaponController weaponController)
+    {
+        if (lockerIndex < 0 || lockerIndex >= _storedWeapons.Count)
+        {
+            return false;
+        }
+
+        WeaponSlotEntry selected = _storedWeapons[lockerIndex];
+
+        if (!weaponController.HasBonusWeapon)
+        {
+            _storedWeapons.RemoveAt(lockerIndex);
+            weaponController.EquipBonusWeapon(selected.Config, selected.Ammo);
+            ContentsChanged?.Invoke();
+            return true;
+        }
+
+        WeaponSlotEntry previousPlayerWeapon = weaponController.SwapBonusWeapon(selected.Config, selected.Ammo);
+        _storedWeapons[lockerIndex] = previousPlayerWeapon;
+        ContentsChanged?.Invoke();
+        return true;
+    }
+}

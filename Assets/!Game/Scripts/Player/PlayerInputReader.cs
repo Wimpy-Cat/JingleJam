@@ -10,11 +10,19 @@ public class PlayerInputReader : MonoBehaviour
     [SerializeField] private InputActionReference _jumpAction;
     [SerializeField] private InputActionReference _slideAction;
     [SerializeField] private InputActionReference _attackAction;
+    [SerializeField] private InputActionReference _interactAction;
+    [SerializeField] private InputActionReference _meleeAction;
+    [SerializeField] private InputActionReference _slot1Action;
+    [SerializeField] private InputActionReference _slot2Action;
 
     public event Action JumpPressed;
     public event Action SlidePressed;
     public event Action SlideReleased;
     public event Action AttackPressed;
+    public event Action InteractPressed;
+    public event Action MeleePressed;
+    public event Action Slot1Pressed;
+    public event Action Slot2Pressed;
 
     private Vector2 _moveInput;
     private Vector2 _lookInput;
@@ -46,6 +54,18 @@ public class PlayerInputReader : MonoBehaviour
         _attackAction.action.Enable();
         _attackAction.action.performed += HandleAttackPerformed;
         _attackAction.action.canceled += HandleAttackCanceled;
+
+        _interactAction.action.Enable();
+        _interactAction.action.performed += HandleInteractPerformed;
+
+        _meleeAction.action.Enable();
+        _meleeAction.action.performed += HandleMeleePerformed;
+
+        _slot1Action.action.Enable();
+        _slot1Action.action.performed += HandleSlot1Performed;
+
+        _slot2Action.action.Enable();
+        _slot2Action.action.performed += HandleSlot2Performed;
     }
 
     private void OnDisable()
@@ -63,6 +83,11 @@ public class PlayerInputReader : MonoBehaviour
 
         _attackAction.action.performed -= HandleAttackPerformed;
         _attackAction.action.canceled -= HandleAttackCanceled;
+
+        _interactAction.action.performed -= HandleInteractPerformed;
+        _meleeAction.action.performed -= HandleMeleePerformed;
+        _slot1Action.action.performed -= HandleSlot1Performed;
+        _slot2Action.action.performed -= HandleSlot2Performed;
     }
 
     private void HandleMovePerformed(InputAction.CallbackContext context)
@@ -111,5 +136,25 @@ public class PlayerInputReader : MonoBehaviour
     private void HandleAttackCanceled(InputAction.CallbackContext context)
     {
         _isAttackHeld = false;
+    }
+
+    private void HandleInteractPerformed(InputAction.CallbackContext context)
+    {
+        InteractPressed?.Invoke();
+    }
+
+    private void HandleMeleePerformed(InputAction.CallbackContext context)
+    {
+        MeleePressed?.Invoke();
+    }
+
+    private void HandleSlot1Performed(InputAction.CallbackContext context)
+    {
+        Slot1Pressed?.Invoke();
+    }
+
+    private void HandleSlot2Performed(InputAction.CallbackContext context)
+    {
+        Slot2Pressed?.Invoke();
     }
 }
