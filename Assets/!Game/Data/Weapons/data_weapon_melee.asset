@@ -41,3 +41,9 @@ MonoBehaviour:
   _crosshairBloomPerShot: 6
   _crosshairMaxSize: 14
   _crosshairReturnSpeed: 16
+  _cameraShakeIntensity: 1.4
+  _cameraShakeDuration: 0.12
+  _cameraRecoilKick: 0.8
+  _hitReaction: 2
+  _hitReactionDuration: 0.45
+  _slowSpeedMultiplier: 1

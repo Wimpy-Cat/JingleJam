@@ -15,6 +15,7 @@ MonoBehaviour:
   _weaponName: Revolver
   _maxAmmo: 12
   _infiniteAmmo: 0
+  _killHealMultiplier: 1
   _weight: 0.12
   _fireMode: 0
   _deliveryType: 0
@@ -40,3 +41,9 @@ MonoBehaviour:
   _crosshairBloomPerShot: 16
   _crosshairMaxSize: 34
   _crosshairReturnSpeed: 10
+  _cameraShakeIntensity: 2.2
+  _cameraShakeDuration: 0.16
+  _cameraRecoilKick: 2.4
+  _hitReaction: 2
+  _hitReactionDuration: 0.3
+  _slowSpeedMultiplier: 1

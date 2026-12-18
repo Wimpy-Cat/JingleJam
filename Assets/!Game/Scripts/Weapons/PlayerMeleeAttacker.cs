@@ -88,7 +88,10 @@ public class PlayerMeleeAttacker : MonoBehaviour
                     hit.normal,
                     direction * _meleeWeapon.KnockbackImpulse,
                     _instigatorRoot,
-                    _meleeWeapon.KillHealMultiplier);
+                    _meleeWeapon.KillHealMultiplier,
+                    _meleeWeapon.HitReaction,
+                    _meleeWeapon.HitReactionDuration,
+                    _meleeWeapon.SlowSpeedMultiplier);
 
                 damageable.TakeDamage(info);
             }

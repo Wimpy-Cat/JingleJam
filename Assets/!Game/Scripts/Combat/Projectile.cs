@@ -134,7 +134,11 @@ public class Projectile : MonoBehaviour
                     center,
                     -dir,
                     dir * (_config.KnockbackImpulse * falloff),
-                    _instigator);
+                    _instigator,
+                    _config.KillHealMultiplier,
+                    _config.HitReaction,
+                    _config.HitReactionDuration,
+                    _config.SlowSpeedMultiplier);
 
                 damageable.TakeDamage(info);
             }
@@ -154,7 +158,11 @@ public class Projectile : MonoBehaviour
                 hitPoint,
                 hitNormal,
                 dir * _config.KnockbackImpulse,
-                _instigator);
+                _instigator,
+                _config.KillHealMultiplier,
+                _config.HitReaction,
+                _config.HitReactionDuration,
+                _config.SlowSpeedMultiplier);
 
             damageable.TakeDamage(info);
         }

@@ -375,7 +375,10 @@ public class PlayerWeaponController : MonoBehaviour
                         closestHit.normal,
                         shotDirection * _currentWeapon.KnockbackImpulse,
                         _instigatorRoot,
-                        _currentWeapon.KillHealMultiplier);
+                        _currentWeapon.KillHealMultiplier,
+                        _currentWeapon.HitReaction,
+                        _currentWeapon.HitReactionDuration,
+                        _currentWeapon.SlowSpeedMultiplier);
 
                     damageable.TakeDamage(info);
                 }

@@ -15,6 +15,7 @@ MonoBehaviour:
   _weaponName: SMG
   _maxAmmo: 60
   _infiniteAmmo: 0
+  _killHealMultiplier: 1
   _weight: 0.25
   _fireMode: 1
   _deliveryType: 0
@@ -40,3 +41,9 @@ MonoBehaviour:
   _crosshairBloomPerShot: 4
   _crosshairMaxSize: 28
   _crosshairReturnSpeed: 16
+  _cameraShakeIntensity: 0.7
+  _cameraShakeDuration: 0.07
+  _cameraRecoilKick: 0.4
+  _hitReaction: 1
+  _hitReactionDuration: 0.25
+  _slowSpeedMultiplier: 0.7

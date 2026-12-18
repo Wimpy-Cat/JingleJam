@@ -15,6 +15,7 @@ MonoBehaviour:
   _weaponName: Shotgun
   _maxAmmo: 10
   _infiniteAmmo: 0
+  _killHealMultiplier: 1
   _weight: 0.35
   _fireMode: 0
   _deliveryType: 0
@@ -40,3 +41,9 @@ MonoBehaviour:
   _crosshairBloomPerShot: 18
   _crosshairMaxSize: 42
   _crosshairReturnSpeed: 9
+  _cameraShakeIntensity: 3.2
+  _cameraShakeDuration: 0.2
+  _cameraRecoilKick: 3
+  _hitReaction: 2
+  _hitReactionDuration: 0.35
+  _slowSpeedMultiplier: 1

@@ -59,6 +59,17 @@ public class WeaponConfig : ScriptableObject
     [SerializeField] private float _crosshairMaxSize = 32f;
     [SerializeField] private float _crosshairReturnSpeed = 12f;
 
+    [Header("Camera Shake")]
+    [SerializeField] private float _cameraShakeIntensity = 0.8f;
+    [SerializeField] private float _cameraShakeDuration = 0.1f;
+    [SerializeField] private float _cameraRecoilKick = 0.6f;
+
+    [Header("Enemy Hit Reaction")]
+    [SerializeField] private EnemyHitReaction _hitReaction = EnemyHitReaction.Slow;
+    [SerializeField] private float _hitReactionDuration = 0.3f;
+    [Range(0.05f, 1f)]
+    [SerializeField] private float _slowSpeedMultiplier = 0.5f;
+
     public string WeaponName => _weaponName;
     public int MaxAmmo => _maxAmmo;
     public bool InfiniteAmmo => _infiniteAmmo;
@@ -86,4 +97,10 @@ public class WeaponConfig : ScriptableObject
     public float CrosshairBloomPerShot => _crosshairBloomPerShot;
     public float CrosshairMaxSize => _crosshairMaxSize;
     public float CrosshairReturnSpeed => _crosshairReturnSpeed;
+    public float CameraShakeIntensity => _cameraShakeIntensity;
+    public float CameraShakeDuration => _cameraShakeDuration;
+    public float CameraRecoilKick => _cameraRecoilKick;
+    public EnemyHitReaction HitReaction => _hitReaction;
+    public float HitReactionDuration => _hitReactionDuration;
+    public float SlowSpeedMultiplier => _slowSpeedMultiplier;
 }

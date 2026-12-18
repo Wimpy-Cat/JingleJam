@@ -13,6 +13,8 @@ public abstract class EnemyBase : MonoBehaviour
 
     public event Action Attacked;
     public event Action<EnemyBase> Defeated;
+    public event Action<float> Staggered;
+    public event Action StaggerEnded;
 
     protected Vector3 KnockbackVelocity;
     private IDamageable _targetDamageable;
@@ -26,10 +28,14 @@ public abstract class EnemyBase : MonoBehaviour
     private float _damageMultiplier = 1f;
     private float _enrageSpeedMultiplier = 1f;
     private float _enrageDamageMultiplier = 1f;
+    private float _slowTimer;
+    private float _slowSpeedMultiplier = 1f;
+    private float _staggerTimer;
     private bool _isEnraged;
 
     protected Transform Target => _target;
-    protected float EffectiveMoveSpeedMultiplier => _speedMultiplier * (_isEnraged ? _enrageSpeedMultiplier : 1f);
+    protected bool IsStaggered => _staggerTimer > 0f;
+    protected float EffectiveMoveSpeedMultiplier => _speedMultiplier * (_isEnraged ? _enrageSpeedMultiplier : 1f) * (_slowTimer > 0f ? _slowSpeedMultiplier : 1f);
 
     protected virtual void OnEnable()
     {
@@ -41,6 +47,9 @@ public abstract class EnemyBase : MonoBehaviour
         _lastDamageInstigator = null;
         _lastDamageKillHealMultiplier = 1f;
         _attackCooldownTimer = 0f;
+        _slowTimer = 0f;
+        _slowSpeedMultiplier = 1f;
+        _staggerTimer = 0f;
         _mainCollider.enabled = true;
 
         CacheTargetDamageable();
@@ -60,6 +69,13 @@ public abstract class EnemyBase : MonoBehaviour
 
         float deltaTime = Time.deltaTime;
         UpdateKnockbackDecay(deltaTime);
+        UpdateHitReactionTimers(deltaTime);
+
+        if (IsStaggered)
+        {
+            TickStaggered(deltaTime);
+            return;
+        }
 
         if (_attackCooldownTimer > 0f)
         {
@@ -88,6 +104,9 @@ public abstract class EnemyBase : MonoBehaviour
         _damageMultiplier = 1f;
         _enrageSpeedMultiplier = 1f;
         _enrageDamageMultiplier = 1f;
+        _slowTimer = 0f;
+        _slowSpeedMultiplier = 1f;
+        _staggerTimer = 0f;
         _isEnraged = false;
     }
 
@@ -105,6 +124,9 @@ public abstract class EnemyBase : MonoBehaviour
         _damageMultiplier = damageMultiplier;
         _enrageSpeedMultiplier = 1f;
         _enrageDamageMultiplier = 1f;
+        _slowTimer = 0f;
+        _slowSpeedMultiplier = 1f;
+        _staggerTimer = 0f;
         _isEnraged = false;
     }
 
@@ -137,6 +159,22 @@ public abstract class EnemyBase : MonoBehaviour
     {
     }
 
+    protected virtual void OnMoveSpeedChanged()
+    {
+    }
+
+    protected virtual void OnStaggered()
+    {
+    }
+
+    protected virtual void OnStaggerEnded()
+    {
+    }
+
+    protected virtual void TickStaggered(float deltaTime)
+    {
+    }
+
     protected virtual void OnEnemyDied()
     {
         _mainCollider.enabled = false;
@@ -160,6 +198,31 @@ public abstract class EnemyBase : MonoBehaviour
         else
         {
             _targetDamageable = null;
+        }
+    }
+
+    private void UpdateHitReactionTimers(float deltaTime)
+    {
+        if (_slowTimer > 0f)
+        {
+            _slowTimer -= deltaTime;
+            if (_slowTimer <= 0f)
+            {
+                _slowTimer = 0f;
+                _slowSpeedMultiplier = 1f;
+                OnMoveSpeedChanged();
+            }
+        }
+
+        if (_staggerTimer > 0f)
+        {
+            _staggerTimer -= deltaTime;
+            if (_staggerTimer <= 0f)
+            {
+                _staggerTimer = 0f;
+                OnStaggerEnded();
+                StaggerEnded?.Invoke();
+            }
         }
     }
 
@@ -199,6 +262,19 @@ public abstract class EnemyBase : MonoBehaviour
     {
         _lastDamageInstigator = damageInfo.Instigator;
         _lastDamageKillHealMultiplier = damageInfo.KillHealMultiplier;
+
+        if (damageInfo.HitReaction == EnemyHitReaction.Slow && damageInfo.HitReactionDuration > 0f)
+        {
+            _slowTimer = Mathf.Max(_slowTimer, damageInfo.HitReactionDuration);
+            _slowSpeedMultiplier = Mathf.Min(_slowSpeedMultiplier, Mathf.Clamp(damageInfo.SlowSpeedMultiplier, 0.05f, 1f));
+            OnMoveSpeedChanged();
+        }
+        else if (damageInfo.HitReaction == EnemyHitReaction.Stagger && damageInfo.HitReactionDuration > 0f)
+        {
+            _staggerTimer = Mathf.Max(_staggerTimer, damageInfo.HitReactionDuration);
+            OnStaggered();
+            Staggered?.Invoke(_staggerTimer);
+        }
 
         float knockbackScale = 1f - _config.KnockbackResistance;
         if (knockbackScale <= 0f)

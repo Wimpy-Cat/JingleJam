@@ -14,6 +14,7 @@ public class GroundEnemy : EnemyBase
         base.OnEnable();
 
         _navMeshAgent.enabled = true;
+        _navMeshAgent.isStopped = false;
         _navMeshAgent.autoBraking = true;
         _navMeshAgent.stoppingDistance = _config.StoppingDistance;
         ApplyMovementStats();
@@ -70,6 +71,39 @@ public class GroundEnemy : EnemyBase
         if (_navMeshAgent.enabled)
         {
             ApplyMovementStats();
+        }
+    }
+
+    protected override void OnMoveSpeedChanged()
+    {
+        if (_navMeshAgent.enabled)
+        {
+            ApplyMovementStats();
+        }
+    }
+
+    protected override void OnStaggered()
+    {
+        if (_navMeshAgent.enabled && _navMeshAgent.isOnNavMesh)
+        {
+            _navMeshAgent.isStopped = true;
+            _navMeshAgent.velocity = Vector3.zero;
+        }
+    }
+
+    protected override void OnStaggerEnded()
+    {
+        if (_navMeshAgent.enabled && _navMeshAgent.isOnNavMesh)
+        {
+            _navMeshAgent.isStopped = false;
+        }
+    }
+
+    protected override void TickStaggered(float deltaTime)
+    {
+        if (_navMeshAgent.enabled && _navMeshAgent.isOnNavMesh && KnockbackVelocity.sqrMagnitude > 0.01f)
+        {
+            _navMeshAgent.Move(KnockbackVelocity * deltaTime);
         }
     }
 

@@ -15,6 +15,7 @@ MonoBehaviour:
   _weaponName: Grenade Launcher
   _maxAmmo: 10
   _infiniteAmmo: 0
+  _killHealMultiplier: 1
   _weight: 0.7
   _fireMode: 0
   _deliveryType: 1
@@ -40,3 +41,9 @@ MonoBehaviour:
   _crosshairBloomPerShot: 12
   _crosshairMaxSize: 30
   _crosshairReturnSpeed: 9
+  _cameraShakeIntensity: 2.8
+  _cameraShakeDuration: 0.22
+  _cameraRecoilKick: 2.2
+  _hitReaction: 2
+  _hitReactionDuration: 0.45
+  _slowSpeedMultiplier: 1

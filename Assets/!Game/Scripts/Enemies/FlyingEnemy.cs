@@ -54,6 +54,11 @@ public class FlyingEnemy : EnemyBase
         }
     }
 
+    protected override void TickStaggered(float deltaTime)
+    {
+        _desiredVelocity = Vector3.zero;
+    }
+
     protected override void OnEnemyDied()
     {
         _desiredVelocity = Vector3.zero;

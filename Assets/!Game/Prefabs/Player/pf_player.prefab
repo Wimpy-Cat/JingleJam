@@ -165,9 +165,17 @@ MonoBehaviour:
   _inputReader: {fileID: 677430532088505983}
   _playerMovement: {fileID: 2067884653664583346}
   _playerSlider: {fileID: 8869718237295395069}
+  _weaponController: {fileID: 6786940684537356160}
+  _playerHealth: {fileID: 6513660437728365282}
   _playerRootTransform: {fileID: 6676411281596267828}
   _cameraPivotTransform: {fileID: 7276288829770769742}
   _playerCamera: {fileID: 5372176571891950253}
+  _recoilReturnSpeed: 16
+  _maxRecoilPitch: 6
+  _damageShakeIntensity: 3.2
+  _damageShakeDuration: 0.22
+  _damageShakeReferenceAmount: 25
+  _minDamageShakeFactor: 0.45
 --- !u!114 &885499352251967902
 MonoBehaviour:
   m_ObjectHideFlags: 0

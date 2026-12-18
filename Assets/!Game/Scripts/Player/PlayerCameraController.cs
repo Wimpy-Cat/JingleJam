@@ -8,13 +8,36 @@ public class PlayerCameraController : MonoBehaviour
     [SerializeField] private PlayerInputReader _inputReader;
     [SerializeField] private PlayerMovement _playerMovement;
     [SerializeField] private PlayerSlider _playerSlider;
+    [SerializeField] private PlayerWeaponController _weaponController;
+    [SerializeField] private Health _playerHealth;
     [SerializeField] private Transform _playerRootTransform;
     [SerializeField] private Transform _cameraPivotTransform;
     [SerializeField] private Camera _playerCamera;
 
+    [Header("Recoil Return")]
+    [SerializeField] private float _recoilReturnSpeed = 16f;
+    [SerializeField] private float _maxRecoilPitch = 6f;
+
+    [Header("Damage Shake")]
+    [SerializeField] private float _damageShakeIntensity = 3.2f;
+    [SerializeField] private float _damageShakeDuration = 0.22f;
+    [SerializeField] private float _damageShakeReferenceAmount = 25f;
+    [SerializeField] private float _minDamageShakeFactor = 0.45f;
+
     private float _pitch;
     private float _currentTilt;
+    private float _shakeTimer;
+    private float _shakeDuration;
+    private float _shakeIntensity;
+    private float _recoilPitch;
+    private Vector3 _shakeOffset;
     private bool _isUiBlocked;
+
+    private void OnEnable()
+    {
+        _weaponController.Fired += HandleWeaponFired;
+        _playerHealth.Damaged += HandlePlayerDamaged;
+    }
 
     private void Start()
     {
@@ -41,8 +64,15 @@ public class PlayerCameraController : MonoBehaviour
     {
         float deltaTime = Time.deltaTime;
         UpdateCameraHeight(deltaTime);
+        UpdateCameraShake(deltaTime);
         UpdateCameraTilt(deltaTime);
         UpdateDynamicFov(deltaTime);
+    }
+
+    private void OnDisable()
+    {
+        _weaponController.Fired -= HandleWeaponFired;
+        _playerHealth.Damaged -= HandlePlayerDamaged;
     }
 
     public void SetUiBlocked(bool isBlocked)
@@ -95,6 +125,65 @@ public class PlayerCameraController : MonoBehaviour
         _cameraPivotTransform.localPosition = localPos;
     }
 
+    private void HandleWeaponFired(WeaponConfig weapon)
+    {
+        TriggerShake(weapon.CameraShakeIntensity, weapon.CameraShakeDuration);
+
+        if (weapon.CameraRecoilKick > 0f)
+        {
+            _recoilPitch = Mathf.Min(_recoilPitch + weapon.CameraRecoilKick, _maxRecoilPitch);
+        }
+    }
+
+    private void HandlePlayerDamaged(DamageInfo damageInfo)
+    {
+        float ratio = Mathf.Clamp01(damageInfo.Amount / Mathf.Max(1f, _damageShakeReferenceAmount));
+        float factor = Mathf.Lerp(_minDamageShakeFactor, 1f, ratio);
+        TriggerShake(_damageShakeIntensity * factor, _damageShakeDuration);
+    }
+
+    private void TriggerShake(float intensity, float duration)
+    {
+        if (duration <= 0f || intensity <= 0f)
+        {
+            return;
+        }
+
+        _shakeDuration = Mathf.Max(_shakeDuration, duration);
+        _shakeTimer = Mathf.Max(_shakeTimer, duration);
+        _shakeIntensity = Mathf.Max(_shakeIntensity, intensity);
+    }
+
+    private void UpdateCameraShake(float deltaTime)
+    {
+        if (_recoilPitch > 0f)
+        {
+            _recoilPitch = Mathf.MoveTowards(_recoilPitch, 0f, _recoilReturnSpeed * deltaTime);
+        }
+
+        if (_shakeTimer <= 0f)
+        {
+            _shakeOffset = Vector3.zero;
+            _shakeIntensity = 0f;
+            _shakeDuration = 0f;
+            return;
+        }
+
+        _shakeTimer -= deltaTime;
+        if (_shakeTimer <= 0f)
+        {
+            _shakeOffset = Vector3.zero;
+            _shakeIntensity = 0f;
+            _shakeDuration = 0f;
+            return;
+        }
+
+        float strength = (_shakeTimer / Mathf.Max(0.001f, _shakeDuration)) * _shakeIntensity;
+        _shakeOffset.x = Random.Range(-strength, strength);
+        _shakeOffset.y = Random.Range(-strength, strength) * 0.7f;
+        _shakeOffset.z = Random.Range(-strength, strength) * 0.5f;
+    }
+
     private void UpdateCameraTilt(float deltaTime)
     {
         float strafeInput = _inputReader.MoveInput.x;
@@ -107,7 +196,10 @@ public class PlayerCameraController : MonoBehaviour
         }
 
         _currentTilt = Mathf.Lerp(_currentTilt, targetTilt, _config.TiltSpeed * deltaTime);
-        _cameraPivotTransform.localRotation = Quaternion.Euler(_pitch, 0f, _currentTilt);
+        _cameraPivotTransform.localRotation = Quaternion.Euler(
+            _pitch - _recoilPitch + _shakeOffset.x,
+            _shakeOffset.y,
+            _currentTilt + _shakeOffset.z);
     }
 
     private void UpdateDynamicFov(float deltaTime)

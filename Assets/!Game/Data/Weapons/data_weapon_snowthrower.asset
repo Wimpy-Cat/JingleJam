@@ -15,6 +15,7 @@ MonoBehaviour:
   _weaponName: Snowthrower
   _maxAmmo: 100
   _infiniteAmmo: 0
+  _killHealMultiplier: 1
   _weight: 0.55
   _fireMode: 1
   _deliveryType: 1
@@ -40,3 +41,9 @@ MonoBehaviour:
   _crosshairBloomPerShot: 2.5
   _crosshairMaxSize: 28
   _crosshairReturnSpeed: 14
+  _cameraShakeIntensity: 0.4
+  _cameraShakeDuration: 0.06
+  _cameraRecoilKick: 0.2
+  _hitReaction: 1
+  _hitReactionDuration: 1.2
+  _slowSpeedMultiplier: 0.35

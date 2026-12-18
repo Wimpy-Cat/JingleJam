@@ -15,6 +15,7 @@ MonoBehaviour:
   _weaponName: Pistol
   _maxAmmo: 24
   _infiniteAmmo: 1
+  _killHealMultiplier: 1
   _weight: 0.05
   _fireMode: 0
   _deliveryType: 0
@@ -40,3 +41,9 @@ MonoBehaviour:
   _crosshairBloomPerShot: 9
   _crosshairMaxSize: 26
   _crosshairReturnSpeed: 14
+  _cameraShakeIntensity: 0.8
+  _cameraShakeDuration: 0.09
+  _cameraRecoilKick: 0.6
+  _hitReaction: 1
+  _hitReactionDuration: 0.22
+  _slowSpeedMultiplier: 0.75
