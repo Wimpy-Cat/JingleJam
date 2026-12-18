@@ -18,6 +18,7 @@ public class PlayerCameraController : MonoBehaviour
 
     private void Start()
     {
+        GameSettings.EnsureLoaded();
         _playerCamera.fieldOfView = _config.BaseFov;
     }
 
@@ -76,12 +77,13 @@ public class PlayerCameraController : MonoBehaviour
     private void UpdateMouseLook()
     {
         Vector2 lookInput = _inputReader.LookInput;
-        float mouseX = lookInput.x * _config.LookSensitivity;
-        float mouseY = lookInput.y * _config.LookSensitivity;
+        float sensitivity = _config.LookSensitivity * GameSettings.MouseSensitivity;
+        float mouseX = lookInput.x * sensitivity;
+        float mouseY = lookInput.y * sensitivity;
 
         _playerRootTransform.Rotate(Vector3.up * mouseX);
 
-        _pitch -= mouseY;
+        _pitch += GameSettings.InvertY ? mouseY : -mouseY;
         _pitch = Mathf.Clamp(_pitch, -_config.MaxPitchAngle, _config.MaxPitchAngle);
     }
 
