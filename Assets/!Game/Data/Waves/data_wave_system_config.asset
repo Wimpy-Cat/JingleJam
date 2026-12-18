@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0366b9002144a33428aed69f897cdc49, type: 3}
+  m_Name: data_wave_system_config
+  m_EditorClassIdentifier: Assembly-CSharp::WaveSystemConfig
+  _presets:
+  - _durationSeconds: 90
+    _spawnInterval: 2.2
+    _maxAliveEnemies: 10
+    _healthMultiplier: 1
+    _speedMultiplier: 1
+    _damageMultiplier: 1
+    _enemyPool:
+    - _enemyPrefab: {fileID: 9073964091237295480, guid: 2cfa2866f0f9d564b9fbea8890fc87ea, type: 3}
+      _weight: 1
+  - _durationSeconds: 105
+    _spawnInterval: 1.8
+    _maxAliveEnemies: 14
+    _healthMultiplier: 1.15
+    _speedMultiplier: 1.05
+    _damageMultiplier: 1.1
+    _enemyPool:
+    - _enemyPrefab: {fileID: 9073964091237295480, guid: 2cfa2866f0f9d564b9fbea8890fc87ea, type: 3}
+      _weight: 0.65
+    - _enemyPrefab: {fileID: 3572503796684196171, guid: ec06213982bcd2d42b33c9f16bafd233, type: 3}
+      _weight: 0.35
+  - _durationSeconds: 120
+    _spawnInterval: 1.5
+    _maxAliveEnemies: 18
+    _healthMultiplier: 1.3
+    _speedMultiplier: 1.1
+    _damageMultiplier: 1.25
+    _enemyPool:
+    - _enemyPrefab: {fileID: 9073964091237295480, guid: 2cfa2866f0f9d564b9fbea8890fc87ea, type: 3}
+      _weight: 0.5
+    - _enemyPrefab: {fileID: 3572503796684196171, guid: ec06213982bcd2d42b33c9f16bafd233, type: 3}
+      _weight: 0.3
+    - _enemyPrefab: {fileID: 4054032330254932947, guid: 68f3de32454844a40aa9d246215f97bc, type: 3}
+      _weight: 0.2
+  _extraDurationPerWave: 15
+  _maxWaveDuration: 240
+  _spawnIntervalDecayPerWave: 0.92
+  _minSpawnInterval: 0.55
+  _extraMaxAlivePerWave: 2
+  _maxAliveCap: 40
+  _healthMultiplierStep: 0.2
+  _speedMultiplierStep: 0.06
+  _damageMultiplierStep: 0.15
+  _enrageSpeedMultiplier: 1.65
+  _enrageDamageMultiplier: 1.25
+  _intermissionDuration: 25
+  _minSpawnRadius: 10
+  _maxSpawnRadius: 22
+  _navMeshSampleDistance: 4
+  _maxSpawnAttempts: 12
+  _flyingSpawnHeightOffset: 2
+  _giftSpawnDelay: 12
+  _giftSpawnYOffset: 0.6
