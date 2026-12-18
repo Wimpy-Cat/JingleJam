@@ -13,6 +13,7 @@ public class PlayerSlider : MonoBehaviour
     public event Action<bool> SlideStateChanged;
 
     private bool _isSliding;
+    private float _slideCooldownTimer;
 
     public bool IsSliding => _isSliding;
 
@@ -24,6 +25,11 @@ public class PlayerSlider : MonoBehaviour
         float slideSpeedMultiplier,
         float deltaTime)
     {
+        if (!_isSliding && _slideCooldownTimer > 0f)
+        {
+            _slideCooldownTimer -= deltaTime;
+        }
+
         UpdateSlideState(isGrounded, wishDirection, slideSpeedMultiplier, ref velocity);
         UpdateColliderHeight(deltaTime);
 
@@ -43,6 +49,7 @@ public class PlayerSlider : MonoBehaviour
         }
 
         _isSliding = false;
+        _slideCooldownTimer = _config.SlideCooldown;
         SlideStateChanged?.Invoke(false);
     }
 
@@ -54,7 +61,7 @@ public class PlayerSlider : MonoBehaviour
     {
         bool wantsSlide = _inputReader.IsSlideHeld;
 
-        if (wantsSlide && isGrounded && !_isSliding)
+        if (wantsSlide && isGrounded && !_isSliding && _slideCooldownTimer <= 0f)
         {
             StartSlide(wishDirection, slideSpeedMultiplier, ref velocity);
             return;

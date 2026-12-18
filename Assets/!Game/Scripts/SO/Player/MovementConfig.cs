@@ -38,6 +38,7 @@ public class MovementConfig : ScriptableObject
     [SerializeField] private float _slideInitialSpeed = 22f;
     [SerializeField] private float _slideMinSpeed = 6f;
     [SerializeField] private float _slideSteerControl = 12f;
+    [SerializeField] private float _slideCooldown = 0.6f;
     [SerializeField] private float _standingHeight = 2f;
     [SerializeField] private float _slideHeight = 1f;
     [SerializeField] private float _heightTransitionSpeed = 18f;
@@ -83,6 +84,7 @@ public class MovementConfig : ScriptableObject
     public float SlideInitialSpeed => _slideInitialSpeed;
     public float SlideMinSpeed => _slideMinSpeed;
     public float SlideSteerControl => _slideSteerControl;
+    public float SlideCooldown => _slideCooldown;
     public float StandingHeight => _standingHeight;
     public float SlideHeight => _slideHeight;
     public float HeightTransitionSpeed => _heightTransitionSpeed;
