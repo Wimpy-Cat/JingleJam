@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 6302632621351769960}
   - component: {fileID: 247235668648416438}
   - component: {fileID: 3572503796684196171}
+  - component: {fileID: 3064315142745224707}
   m_Layer: 8
   m_Name: pf_enemy_flying
   m_TagString: Untagged
@@ -204,3 +205,22 @@ MonoBehaviour:
   _mainCollider: {fileID: 4136961398814277499}
   _target: {fileID: 0}
   _rigidbody: {fileID: 6302632621351769960}
+--- !u!114 &3064315142745224707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8651002822127874805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa35d423df3bc842ad0e02fb18fc0e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFeedback
+  _health: {fileID: 247235668648416438}
+  _renderers:
+  - {fileID: 686467902976886431}
+  _flashColor: {r: 1, g: 0.1, b: 0.1, a: 1}
+  _flashEmissionColor: {r: 0.95, g: 0.08, b: 0.08, a: 1}
+  _flashDuration: 0.12
+  _deathVfxYOffset: 0

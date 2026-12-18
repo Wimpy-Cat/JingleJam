@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 5062878186304927186}
   - component: {fileID: 3943518396053118164}
   - component: {fileID: 4054032330254932947}
+  - component: {fileID: 8056397270316050969}
   m_Layer: 8
   m_Name: pf_enemy_heavy
   m_TagString: Untagged
@@ -201,3 +202,22 @@ MonoBehaviour:
   _mainCollider: {fileID: 1418589847858217085}
   _target: {fileID: 0}
   _navMeshAgent: {fileID: 5062878186304927186}
+--- !u!114 &8056397270316050969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6050712003236981465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa35d423df3bc842ad0e02fb18fc0e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFeedback
+  _health: {fileID: 3943518396053118164}
+  _renderers:
+  - {fileID: 8157669654320974963}
+  _flashColor: {r: 1, g: 0.1, b: 0.1, a: 1}
+  _flashEmissionColor: {r: 0.95, g: 0.08, b: 0.08, a: 1}
+  _flashDuration: 0.12
+  _deathVfxYOffset: 0.9

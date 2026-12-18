@@ -26,6 +26,7 @@ GameObject:
   - component: {fileID: 1758875248360595691}
   - component: {fileID: 9096639266916337977}
   - component: {fileID: 1137458289175789530}
+  - component: {fileID: 6442090254375152874}
   m_Layer: 6
   m_Name: pf_player
   m_TagString: Untagged
@@ -239,6 +240,10 @@ MonoBehaviour:
     _count: 24
   - _prefab: {fileID: 3357928263964771201, guid: fa9e76e8eeb08ac47aefcef8b0e87731, type: 3}
     _count: 20
+  - _prefab: {fileID: 6566173600881187413, guid: 244f47508ff56a24d986f044c76fb7c4, type: 3}
+    _count: 12
+  - _prefab: {fileID: 1753039379205371623, guid: c5305f8a23ed31c449c520e758e318e0, type: 3}
+    _count: 6
 --- !u!114 &210103305939458245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -356,6 +361,21 @@ MonoBehaviour:
   _playerHealth: {fileID: 6513660437728365282}
   _menuSceneName: scn_main_menu
   _loadDelay: 0
+--- !u!114 &6442090254375152874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644502235475737469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42629fa9aab36684f9aa73319949c87d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBloodVfxHandler
+  _vfxPool: {fileID: 2729063489477920216}
+  _hitBloodPrefab: {fileID: 6566173600881187413, guid: 244f47508ff56a24d986f044c76fb7c4, type: 3}
+  _deathBloodPrefab: {fileID: 1753039379205371623, guid: c5305f8a23ed31c449c520e758e318e0, type: 3}
 --- !u!1 &3281060675474572320
 GameObject:
   m_ObjectHideFlags: 0
