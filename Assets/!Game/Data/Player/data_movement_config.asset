@@ -12,41 +12,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5fe035847c1e0941a6bb183665c94bf, type: 3}
   m_Name: data_movement_config
   m_EditorClassIdentifier: Assembly-CSharp::MovementConfig
-  _runSpeed: 15
-  _defaultGroundAcceleration: 85
-  _defaultGroundDeceleration: 55
+  _runSpeed: 13
+  _defaultGroundAcceleration: 50
+  _defaultGroundDeceleration: 50
   _defaultSlideDeceleration: 9
   _surfaceProfiles:
   - {fileID: 11400000, guid: 315f5ca0fd709a348bf57cfb34266009, type: 2}
-  _airAcceleration: 28
-  _airSpeedCap: 15
-  _bhopSpeedGain: 1.8
+  _airAcceleration: 7
+  _airSpeedCap: 7
+  _bhopSpeedGain: 1.2
   _bhopWindowTime: 0.12
-  _maxHorizontalSpeed: 32
-  _jumpForce: 11.5
+  _maxHorizontalSpeed: 15
+  _jumpForce: 10
   _gravity: 30
   _coyoteTime: 0.12
   _jumpBufferTime: 0.14
   _groundedDownForce: -2
   _wallJumpWindow: 0.18
   _wallJumpBufferTime: 0.14
-  _wallJumpVerticalForce: 12
-  _wallJumpHorizontalSpeed: 16
+  _wallJumpVerticalForce: 6
+  _wallJumpHorizontalSpeed: 10
   _wallJumpSpeedGain: 2
   _wallJumpMinNormalDot: 0.25
   _wallMaxNormalY: 0.25
   _wallMask:
     serializedVersion: 2
-    m_Bits: 4294967103
-  _slideInitialSpeed: 22
+    m_Bits: 311
+  _slideInitialSpeed: 20
   _slideMinSpeed: 6
-  _slideSteerControl: 12
+  _slideSteerControl: 10
   _standingHeight: 2
   _slideHeight: 1
-  _heightTransitionSpeed: 18
+  _heightTransitionSpeed: 15
   _ceilingMask:
     serializedVersion: 2
-    m_Bits: 4294967103
+    m_Bits: 311
   _lookSensitivity: 0.15
   _maxPitchAngle: 89
   _standingCameraY: 1.65
