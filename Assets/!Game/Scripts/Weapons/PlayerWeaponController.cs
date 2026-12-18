@@ -15,6 +15,7 @@ public class PlayerWeaponController : MonoBehaviour
     [SerializeField] private float _emptyDiscardDelay = 0.35f;
 
     public event Action<WeaponConfig> WeaponEquipped;
+    public event Action<WeaponConfig, Material> WeaponSkinApplied;
     public event Action<int, int> AmmoChanged;
     public event Action<int> SlotChanged;
     public event Action<WeaponConfig> Fired;
@@ -27,6 +28,7 @@ public class PlayerWeaponController : MonoBehaviour
 
     private WeaponConfig _currentWeapon;
     private WeaponConfig _bonusWeapon;
+    private Material _bonusSkinMaterial;
     private int _currentAmmo;
     private int _bonusAmmo;
     private int _activeSlotIndex;
@@ -41,6 +43,7 @@ public class PlayerWeaponController : MonoBehaviour
     public int CurrentAmmo => _currentAmmo;
     public int ActiveSlotIndex => _activeSlotIndex;
     public WeaponConfig BonusWeapon => _bonusWeapon;
+    public Material BonusSkinMaterial => _bonusSkinMaterial;
     public int BonusAmmo => _activeSlotIndex == 1 ? _currentAmmo : _bonusAmmo;
     public bool HasBonusWeapon => _bonusWeapon != null;
 
@@ -92,24 +95,28 @@ public class PlayerWeaponController : MonoBehaviour
         ApplyWeaponState(newWeapon, ammo);
     }
 
-    public void EquipBonusWeapon(WeaponConfig newWeapon, int ammo)
+    public void EquipBonusWeapon(WeaponConfig newWeapon, int ammo, Material skinMaterial = null)
     {
         _bonusWeapon = newWeapon;
+        _bonusSkinMaterial = skinMaterial;
         _bonusAmmo = newWeapon.InfiniteAmmo ? -1 : ammo;
         _activeSlotIndex = 1;
         ApplyWeaponState(_bonusWeapon, _bonusAmmo);
+        WeaponSkinApplied?.Invoke(_bonusWeapon, _bonusSkinMaterial);
         SlotChanged?.Invoke(_activeSlotIndex);
     }
 
-    public WeaponSlotEntry SwapBonusWeapon(WeaponConfig incomingWeapon, int incomingAmmo)
+    public WeaponSlotEntry SwapBonusWeapon(WeaponConfig incomingWeapon, int incomingAmmo, Material incomingSkinMaterial = null)
     {
         int outgoingAmmo = _activeSlotIndex == 1 ? _currentAmmo : _bonusAmmo;
-        WeaponSlotEntry previous = new WeaponSlotEntry(_bonusWeapon, outgoingAmmo);
+        WeaponSlotEntry previous = new WeaponSlotEntry(_bonusWeapon, outgoingAmmo, _bonusSkinMaterial);
 
         _bonusWeapon = incomingWeapon;
+        _bonusSkinMaterial = incomingSkinMaterial;
         _bonusAmmo = incomingWeapon.InfiniteAmmo ? -1 : incomingAmmo;
         _activeSlotIndex = 1;
         ApplyWeaponState(_bonusWeapon, _bonusAmmo);
+        WeaponSkinApplied?.Invoke(_bonusWeapon, _bonusSkinMaterial);
         SlotChanged?.Invoke(_activeSlotIndex);
         return previous;
     }
@@ -130,6 +137,7 @@ public class PlayerWeaponController : MonoBehaviour
 
             _activeSlotIndex = 0;
             ApplyWeaponState(_starterWeapon, -1);
+            WeaponSkinApplied?.Invoke(_starterWeapon, null);
             SlotChanged?.Invoke(_activeSlotIndex);
             return;
         }
@@ -138,6 +146,7 @@ public class PlayerWeaponController : MonoBehaviour
         {
             _activeSlotIndex = 1;
             ApplyWeaponState(_bonusWeapon, _bonusAmmo);
+            WeaponSkinApplied?.Invoke(_bonusWeapon, _bonusSkinMaterial);
             SlotChanged?.Invoke(_activeSlotIndex);
         }
     }
@@ -308,9 +317,11 @@ public class PlayerWeaponController : MonoBehaviour
 
         WeaponDiscarded?.Invoke(_currentWeapon);
         _bonusWeapon = null;
+        _bonusSkinMaterial = null;
         _bonusAmmo = 0;
         _activeSlotIndex = 0;
         ApplyWeaponState(_starterWeapon, -1);
+        WeaponSkinApplied?.Invoke(_starterWeapon, null);
         SlotChanged?.Invoke(_activeSlotIndex);
     }
 

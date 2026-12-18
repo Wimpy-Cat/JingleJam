@@ -15,10 +15,10 @@ public class WeaponLockerStorage : MonoBehaviour
         return _storedWeapons[index];
     }
 
-    public void StoreWeapon(WeaponConfig weapon, int ammo)
+    public void StoreWeapon(WeaponConfig weapon, int ammo, Material skinMaterial = null)
     {
         int storedAmmo = weapon.InfiniteAmmo ? -1 : ammo;
-        _storedWeapons.Add(new WeaponSlotEntry(weapon, storedAmmo));
+        _storedWeapons.Add(new WeaponSlotEntry(weapon, storedAmmo, skinMaterial));
         ContentsChanged?.Invoke();
     }
 
@@ -34,12 +34,12 @@ public class WeaponLockerStorage : MonoBehaviour
         if (!weaponController.HasBonusWeapon)
         {
             _storedWeapons.RemoveAt(lockerIndex);
-            weaponController.EquipBonusWeapon(selected.Config, selected.Ammo);
+            weaponController.EquipBonusWeapon(selected.Config, selected.Ammo, selected.SkinMaterial);
             ContentsChanged?.Invoke();
             return true;
         }
 
-        WeaponSlotEntry previousPlayerWeapon = weaponController.SwapBonusWeapon(selected.Config, selected.Ammo);
+        WeaponSlotEntry previousPlayerWeapon = weaponController.SwapBonusWeapon(selected.Config, selected.Ammo, selected.SkinMaterial);
         _storedWeapons[lockerIndex] = previousPlayerWeapon;
         ContentsChanged?.Invoke();
         return true;

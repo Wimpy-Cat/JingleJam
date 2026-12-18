@@ -70,6 +70,10 @@ public class WeaponConfig : ScriptableObject
     [Range(0.05f, 1f)]
     [SerializeField] private float _slowSpeedMultiplier = 0.5f;
 
+    [Header("World Model & Skins")]
+    [SerializeField] private GameObject _worldModelPrefab;
+    [SerializeField] private Material[] _skinMaterials;
+
     public string WeaponName => _weaponName;
     public int MaxAmmo => _maxAmmo;
     public bool InfiniteAmmo => _infiniteAmmo;
@@ -103,4 +107,6 @@ public class WeaponConfig : ScriptableObject
     public EnemyHitReaction HitReaction => _hitReaction;
     public float HitReactionDuration => _hitReactionDuration;
     public float SlowSpeedMultiplier => _slowSpeedMultiplier;
+    public GameObject WorldModelPrefab => _worldModelPrefab;
+    public Material[] SkinMaterials => _skinMaterials;
 }

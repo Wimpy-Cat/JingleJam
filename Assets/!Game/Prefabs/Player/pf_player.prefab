@@ -253,6 +253,8 @@ MonoBehaviour:
     _count: 12
   - _prefab: {fileID: 1753039379205371623, guid: c5305f8a23ed31c449c520e758e318e0, type: 3}
     _count: 6
+  - _prefab: {fileID: 4532715447598503748, guid: 9c1a1b1888b660c41856def2b67bd588, type: 3}
+    _count: 3
 --- !u!114 &210103305939458245
 MonoBehaviour:
   m_ObjectHideFlags: 0
