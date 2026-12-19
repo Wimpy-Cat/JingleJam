@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 3943518396053118164}
   - component: {fileID: 4054032330254932947}
   - component: {fileID: 8056397270316050969}
+  - component: {fileID: 8241953193571043998}
   m_Layer: 8
   m_Name: pf_enemy_heavy
   m_TagString: Untagged
@@ -165,7 +166,7 @@ NavMeshAgent:
   avoidancePriority: 50
   m_AngularSpeed: 900
   m_StoppingDistance: 2
-  m_AutoTraverseOffMeshLink: 1
+  m_AutoTraverseOffMeshLink: 0
   m_AutoBraking: 1
   m_AutoRepath: 1
   m_Height: 2.4
@@ -202,6 +203,7 @@ MonoBehaviour:
   _mainCollider: {fileID: 1418589847858217085}
   _target: {fileID: 0}
   _navMeshAgent: {fileID: 5062878186304927186}
+  _jumpController: {fileID: 8241953193571043998}
 --- !u!114 &8056397270316050969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,3 +223,22 @@ MonoBehaviour:
   _flashEmissionColor: {r: 0.95, g: 0.08, b: 0.08, a: 1}
   _flashDuration: 0.12
   _deathVfxYOffset: 0.9
+--- !u!114 &8241953193571043998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6050712003236981465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d92409540473c240ab69c6c08ed3a08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyJumpController
+  _config: {fileID: 11400000, guid: b31a338144efd464d97da58f16f4e42a, type: 2}
+  _navMeshAgent: {fileID: 5062878186304927186}
+  _surfaceMask:
+    serializedVersion: 2
+    m_Bits: 4294966843
+  _navSampleRadius: 0.9
+  _ledgeInset: 0.45

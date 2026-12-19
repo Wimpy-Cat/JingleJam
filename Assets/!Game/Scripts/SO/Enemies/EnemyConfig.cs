@@ -26,9 +26,22 @@ public class EnemyConfig : ScriptableObject
     [SerializeField] private float _brakingDeceleration = 120f;
 
     [Header("Flying")]
-    [SerializeField] private float _hoverHeightOffset = 2f;
+    [SerializeField] private float _hoverHeightOffset = 1.35f;
     [SerializeField] private float _hoverBobAmplitude = 0.35f;
     [SerializeField] private float _hoverBobFrequency = 2.5f;
+    [SerializeField] private float _climbSpeedMultiplier = 1.6f;
+
+    [Header("Jump & Drop")]
+    [SerializeField] private float _jumpSpeed = 8f;
+    [SerializeField] private float _minJumpDuration = 0.25f;
+    [SerializeField] private float _jumpUpArcHeight = 1.35f;
+    [SerializeField] private float _dropDownArcHeight = 0.55f;
+    [SerializeField] private float _minVerticalDiff = 0.45f;
+    [SerializeField] private float _maxJumpUpHeight = 3.2f;
+    [SerializeField] private float _maxDropDownHeight = 10f;
+    [SerializeField] private float _jumpProbeDistance = 1.6f;
+    [SerializeField] private float _jumpCheckInterval = 0.16f;
+    [SerializeField] private float _jumpCooldown = 0.35f;
 
     [Header("Kill Reward")]
     [SerializeField] private float _killHealAmount = 10f;
@@ -48,5 +61,16 @@ public class EnemyConfig : ScriptableObject
     public float HoverHeightOffset => _hoverHeightOffset;
     public float HoverBobAmplitude => _hoverBobAmplitude;
     public float HoverBobFrequency => _hoverBobFrequency;
+    public float ClimbSpeedMultiplier => _climbSpeedMultiplier;
+    public float JumpSpeed => _jumpSpeed;
+    public float MinJumpDuration => _minJumpDuration;
+    public float JumpUpArcHeight => _jumpUpArcHeight;
+    public float DropDownArcHeight => _dropDownArcHeight;
+    public float MinVerticalDiff => _minVerticalDiff;
+    public float MaxJumpUpHeight => _maxJumpUpHeight;
+    public float MaxDropDownHeight => _maxDropDownHeight;
+    public float JumpProbeDistance => _jumpProbeDistance;
+    public float JumpCheckInterval => _jumpCheckInterval;
+    public float JumpCooldown => _jumpCooldown;
     public float KillHealAmount => _killHealAmount;
 }

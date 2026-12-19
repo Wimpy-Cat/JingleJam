@@ -27,4 +27,15 @@ MonoBehaviour:
   _hoverHeightOffset: 0
   _hoverBobAmplitude: 0
   _hoverBobFrequency: 0
+  _climbSpeedMultiplier: 1.6
+  _jumpSpeed: 9.5
+  _minJumpDuration: 0.25
+  _jumpUpArcHeight: 1.35
+  _dropDownArcHeight: 0.55
+  _minVerticalDiff: 0.45
+  _maxJumpUpHeight: 3.2
+  _maxDropDownHeight: 10
+  _jumpProbeDistance: 1.6
+  _jumpCheckInterval: 0.16
+  _jumpCooldown: 0.35
   _killHealAmount: 8

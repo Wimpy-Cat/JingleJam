@@ -15,16 +15,27 @@ MonoBehaviour:
   _maxHealth: 60
   _moveSpeed: 7.5
   _rotationSpeed: 16
-  _stoppingDistance: 2.4
+  _stoppingDistance: 1.5
   _knockbackResistance: 0.25
   _knockbackDamping: 10
   _attackDamage: 12
-  _attackRange: 2.8
+  _attackRange: 3
   _attackCooldown: 1
   _pathUpdateInterval: 0.15
   _acceleration: 70
   _brakingDeceleration: 120
-  _hoverHeightOffset: 2.2
+  _hoverHeightOffset: 1.35
   _hoverBobAmplitude: 0.35
   _hoverBobFrequency: 2.5
+  _climbSpeedMultiplier: 1.6
+  _jumpSpeed: 8
+  _minJumpDuration: 0.25
+  _jumpUpArcHeight: 1.35
+  _dropDownArcHeight: 0.55
+  _minVerticalDiff: 0.45
+  _maxJumpUpHeight: 3.2
+  _maxDropDownHeight: 10
+  _jumpProbeDistance: 1.6
+  _jumpCheckInterval: 0.16
+  _jumpCooldown: 0.35
   _killHealAmount: 12

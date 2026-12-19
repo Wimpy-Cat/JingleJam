@@ -33,17 +33,33 @@ public class FlyingEnemy : EnemyBase
     protected override void TickMovement(Vector3 toTarget, float deltaTime)
     {
         float bobOffset = Mathf.Sin(Time.time * _config.HoverBobFrequency + _hoverPhaseOffset) * _config.HoverBobAmplitude;
+        float speed = _config.MoveSpeed * EffectiveMoveSpeedMultiplier;
+
+        // Hover at chest/head height so 3D distance stays inside AttackRange even on elevated platforms
         Vector3 desiredPoint = Target.position + Vector3.up * (_config.HoverHeightOffset + bobOffset);
         Vector3 toDesiredPoint = desiredPoint - transform.position;
-
         float horizontalDist = new Vector2(toTarget.x, toTarget.z).magnitude;
+
         if (horizontalDist > _config.StoppingDistance)
         {
-            _desiredVelocity = toDesiredPoint.normalized * (_config.MoveSpeed * EffectiveMoveSpeedMultiplier);
+            Vector3 direction = toDesiredPoint.sqrMagnitude > 0.0001f ? toDesiredPoint.normalized : Vector3.up;
+            _desiredVelocity = direction * speed;
+
+            // Boost vertical climb when player is on higher ground so enemy clears ledges instead of hitting their side
+            if (toDesiredPoint.y > 0.25f)
+            {
+                float climbSpeed = speed * _config.ClimbSpeedMultiplier;
+                _desiredVelocity.y = Mathf.Max(_desiredVelocity.y, Mathf.Min(climbSpeed, toDesiredPoint.y * 4f));
+            }
         }
         else
         {
-            _desiredVelocity = new Vector3(0f, toDesiredPoint.y * 2f, 0f);
+            Vector3 horizontalPull = new Vector3(toTarget.x, 0f, toTarget.z);
+            float pullFactor = horizontalDist > _config.StoppingDistance * 0.5f ? 1.5f : 0f;
+            _desiredVelocity = new Vector3(
+                horizontalPull.x * pullFactor,
+                Mathf.Clamp(toDesiredPoint.y * 4f, -speed, speed * _config.ClimbSpeedMultiplier),
+                horizontalPull.z * pullFactor);
         }
 
         Vector3 lookDir = new Vector3(toTarget.x, 0f, toTarget.z);

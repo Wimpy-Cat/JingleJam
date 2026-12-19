@@ -35,12 +35,16 @@ MonoBehaviour:
   _wallJumpSpeedGain: 2
   _wallJumpMinNormalDot: 0.25
   _wallMaxNormalY: 0.25
+  _maxConsecutiveWallJumps: 2
+  _wallJumpCooldown: 0.75
+  _wallJumpAirControlLock: 0.04
   _wallMask:
     serializedVersion: 2
     m_Bits: 311
   _slideInitialSpeed: 20
   _slideMinSpeed: 6
   _slideSteerControl: 10
+  _slideCooldown: 0.6
   _standingHeight: 2
   _slideHeight: 1
   _heightTransitionSpeed: 15

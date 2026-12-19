@@ -6,6 +6,7 @@ public class GroundEnemy : EnemyBase
 {
     [Header("Ground Navigation")]
     [SerializeField] private NavMeshAgent _navMeshAgent;
+    [SerializeField] private EnemyJumpController _jumpController;
 
     private float _pathUpdateTimer;
 
@@ -18,6 +19,7 @@ public class GroundEnemy : EnemyBase
         _navMeshAgent.autoBraking = true;
         _navMeshAgent.stoppingDistance = _config.StoppingDistance;
         ApplyMovementStats();
+        _jumpController.ResetState();
 
         _pathUpdateTimer = Random.Range(0f, _config.PathUpdateInterval);
     }
@@ -32,6 +34,11 @@ public class GroundEnemy : EnemyBase
 
     protected override void TickMovement(Vector3 toTarget, float deltaTime)
     {
+        if (_jumpController.TickJump(toTarget, EffectiveMoveSpeedMultiplier, deltaTime))
+        {
+            return;
+        }
+
         if (!_navMeshAgent.enabled || !_navMeshAgent.isOnNavMesh)
         {
             return;
@@ -49,9 +56,13 @@ public class GroundEnemy : EnemyBase
             _navMeshAgent.SetDestination(Target.position);
         }
 
+        bool isOnDifferentHeight = Mathf.Abs(toTarget.y) >= _config.MinVerticalDiff;
+        bool shouldApproachEdge = isOnDifferentHeight || _navMeshAgent.pathStatus == NavMeshPathStatus.PathPartial;
+        _navMeshAgent.stoppingDistance = shouldApproachEdge ? 0f : _config.StoppingDistance;
+
         Vector3 horizontalToTarget = new Vector3(toTarget.x, 0f, toTarget.z);
         float stopDistSqr = _config.StoppingDistance * _config.StoppingDistance;
-        if (horizontalToTarget.sqrMagnitude <= stopDistSqr)
+        if (!shouldApproachEdge && horizontalToTarget.sqrMagnitude <= stopDistSqr)
         {
             _navMeshAgent.velocity = Vector3.MoveTowards(
                 _navMeshAgent.velocity,
@@ -109,6 +120,8 @@ public class GroundEnemy : EnemyBase
 
     protected override void OnEnemyDied()
     {
+        _jumpController.ResetState();
+
         if (_navMeshAgent.enabled && _navMeshAgent.isOnNavMesh)
         {
             _navMeshAgent.ResetPath();
