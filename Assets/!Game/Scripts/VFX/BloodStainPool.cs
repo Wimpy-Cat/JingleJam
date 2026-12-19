@@ -96,13 +96,29 @@ public class BloodStainPool : MonoBehaviour
             return false;
         }
 
-        RaycastHit closestHit = _hitBuffer[0];
-        for (int i = 1; i < hitCount; i++)
+        RaycastHit closestHit = default;
+        float closestDistance = float.MaxValue;
+        bool found = false;
+
+        for (int i = 0; i < hitCount; i++)
         {
-            if (_hitBuffer[i].distance < closestHit.distance)
+            RaycastHit candidate = _hitBuffer[i];
+            if (candidate.collider.GetComponentInParent<IDamageable>() != null)
             {
-                closestHit = _hitBuffer[i];
+                continue;
             }
+
+            if (candidate.distance < closestDistance)
+            {
+                closestDistance = candidate.distance;
+                closestHit = candidate;
+                found = true;
+            }
+        }
+
+        if (!found)
+        {
+            return false;
         }
 
         PlaceStain(closestHit.point, closestHit.normal, Random.Range(minSize, maxSize));

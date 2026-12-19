@@ -1,10 +1,26 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 public class Projectile : MonoBehaviour
 {
+    public static event Action<Vector3, Vector3, float, bool> AnyExploded;
+    public static event Action<Vector3, Vector3, bool> AnySnowSplashed;
+    public event Action<float> Launched;
+
     [Header("References")]
     [SerializeField] private Rigidbody _rigidbody;
+
+    [Header("VFX")]
+    [SerializeField] private TrailRenderer _trailRenderer;
+    [SerializeField] private ParticleSystem _flightParticles;
+    [SerializeField] private bool _spawnExplosionVfx;
+    [SerializeField] private bool _spawnSnowSplashVfx;
+
+    [Header("Flight Spin")]
+    [SerializeField] private Vector3 _launchAngularVelocity;
+    [SerializeField] private float _angularRandomness = 0.25f;
+    [SerializeField] private bool _useLocalSpinAxis = true;
 
     private readonly Collider[] _overlapBuffer = new Collider[32];
 
@@ -59,7 +75,18 @@ public class Projectile : MonoBehaviour
         ContactPoint contact = collision.GetContact(0);
         bool hitDamageable = collision.collider.TryGetComponent(out IDamageable _);
 
-        if (_remainingBounces > 0 && !(hitDamageable && _config.ExplodeOnDirectHit))
+        if (hitDamageable && _config.ExplodeOnDirectHit)
+        {
+            Explode(contact.point, contact.normal, collision.collider);
+            return;
+        }
+
+        if (_config.MaxBounces < 0)
+        {
+            return;
+        }
+
+        if (_remainingBounces > 0)
         {
             _remainingBounces--;
             return;
@@ -84,12 +111,28 @@ public class Projectile : MonoBehaviour
 
         _rigidbody.useGravity = false;
         _rigidbody.linearVelocity = direction * config.ProjectileSpeed;
-        _rigidbody.angularVelocity = Vector3.zero;
+        ApplyLaunchSpin();
+
+        if (_trailRenderer != null)
+        {
+            _trailRenderer.Clear();
+            _trailRenderer.emitting = true;
+        }
+
+        if (_flightParticles != null)
+        {
+            _flightParticles.Clear(true);
+            _flightParticles.Play(true);
+        }
+
+        Launched?.Invoke(config.ProjectileLifetime);
     }
 
     private void Explode(Vector3 hitPoint, Vector3 hitNormal, Collider directCollider)
     {
         _isActive = false;
+
+        bool hitStaticSurface = directCollider != null && !directCollider.TryGetComponent(out IDamageable _);
 
         if (_config.ExplosionRadius > 0f)
         {
@@ -100,8 +143,29 @@ public class Projectile : MonoBehaviour
             ApplyDirectDamage(directCollider, hitPoint, hitNormal);
         }
 
+        if (_spawnExplosionVfx)
+        {
+            AnyExploded?.Invoke(hitPoint, hitNormal, _config.ExplosionRadius, hitStaticSurface);
+        }
+
+        if (_spawnSnowSplashVfx)
+        {
+            AnySnowSplashed?.Invoke(hitPoint, hitNormal, hitStaticSurface);
+        }
+
         _rigidbody.linearVelocity = Vector3.zero;
         _rigidbody.angularVelocity = Vector3.zero;
+
+        if (_trailRenderer != null)
+        {
+            _trailRenderer.emitting = false;
+        }
+
+        if (_flightParticles != null)
+        {
+            _flightParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+
         _pool.Return(_sourcePrefab, this);
     }
 
@@ -166,5 +230,33 @@ public class Projectile : MonoBehaviour
 
             damageable.TakeDamage(info);
         }
+    }
+
+    private void ApplyLaunchSpin()
+    {
+        if (_launchAngularVelocity.sqrMagnitude <= 0.001f)
+        {
+            _rigidbody.angularVelocity = Vector3.zero;
+            return;
+        }
+
+        Vector3 spin = _useLocalSpinAxis
+            ? transform.TransformDirection(_launchAngularVelocity)
+            : _launchAngularVelocity;
+
+        if (_angularRandomness > 0f)
+        {
+            spin += UnityEngine.Random.insideUnitSphere * (_launchAngularVelocity.magnitude * _angularRandomness);
+        }
+
+        _rigidbody.maxAngularVelocity = Mathf.Max(_rigidbody.maxAngularVelocity, spin.magnitude * 1.5f);
+        _rigidbody.angularVelocity = spin;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticEvents()
+    {
+        AnyExploded = null;
+        AnySnowSplashed = null;
     }
 }

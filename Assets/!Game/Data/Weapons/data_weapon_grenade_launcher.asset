@@ -35,7 +35,7 @@ MonoBehaviour:
   _projectileGravityScale: 1.2
   _projectileLifetime: 2.5
   _explosionRadius: 5
-  _maxBounces: 2
+  _maxBounces: -1
   _explodeOnDirectHit: 1
   _crosshairBaseSize: 10
   _crosshairBloomPerShot: 12

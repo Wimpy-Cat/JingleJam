@@ -16,6 +16,36 @@ public class WeaponVfxHandler : MonoBehaviour
     [SerializeField] private PooledShurikenVfx _bulletMeshPrefab;
     [SerializeField] private PooledShurikenVfx _impactSparkPrefab;
 
+    [Header("Flamethrower VFX")]
+    [SerializeField] private WeaponConfig _flamethrowerWeapon;
+    [SerializeField] private ParticleSystem _flamethrowerJetSystem;
+    [SerializeField] private ParticleSystem _flamethrowerEmberSystem;
+    [SerializeField] private Light _flamethrowerLight;
+    [SerializeField] private int _jetParticlesPerShot = 2;
+    [SerializeField] private int _emberParticlesPerShot = 3;
+    [SerializeField] private float _jetSpeed = 19f;
+    [SerializeField] private float _jetSpread = 0.14f;
+    [SerializeField] private Color _fireLightColor = new Color(1f, 0.45f, 0.1f, 1f);
+
+    [Header("Snowthrower VFX")]
+    [SerializeField] private WeaponConfig _snowthrowerWeapon;
+    [SerializeField] private ParticleSystem _snowthrowerMistSystem;
+    [SerializeField] private ParticleSystem _snowthrowerFlakeSystem;
+    [SerializeField] private PooledShurikenVfx _snowImpactPrefab;
+    [SerializeField] private BloodStainPool _snowStainPool;
+    [SerializeField] private int _mistParticlesPerShot = 2;
+    [SerializeField] private int _flakeParticlesPerShot = 4;
+    [SerializeField] private float _snowStreamSpeed = 21f;
+    [SerializeField] private float _snowStreamSpread = 0.13f;
+    [SerializeField] private Color _snowLightColor = new Color(0.45f, 0.85f, 1f, 1f);
+    [SerializeField] private float _snowStainMinSize = 1.15f;
+    [SerializeField] private float _snowStainMaxSize = 1.75f;
+
+    [Header("Stream Light Timing")]
+    [SerializeField] private float _fireLightIntensity = 4.5f;
+    [SerializeField] private float _fireLightHoldTime = 0.12f;
+    [SerializeField] private float _fireLightFadeSpeed = 18f;
+
     [Header("Shell Ejection Settings")]
     [SerializeField] private float _shellMinSpeed = 2.5f;
     [SerializeField] private float _shellMaxSpeed = 4.2f;
@@ -24,20 +54,57 @@ public class WeaponVfxHandler : MonoBehaviour
     [Header("Bullet Mesh VFX Settings")]
     [SerializeField] private float _bulletVisualSpeed = 120f;
 
+    private float _fireLightTimer;
+
     private void OnEnable()
     {
         _weaponController.Fired += HandleWeaponFired;
         _weaponController.HitscanPelletFired += HandleHitscanPelletFired;
+        Projectile.AnySnowSplashed += HandleSnowSplashed;
+    }
+
+    private void Update()
+    {
+        UpdateFlamethrowerLight(Time.deltaTime);
     }
 
     private void OnDisable()
     {
         _weaponController.Fired -= HandleWeaponFired;
         _weaponController.HitscanPelletFired -= HandleHitscanPelletFired;
+        Projectile.AnySnowSplashed -= HandleSnowSplashed;
+        _fireLightTimer = 0f;
+        _flamethrowerLight.intensity = 0f;
     }
 
     private void HandleWeaponFired(WeaponConfig weapon)
     {
+        if (weapon == _flamethrowerWeapon)
+        {
+            EmitStreamBurst(
+                _flamethrowerJetSystem,
+                _flamethrowerEmberSystem,
+                _jetParticlesPerShot,
+                _emberParticlesPerShot,
+                _jetSpeed,
+                _jetSpread,
+                _fireLightColor);
+            return;
+        }
+
+        if (weapon == _snowthrowerWeapon)
+        {
+            EmitStreamBurst(
+                _snowthrowerMistSystem,
+                _snowthrowerFlakeSystem,
+                _mistParticlesPerShot,
+                _flakeParticlesPerShot,
+                _snowStreamSpeed,
+                _snowStreamSpread,
+                _snowLightColor);
+            return;
+        }
+
         if (_muzzleFlashPrefab != null)
         {
             PooledShurikenVfx flash = _vfxPool.Get(_muzzleFlashPrefab, _muzzleTransform.position, _muzzleTransform.rotation);
@@ -68,6 +135,76 @@ public class WeaponVfxHandler : MonoBehaviour
             Quaternion normalRotation = Quaternion.LookRotation(hitNormal);
             PooledShurikenVfx impact = _vfxPool.Get(_impactSparkPrefab, hitPoint, normalRotation);
             impact.Play();
+        }
+    }
+
+    private void HandleSnowSplashed(Vector3 hitPoint, Vector3 hitNormal, bool hitStaticSurface)
+    {
+        Vector3 normal = hitNormal.sqrMagnitude > 0.001f ? hitNormal.normalized : Vector3.up;
+        Quaternion rotation = Quaternion.LookRotation(normal);
+
+        PooledShurikenVfx vfx = _vfxPool.Get(_snowImpactPrefab, hitPoint + normal * 0.08f, rotation);
+        vfx.Play();
+
+        if (hitStaticSurface)
+        {
+            Vector3 probeOrigin = hitPoint + normal * 0.35f;
+            if (_snowStainPool.TrySpawnProjectedStain(probeOrigin, -normal, _snowStainMinSize, _snowStainMaxSize))
+            {
+                return;
+            }
+        }
+
+        _snowStainPool.TrySpawnProjectedStain(hitPoint + Vector3.up * 0.25f, Vector3.down, _snowStainMinSize, _snowStainMaxSize);
+    }
+
+    private void EmitStreamBurst(
+        ParticleSystem primarySystem,
+        ParticleSystem secondarySystem,
+        int primaryCount,
+        int secondaryCount,
+        float speed,
+        float spread,
+        Color lightColor)
+    {
+        Vector3 origin = _muzzleTransform.position;
+        Vector3 forward = _muzzleTransform.forward;
+
+        for (int i = 0; i < primaryCount; i++)
+        {
+            Vector3 dir = (forward + Random.insideUnitSphere * spread).normalized;
+            ParticleSystem.EmitParams p = new ParticleSystem.EmitParams();
+            p.position = origin;
+            p.velocity = dir * (speed * Random.Range(0.85f, 1.15f));
+            primarySystem.Emit(p, 1);
+        }
+
+        for (int i = 0; i < secondaryCount; i++)
+        {
+            Vector3 dir = (forward + Random.insideUnitSphere * (spread * 1.4f)).normalized;
+            ParticleSystem.EmitParams s = new ParticleSystem.EmitParams();
+            s.position = origin;
+            s.velocity = dir * (speed * Random.Range(0.75f, 1.25f));
+            secondarySystem.Emit(s, 1);
+        }
+
+        _flamethrowerLight.color = lightColor;
+        _fireLightTimer = _fireLightHoldTime;
+    }
+
+    private void UpdateFlamethrowerLight(float deltaTime)
+    {
+        if (_fireLightTimer > 0f)
+        {
+            _fireLightTimer -= deltaTime;
+            float flicker = 0.85f + 0.15f * Mathf.Sin(Time.time * 38f);
+            _flamethrowerLight.intensity = _fireLightIntensity * flicker;
+            return;
+        }
+
+        if (_flamethrowerLight.intensity > 0.001f)
+        {
+            _flamethrowerLight.intensity = Mathf.MoveTowards(_flamethrowerLight.intensity, 0f, _fireLightFadeSpeed * deltaTime);
         }
     }
 
