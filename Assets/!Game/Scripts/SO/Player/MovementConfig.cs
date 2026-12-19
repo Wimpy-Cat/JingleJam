@@ -34,6 +34,7 @@ public class MovementConfig : ScriptableObject
     [SerializeField] private float _wallMaxNormalY = 0.25f;
     [SerializeField] private int _maxConsecutiveWallJumps = 2;
     [SerializeField] private float _wallJumpCooldown = 0.75f;
+    [SerializeField] private float _wallJumpAirControlLock = 0.22f;
     [SerializeField] private LayerMask _wallMask = ~0;
 
     [Header("Slide")]
@@ -84,6 +85,7 @@ public class MovementConfig : ScriptableObject
     public float WallMaxNormalY => _wallMaxNormalY;
     public int MaxConsecutiveWallJumps => _maxConsecutiveWallJumps;
     public float WallJumpCooldown => _wallJumpCooldown;
+    public float WallJumpAirControlLock => _wallJumpAirControlLock;
     public LayerMask WallMask => _wallMask;
     public float SlideInitialSpeed => _slideInitialSpeed;
     public float SlideMinSpeed => _slideMinSpeed;

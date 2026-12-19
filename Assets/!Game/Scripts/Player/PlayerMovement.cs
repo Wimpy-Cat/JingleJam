@@ -163,6 +163,7 @@ public class PlayerMovement : MonoBehaviour
         float weightAccelMultiplier,
         float deltaTime)
     {
+        wishDirection = _wallJumper.FilterAirWishDirection(wishDirection);
         if (wishDirection.sqrMagnitude < 0.01f)
         {
             return;

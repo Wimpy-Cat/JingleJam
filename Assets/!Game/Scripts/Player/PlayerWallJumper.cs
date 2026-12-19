@@ -10,10 +10,12 @@ public class PlayerWallJumper : MonoBehaviour
     public event Action<Vector3> WallJumped;
 
     private Vector3 _wallNormal;
+    private Vector3 _lastWallNormal;
     private Vector3 _incomingDirection;
     private float _wallContactTimer;
     private float _wallJumpBufferTimer;
     private float _wallJumpCooldownTimer;
+    private float _wallJumpLockTimer;
     private int _consecutiveWallJumps;
     private bool _hasIncomingDirection;
 
@@ -40,9 +42,15 @@ public class PlayerWallJumper : MonoBehaviour
             }
         }
 
+        if (_wallJumpLockTimer > 0f)
+        {
+            _wallJumpLockTimer -= deltaTime;
+        }
+
         if (isGrounded)
         {
             _wallContactTimer = 0f;
+            _wallJumpLockTimer = 0f;
             _hasIncomingDirection = false;
 
             if (_wallJumpCooldownTimer <= 0f)
@@ -101,6 +109,22 @@ public class PlayerWallJumper : MonoBehaviour
         _wallJumpBufferTimer = 0f;
     }
 
+    public Vector3 FilterAirWishDirection(Vector3 wishDirection)
+    {
+        if (_wallJumpLockTimer <= 0f)
+        {
+            return wishDirection;
+        }
+
+        float intoWallDot = Vector3.Dot(wishDirection, _lastWallNormal);
+        if (intoWallDot < 0f)
+        {
+            wishDirection -= _lastWallNormal * intoWallDot;
+        }
+
+        return wishDirection;
+    }
+
     public bool TryConsumeWallJump(bool isGrounded, ref Vector3 velocity)
     {
         if (isGrounded || _wallJumpCooldownTimer > 0f || _wallContactTimer <= 0f || _wallJumpBufferTimer <= 0f)
@@ -120,6 +144,8 @@ public class PlayerWallJumper : MonoBehaviour
         _wallContactTimer = 0f;
         _wallJumpBufferTimer = 0f;
         _hasIncomingDirection = false;
+        _lastWallNormal = _wallNormal;
+        _wallJumpLockTimer = _config.WallJumpAirControlLock;
 
         _consecutiveWallJumps++;
         if (_consecutiveWallJumps >= _config.MaxConsecutiveWallJumps)
