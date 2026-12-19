@@ -21,7 +21,7 @@ public class PlayerWeaponController : MonoBehaviour
     public event Action<WeaponConfig> Fired;
     public event Action<WeaponConfig> DryFired;
     public event Action<WeaponConfig> WeaponDiscarded;
-    public event Action<Vector3, Vector3, bool> HitscanPelletFired;
+    public event Action<Vector3, Vector3, Collider> HitscanPelletFired;
     public event Action<float> OnSpinningUp;
 
     private readonly RaycastHit[] _raycastBuffer = new RaycastHit[8];
@@ -376,7 +376,7 @@ public class PlayerWeaponController : MonoBehaviour
 
             if (TryFindClosestValidHit(hitCount, out RaycastHit closestHit))
             {
-                HitscanPelletFired?.Invoke(closestHit.point, closestHit.normal, true);
+                HitscanPelletFired?.Invoke(closestHit.point, closestHit.normal, closestHit.collider);
 
                 if (closestHit.collider.TryGetComponent(out IDamageable damageable))
                 {
@@ -397,7 +397,7 @@ public class PlayerWeaponController : MonoBehaviour
             else
             {
                 Vector3 missPoint = origin + shotDirection * _currentWeapon.Range;
-                HitscanPelletFired?.Invoke(missPoint, -shotDirection, false);
+                HitscanPelletFired?.Invoke(missPoint, -shotDirection, null);
             }
         }
     }

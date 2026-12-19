@@ -1,4 +1,19 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+
+[Serializable]
+public struct SurfaceImpactEntry
+{
+    [SerializeField] private string _surfaceName;
+    [SerializeField] private PooledShurikenVfx _impactPrefab;
+    [SerializeField] private Material[] _renderMaterials;
+    [SerializeField] private PhysicsMaterial[] _physicsMaterials;
+
+    public PooledShurikenVfx ImpactPrefab => _impactPrefab;
+    public Material[] RenderMaterials => _renderMaterials;
+    public PhysicsMaterial[] PhysicsMaterials => _physicsMaterials;
+}
 
 public class WeaponVfxHandler : MonoBehaviour
 {
@@ -15,6 +30,9 @@ public class WeaponVfxHandler : MonoBehaviour
     [SerializeField] private PooledShurikenVfx _muzzleFlashPrefab;
     [SerializeField] private PooledShurikenVfx _bulletMeshPrefab;
     [SerializeField] private PooledShurikenVfx _impactSparkPrefab;
+
+    [Header("Surface Impact VFX")]
+    [SerializeField] private SurfaceImpactEntry[] _surfaceImpacts;
 
     [Header("Flamethrower VFX")]
     [SerializeField] private WeaponConfig _flamethrowerWeapon;
@@ -54,7 +72,16 @@ public class WeaponVfxHandler : MonoBehaviour
     [Header("Bullet Mesh VFX Settings")]
     [SerializeField] private float _bulletVisualSpeed = 120f;
 
+    private readonly Dictionary<Material, PooledShurikenVfx> _renderImpactMap = new Dictionary<Material, PooledShurikenVfx>();
+    private readonly Dictionary<PhysicsMaterial, PooledShurikenVfx> _physicsImpactMap = new Dictionary<PhysicsMaterial, PooledShurikenVfx>();
+    private readonly List<Material> _materialBuffer = new List<Material>(4);
+
     private float _fireLightTimer;
+
+    private void Awake()
+    {
+        BuildSurfaceLookup();
+    }
 
     private void OnEnable()
     {
@@ -75,6 +102,47 @@ public class WeaponVfxHandler : MonoBehaviour
         Projectile.AnySnowSplashed -= HandleSnowSplashed;
         _fireLightTimer = 0f;
         _flamethrowerLight.intensity = 0f;
+    }
+
+    private void BuildSurfaceLookup()
+    {
+        if (_surfaceImpacts == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < _surfaceImpacts.Length; i++)
+        {
+            SurfaceImpactEntry entry = _surfaceImpacts[i];
+            if (entry.ImpactPrefab == null)
+            {
+                continue;
+            }
+
+            if (entry.RenderMaterials != null)
+            {
+                for (int m = 0; m < entry.RenderMaterials.Length; m++)
+                {
+                    Material mat = entry.RenderMaterials[m];
+                    if (mat != null && !_renderImpactMap.ContainsKey(mat))
+                    {
+                        _renderImpactMap.Add(mat, entry.ImpactPrefab);
+                    }
+                }
+            }
+
+            if (entry.PhysicsMaterials != null)
+            {
+                for (int p = 0; p < entry.PhysicsMaterials.Length; p++)
+                {
+                    PhysicsMaterial phys = entry.PhysicsMaterials[p];
+                    if (phys != null && !_physicsImpactMap.ContainsKey(phys))
+                    {
+                        _physicsImpactMap.Add(phys, entry.ImpactPrefab);
+                    }
+                }
+            }
+        }
     }
 
     private void HandleWeaponFired(WeaponConfig weapon)
@@ -114,7 +182,7 @@ public class WeaponVfxHandler : MonoBehaviour
         EmitShellCasing();
     }
 
-    private void HandleHitscanPelletFired(Vector3 hitPoint, Vector3 hitNormal, bool hasHit)
+    private void HandleHitscanPelletFired(Vector3 hitPoint, Vector3 hitNormal, Collider hitCollider)
     {
         Vector3 startPos = _muzzleTransform.position;
         Vector3 toTarget = hitPoint - startPos;
@@ -130,12 +198,45 @@ public class WeaponVfxHandler : MonoBehaviour
             bullet.PlayBulletMesh(direction * _bulletVisualSpeed, lifetime);
         }
 
-        if (hasHit && _impactSparkPrefab != null)
+        if (hitCollider != null && hitCollider.GetComponentInParent<IDamageable>() == null)
         {
+            PooledShurikenVfx impactPrefab = ResolveImpactPrefab(hitCollider);
             Quaternion normalRotation = Quaternion.LookRotation(hitNormal);
-            PooledShurikenVfx impact = _vfxPool.Get(_impactSparkPrefab, hitPoint, normalRotation);
+            PooledShurikenVfx impact = _vfxPool.Get(impactPrefab, hitPoint + hitNormal * 0.02f, normalRotation);
             impact.Play();
         }
+    }
+
+    private PooledShurikenVfx ResolveImpactPrefab(Collider hitCollider)
+    {
+        PhysicsMaterial physMat = hitCollider.sharedMaterial;
+        if (physMat != null && _physicsImpactMap.TryGetValue(physMat, out PooledShurikenVfx physImpact))
+        {
+            return physImpact;
+        }
+
+        Renderer hitRenderer = hitCollider.GetComponent<Renderer>();
+        if (hitRenderer == null)
+        {
+            hitRenderer = hitCollider.GetComponentInChildren<Renderer>();
+        }
+
+        if (hitRenderer != null)
+        {
+            _materialBuffer.Clear();
+            hitRenderer.GetSharedMaterials(_materialBuffer);
+
+            for (int i = 0; i < _materialBuffer.Count; i++)
+            {
+                Material mat = _materialBuffer[i];
+                if (mat != null && _renderImpactMap.TryGetValue(mat, out PooledShurikenVfx matImpact))
+                {
+                    return matImpact;
+                }
+            }
+        }
+
+        return _impactSparkPrefab;
     }
 
     private void HandleSnowSplashed(Vector3 hitPoint, Vector3 hitNormal, bool hitStaticSurface)
@@ -172,19 +273,19 @@ public class WeaponVfxHandler : MonoBehaviour
 
         for (int i = 0; i < primaryCount; i++)
         {
-            Vector3 dir = (forward + Random.insideUnitSphere * spread).normalized;
+            Vector3 dir = (forward + UnityEngine.Random.insideUnitSphere * spread).normalized;
             ParticleSystem.EmitParams p = new ParticleSystem.EmitParams();
             p.position = origin;
-            p.velocity = dir * (speed * Random.Range(0.85f, 1.15f));
+            p.velocity = dir * (speed * UnityEngine.Random.Range(0.85f, 1.15f));
             primarySystem.Emit(p, 1);
         }
 
         for (int i = 0; i < secondaryCount; i++)
         {
-            Vector3 dir = (forward + Random.insideUnitSphere * (spread * 1.4f)).normalized;
+            Vector3 dir = (forward + UnityEngine.Random.insideUnitSphere * (spread * 1.4f)).normalized;
             ParticleSystem.EmitParams s = new ParticleSystem.EmitParams();
             s.position = origin;
-            s.velocity = dir * (speed * Random.Range(0.75f, 1.25f));
+            s.velocity = dir * (speed * UnityEngine.Random.Range(0.75f, 1.25f));
             secondarySystem.Emit(s, 1);
         }
 
@@ -216,16 +317,16 @@ public class WeaponVfxHandler : MonoBehaviour
         }
 
         Vector3 ejectDir = (_ejectionPortTransform.right + _ejectionPortTransform.up * 0.6f).normalized;
-        ejectDir += Random.insideUnitSphere * _shellSpread;
-        float speed = Random.Range(_shellMinSpeed, _shellMaxSpeed);
+        ejectDir += UnityEngine.Random.insideUnitSphere * _shellSpread;
+        float speed = UnityEngine.Random.Range(_shellMinSpeed, _shellMaxSpeed);
 
         ParticleSystem.EmitParams emitParams = new ParticleSystem.EmitParams();
         emitParams.position = _ejectionPortTransform.position;
         emitParams.velocity = ejectDir.normalized * speed;
         emitParams.angularVelocity3D = new Vector3(
-            Random.Range(-720f, 720f),
-            Random.Range(-720f, 720f),
-            Random.Range(-720f, 720f));
+            UnityEngine.Random.Range(-720f, 720f),
+            UnityEngine.Random.Range(-720f, 720f),
+            UnityEngine.Random.Range(-720f, 720f));
 
         _shellCasingSystem.Emit(emitParams, 1);
     }
