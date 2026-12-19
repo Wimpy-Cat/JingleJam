@@ -12,6 +12,8 @@ public class PlayerWallJumper : MonoBehaviour
     private Vector3 _wallNormal;
     private Vector3 _lastWallNormal;
     private Vector3 _wallHitPoint;
+    private Collider _lastWallCollider;
+    private PhysicsMaterial _lastWallMaterial;
     private Vector3 _incomingDirection;
     private float _wallContactTimer;
     private float _wallJumpBufferTimer;
@@ -22,6 +24,8 @@ public class PlayerWallJumper : MonoBehaviour
 
     public Vector3 LastWallNormal => _lastWallNormal;
     public Vector3 LastWallHitPoint => _wallHitPoint;
+    public Collider LastWallCollider => _lastWallCollider;
+    public PhysicsMaterial LastWallMaterial => _lastWallMaterial;
 
     private void OnEnable()
     {
@@ -95,6 +99,8 @@ public class PlayerWallJumper : MonoBehaviour
         horizontalNormal.Normalize();
         _wallNormal = horizontalNormal;
         _wallHitPoint = hit.point;
+        _lastWallCollider = hit.collider;
+        _lastWallMaterial = hit.collider.sharedMaterial;
         _wallContactTimer = _config.WallJumpWindow;
 
         Vector3 horizontalVelocity = new Vector3(currentVelocity.x, 0f, currentVelocity.z);

@@ -74,6 +74,15 @@ public class WeaponConfig : ScriptableObject
     [SerializeField] private GameObject _worldModelPrefab;
     [SerializeField] private Material[] _skinMaterials;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip[] _fireClips;
+    [SerializeField] private AudioClip _dryFireClip;
+    [SerializeField] private AudioClip _discardClip;
+    [SerializeField] private AudioClip _equipClip;
+    [Range(0f, 1f)]
+    [SerializeField] private float _fireVolume = 1f;
+    [SerializeField] private float _firePitchVariance = 0.05f;
+
     public string WeaponName => _weaponName;
     public int MaxAmmo => _maxAmmo;
     public bool InfiniteAmmo => _infiniteAmmo;
@@ -109,4 +118,10 @@ public class WeaponConfig : ScriptableObject
     public float SlowSpeedMultiplier => _slowSpeedMultiplier;
     public GameObject WorldModelPrefab => _worldModelPrefab;
     public Material[] SkinMaterials => _skinMaterials;
+    public AudioClip[] FireClips => _fireClips;
+    public AudioClip DryFireClip => _dryFireClip;
+    public AudioClip DiscardClip => _discardClip;
+    public AudioClip EquipClip => _equipClip;
+    public float FireVolume => _fireVolume;
+    public float FirePitchVariance => _firePitchVariance;
 }

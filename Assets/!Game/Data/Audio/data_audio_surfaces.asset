@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba180beeff0808549a424a6023b2cb10, type: 3}
+  m_Name: data_audio_surfaces
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceAudioConfig
+  _physicsMappings:
+  - _physicsMaterial: {fileID: 13400000, guid: 8bac45e88c295aa4cb20cbadc90ab590, type: 2}
+    _surfaceType: 2
+  _renderMappings: []
+  _soundSets:
+  - _surfaceType: 0
+    _footstepClips: []
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
+  - _surfaceType: 1
+    _footstepClips: []
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
+  - _surfaceType: 2
+    _footstepClips: []
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
+  - _surfaceType: 3
+    _footstepClips: []
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
+  - _surfaceType: 4
+    _footstepClips: []
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
+  - _surfaceType: 5
+    _footstepClips: []
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []

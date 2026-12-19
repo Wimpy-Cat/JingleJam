@@ -10,6 +10,9 @@ public class GroundSurfaceDetector : MonoBehaviour
     [SerializeField] private PhysicsMaterial[] _snowPhysicsMaterials;
     [SerializeField] private Material[] _snowRenderMaterials;
 
+    [Header("Surface Audio Mapping")]
+    [SerializeField] private SurfaceAudioConfig _surfaceAudioConfig;
+
     private readonly List<Material> _materialBuffer = new List<Material>(4);
 
     private Collider _lastCollider;
@@ -38,6 +41,51 @@ public class GroundSurfaceDetector : MonoBehaviour
         }
 
         return DetectSnowSurface(groundCollider, groundCollider.sharedMaterial);
+    }
+
+    public SurfaceType GetSurfaceType(Collider surfaceCollider, PhysicsMaterial physMat)
+    {
+        if (_surfaceAudioConfig == null)
+        {
+            return SurfaceType.Default;
+        }
+
+        if (_surfaceAudioConfig.TryGetSurfaceByPhysics(physMat, out SurfaceType byPhysics))
+        {
+            return byPhysics;
+        }
+
+        if (surfaceCollider == null)
+        {
+            return SurfaceType.Default;
+        }
+
+        if (physMat == null && _surfaceAudioConfig.TryGetSurfaceByPhysics(surfaceCollider.sharedMaterial, out SurfaceType byColliderPhysics))
+        {
+            return byColliderPhysics;
+        }
+
+        Renderer surfaceRenderer = surfaceCollider.GetComponent<Renderer>();
+        if (surfaceRenderer == null)
+        {
+            surfaceRenderer = surfaceCollider.GetComponentInChildren<Renderer>();
+        }
+
+        if (surfaceRenderer != null)
+        {
+            _materialBuffer.Clear();
+            surfaceRenderer.GetSharedMaterials(_materialBuffer);
+
+            for (int m = 0; m < _materialBuffer.Count; m++)
+            {
+                if (_surfaceAudioConfig.TryGetSurfaceByMaterial(_materialBuffer[m], out SurfaceType byMaterial))
+                {
+                    return byMaterial;
+                }
+            }
+        }
+
+        return SurfaceType.Default;
     }
 
     private bool DetectSnowSurface(Collider groundCollider, PhysicsMaterial physMat)

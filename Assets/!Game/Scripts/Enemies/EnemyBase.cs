@@ -15,6 +15,7 @@ public abstract class EnemyBase : MonoBehaviour
     public event Action<EnemyBase> Defeated;
     public event Action<float> Staggered;
     public event Action StaggerEnded;
+    public event Action Enraged;
 
     protected Vector3 KnockbackVelocity;
     private IDamageable _targetDamageable;
@@ -36,6 +37,7 @@ public abstract class EnemyBase : MonoBehaviour
     protected Transform Target => _target;
     protected bool IsStaggered => _staggerTimer > 0f;
     protected float EffectiveMoveSpeedMultiplier => _speedMultiplier * (_isEnraged ? _enrageSpeedMultiplier : 1f) * (_slowTimer > 0f ? _slowSpeedMultiplier : 1f);
+    public bool IsEnraged => _isEnraged;
 
     protected virtual void OnEnable()
     {
@@ -145,6 +147,7 @@ public abstract class EnemyBase : MonoBehaviour
         _enrageSpeedMultiplier = speedMultiplier;
         _enrageDamageMultiplier = damageMultiplier;
         OnEnraged();
+        Enraged?.Invoke();
     }
 
     public void SetTarget(Transform target)

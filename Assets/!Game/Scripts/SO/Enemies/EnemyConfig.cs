@@ -46,6 +46,15 @@ public class EnemyConfig : ScriptableObject
     [Header("Kill Reward")]
     [SerializeField] private float _killHealAmount = 10f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip[] _hurtClips;
+    [SerializeField] private AudioClip[] _deathClips;
+    [SerializeField] private AudioClip[] _footstepClips;
+    [SerializeField] private AudioClip[] _jumpClips;
+    [SerializeField] private AudioClip[] _landClips;
+    [SerializeField] private AudioClip[] _combatVoiceClips;
+    [SerializeField] private AudioClip[] _enragedVoiceClips;
+
     public float MaxHealth => _maxHealth;
     public float MoveSpeed => _moveSpeed;
     public float RotationSpeed => _rotationSpeed;
@@ -73,4 +82,11 @@ public class EnemyConfig : ScriptableObject
     public float JumpCheckInterval => _jumpCheckInterval;
     public float JumpCooldown => _jumpCooldown;
     public float KillHealAmount => _killHealAmount;
+    public AudioClip[] HurtClips => _hurtClips;
+    public AudioClip[] DeathClips => _deathClips;
+    public AudioClip[] FootstepClips => _footstepClips;
+    public AudioClip[] JumpClips => _jumpClips;
+    public AudioClip[] LandClips => _landClips;
+    public AudioClip[] CombatVoiceClips => _combatVoiceClips;
+    public AudioClip[] EnragedVoiceClips => _enragedVoiceClips;
 }

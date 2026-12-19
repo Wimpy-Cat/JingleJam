@@ -5,6 +5,7 @@ using UnityEngine;
 public class WeaponLockerStorage : MonoBehaviour
 {
     public event Action ContentsChanged;
+    public event Action<WeaponConfig> WeaponTaken;
 
     private readonly List<WeaponSlotEntry> _storedWeapons = new List<WeaponSlotEntry>(16);
 
@@ -36,12 +37,14 @@ public class WeaponLockerStorage : MonoBehaviour
             _storedWeapons.RemoveAt(lockerIndex);
             weaponController.EquipBonusWeapon(selected.Config, selected.Ammo, selected.SkinMaterial);
             ContentsChanged?.Invoke();
+            WeaponTaken?.Invoke(selected.Config);
             return true;
         }
 
         WeaponSlotEntry previousPlayerWeapon = weaponController.SwapBonusWeapon(selected.Config, selected.Ammo, selected.SkinMaterial);
         _storedWeapons[lockerIndex] = previousPlayerWeapon;
         ContentsChanged?.Invoke();
+        WeaponTaken?.Invoke(selected.Config);
         return true;
     }
 }
