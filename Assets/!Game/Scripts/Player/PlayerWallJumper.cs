@@ -11,6 +11,7 @@ public class PlayerWallJumper : MonoBehaviour
 
     private Vector3 _wallNormal;
     private Vector3 _lastWallNormal;
+    private Vector3 _wallHitPoint;
     private Vector3 _incomingDirection;
     private float _wallContactTimer;
     private float _wallJumpBufferTimer;
@@ -18,6 +19,9 @@ public class PlayerWallJumper : MonoBehaviour
     private float _wallJumpLockTimer;
     private int _consecutiveWallJumps;
     private bool _hasIncomingDirection;
+
+    public Vector3 LastWallNormal => _lastWallNormal;
+    public Vector3 LastWallHitPoint => _wallHitPoint;
 
     private void OnEnable()
     {
@@ -90,6 +94,7 @@ public class PlayerWallJumper : MonoBehaviour
 
         horizontalNormal.Normalize();
         _wallNormal = horizontalNormal;
+        _wallHitPoint = hit.point;
         _wallContactTimer = _config.WallJumpWindow;
 
         Vector3 horizontalVelocity = new Vector3(currentVelocity.x, 0f, currentVelocity.z);

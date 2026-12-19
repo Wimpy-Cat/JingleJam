@@ -13,6 +13,9 @@ public class EnemyJumpController : MonoBehaviour
     [SerializeField] private float _navSampleRadius = 0.9f;
     [SerializeField] private float _ledgeInset = 0.45f;
 
+    public static event Action<Vector3, Vector3> AnyJumped;
+    public static event Action<Vector3, Vector3> AnyLanded;
+
     public event Action JumpUpStarted;
     public event Action JumpDownStarted;
     public event Action Landed;
@@ -301,6 +304,8 @@ public class EnemyJumpController : MonoBehaviour
         {
             JumpDownStarted?.Invoke();
         }
+
+        AnyJumped?.Invoke(_jumpStartPos, transform.forward);
     }
 
     private void AdvanceJump(float deltaTime)
@@ -335,5 +340,13 @@ public class EnemyJumpController : MonoBehaviour
         }
 
         Landed?.Invoke();
+        AnyLanded?.Invoke(_jumpEndPos, transform.forward);
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticEvents()
+    {
+        AnyJumped = null;
+        AnyLanded = null;
     }
 }

@@ -14,9 +14,13 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector3 _velocity;
     private PhysicsMaterial _currentGroundMaterial;
+    private Collider _currentGroundCollider;
     private float _currentWeaponWeight;
 
     public float HorizontalSpeed => new Vector2(_velocity.x, _velocity.z).magnitude;
+    public Vector3 HorizontalVelocity => new Vector3(_velocity.x, 0f, _velocity.z);
+    public PhysicsMaterial CurrentGroundMaterial => _currentGroundMaterial;
+    public Collider CurrentGroundCollider => _currentGroundCollider;
 
     private void OnEnable()
     {
@@ -87,6 +91,7 @@ public class PlayerMovement : MonoBehaviour
         if (!_characterController.isGrounded)
         {
             _currentGroundMaterial = null;
+            _currentGroundCollider = null;
         }
     }
 
@@ -95,6 +100,7 @@ public class PlayerMovement : MonoBehaviour
         if (hit.normal.y > 0.5f)
         {
             _currentGroundMaterial = hit.collider.sharedMaterial;
+            _currentGroundCollider = hit.collider;
             return;
         }
 
