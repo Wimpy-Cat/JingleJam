@@ -1,6 +1,11 @@
 {
     "entries": [
         {
+            "path": "Assets/!Game/Art/Models",
+            "guid": "18fe68511ea8d15448f069e2075af713",
+            "isFolder": true
+        },
+        {
             "path": "Assets/!Game/Prefabs",
             "guid": "f7c2c3ece174d6543ac3ec4e4a52e6fd",
             "isFolder": true
@@ -111,13 +116,13 @@
             "isFolder": false
         },
         {
-            "path": "Assets/!Game/Art/Textures/t_grass_bc.png",
-            "guid": "f53268503ca096b4d95bee096b7ac557",
+            "path": "Assets/!Game/Art/Textures/Buildings/Windows/t_window_bc.jpeg",
+            "guid": "ba193710bf6d8e041a870455f1909f9b",
             "isFolder": false
         },
         {
-            "path": "Assets/!Game/Art/Textures/t_window_bc.jpeg",
-            "guid": "ba193710bf6d8e041a870455f1909f9b",
+            "path": "Assets/!Game/Art/Textures/t_grass_bc.png",
+            "guid": "f53268503ca096b4d95bee096b7ac557",
             "isFolder": false
         },
         {
