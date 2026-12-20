@@ -10,8 +10,10 @@ public class EnemyJumpController : MonoBehaviour
 
     [Header("Surface Detection")]
     [SerializeField] private LayerMask _surfaceMask = ~0;
-    [SerializeField] private float _navSampleRadius = 0.9f;
-    [SerializeField] private float _ledgeInset = 0.45f;
+    [SerializeField] private float _navSampleRadius = 1.25f;
+    [SerializeField] private float _ledgeInset = 0.35f;
+
+    private static readonly float[] SearchAngles = { 0f, 30f, -30f, 60f, -60f };
 
     public static event Action<Vector3, Vector3> AnyJumped;
     public static event Action<Vector3, Vector3> AnyLanded;
@@ -109,19 +111,27 @@ public class EnemyJumpController : MonoBehaviour
 
         if (heightDiff >= _config.MinVerticalDiff || hasPartialPath)
         {
-            if (TryFindJumpUpPoint(flatDir, out landingPoint))
+            for (int i = 0; i < SearchAngles.Length; i++)
             {
-                isJumpUp = true;
-                return true;
+                Vector3 probeDir = Quaternion.Euler(0f, SearchAngles[i], 0f) * flatDir;
+                if (TryFindJumpUpPoint(probeDir, out landingPoint))
+                {
+                    isJumpUp = true;
+                    return true;
+                }
             }
         }
 
         if (heightDiff <= -_config.MinVerticalDiff)
         {
-            if (TryFindDropDownPoint(flatDir, out landingPoint))
+            for (int i = 0; i < SearchAngles.Length; i++)
             {
-                isJumpUp = false;
-                return true;
+                Vector3 probeDir = Quaternion.Euler(0f, SearchAngles[i], 0f) * flatDir;
+                if (TryFindDropDownPoint(probeDir, out landingPoint))
+                {
+                    isJumpUp = false;
+                    return true;
+                }
             }
         }
 
@@ -133,7 +143,7 @@ public class EnemyJumpController : MonoBehaviour
         landingPoint = Vector3.zero;
 
         float maxProbeDist = Mathf.Max(_ledgeInset, _config.JumpProbeDistance);
-        const float probeStep = 0.55f;
+        const float probeStep = 0.45f;
         float topOriginY = transform.position.y + _config.MaxJumpUpHeight + 0.5f;
         float topRayLength = _config.MaxJumpUpHeight + 1f;
 
@@ -147,6 +157,11 @@ public class EnemyJumpController : MonoBehaviour
 
             if (!TryRaycastClosest(topProbeOrigin, Vector3.down, topRayLength, out RaycastHit topHit))
             {
+                if (TryFindNavMeshLedgePoint(topProbeOrigin, out landingPoint))
+                {
+                    return true;
+                }
+
                 continue;
             }
 
@@ -176,6 +191,30 @@ public class EnemyJumpController : MonoBehaviour
         }
 
         return false;
+    }
+
+    private bool TryFindNavMeshLedgePoint(Vector3 probeOrigin, out Vector3 landingPoint)
+    {
+        landingPoint = Vector3.zero;
+        Vector3 sampleOrigin = new Vector3(probeOrigin.x, transform.position.y + _config.MaxJumpUpHeight * 0.5f, probeOrigin.z);
+        if (!NavMesh.SamplePosition(sampleOrigin, out NavMeshHit navHit, _navSampleRadius, NavMesh.AllAreas))
+        {
+            return false;
+        }
+
+        float rise = navHit.position.y - transform.position.y;
+        if (rise < _config.MinVerticalDiff || rise > _config.MaxJumpUpHeight)
+        {
+            return false;
+        }
+
+        if (HasObstacleAboveEdge(navHit.position))
+        {
+            return false;
+        }
+
+        landingPoint = navHit.position;
+        return true;
     }
 
     private bool HasObstacleAboveEdge(Vector3 landingPoint)
@@ -283,7 +322,8 @@ public class EnemyJumpController : MonoBehaviour
         float totalDistance = Vector3.Distance(_jumpStartPos, _jumpEndPos);
         float effectiveSpeed = Mathf.Max(0.5f, _config.JumpSpeed * speedMultiplier);
         _jumpDuration = Mathf.Max(_config.MinJumpDuration, totalDistance / effectiveSpeed);
-        _jumpArcHeight = isJumpUp ? _config.JumpUpArcHeight : _config.DropDownArcHeight;
+        bool isFlatVault = Mathf.Abs(_jumpEndPos.y - _jumpStartPos.y) < _config.MinVerticalDiff;
+        _jumpArcHeight = (isJumpUp || isFlatVault) ? _config.JumpUpArcHeight : _config.DropDownArcHeight;
 
         if (!isOffMeshLink)
         {
@@ -336,7 +376,13 @@ public class EnemyJumpController : MonoBehaviour
         else
         {
             _navMeshAgent.enabled = true;
-            _navMeshAgent.Warp(_jumpEndPos);
+            Vector3 warpTarget = _jumpEndPos;
+            if (NavMesh.SamplePosition(_jumpEndPos, out NavMeshHit hit, 1.5f, NavMesh.AllAreas))
+            {
+                warpTarget = hit.position;
+            }
+
+            _navMeshAgent.Warp(warpTarget);
         }
 
         Landed?.Invoke();

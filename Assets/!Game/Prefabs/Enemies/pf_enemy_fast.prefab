@@ -371,8 +371,8 @@ MonoBehaviour:
   _surfaceMask:
     serializedVersion: 2
     m_Bits: 4294966843
-  _navSampleRadius: 0.9
-  _ledgeInset: 0.45
+  _navSampleRadius: 1.25
+  _ledgeInset: 0.35
 --- !u!114 &5289994966055556117
 MonoBehaviour:
   m_ObjectHideFlags: 0

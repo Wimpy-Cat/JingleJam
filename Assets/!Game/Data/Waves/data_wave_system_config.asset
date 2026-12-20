@@ -75,10 +75,10 @@ MonoBehaviour:
   _enrageSpeedMultiplier: 1.65
   _enrageDamageMultiplier: 1.25
   _intermissionDuration: 25
-  _minSpawnRadius: 10
-  _maxSpawnRadius: 22
-  _navMeshSampleDistance: 4
-  _maxSpawnAttempts: 12
+  _minSpawnRadius: 7
+  _maxSpawnRadius: 16
+  _navMeshSampleDistance: 3
+  _maxSpawnAttempts: 18
   _flyingSpawnHeightOffset: 2
   _giftSpawnInterval: 20
   _giftSpawnYOffset: 0.6

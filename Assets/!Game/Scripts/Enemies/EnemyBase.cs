@@ -136,6 +136,16 @@ public abstract class EnemyBase : MonoBehaviour
     {
     }
 
+    public virtual bool IsNavigationStuck()
+    {
+        return false;
+    }
+
+    public virtual void Relocate(Vector3 position)
+    {
+        transform.position = position;
+    }
+
     public void SetEnraged(float speedMultiplier, float damageMultiplier)
     {
         if (_isEnraged)

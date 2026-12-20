@@ -4,24 +4,58 @@ using UnityEngine;
 
 public class WaveEnemySpawner : MonoBehaviour
 {
+    private const int VisibilityBlockingMask = 51;
+
     [Header("References")]
     [SerializeField] private WaveSystemConfig _config;
     [SerializeField] private EnemyPool _enemyPool;
     [SerializeField] private ArenaSpawnLocator _spawnLocator;
     [SerializeField] private Transform _playerTransform;
 
+    [Header("Relocation (Anti-Stuck / Keep Nearby)")]
+    [SerializeField] private float _relocateCheckInterval = 0.6f;
+    [SerializeField] private float _teleportDistance = 24.0f;
+    [SerializeField] private float _stuckTeleportDistance = 12.0f;
+    [SerializeField] private float _stuckDuration = 3.0f;
+    [SerializeField] private float _visibleConeDot = 0.35f;
+
     public event Action<Vector3> EnemySpawned;
     public event Action AllEnemiesDefeated;
 
     private readonly List<EnemyBase> _activeEnemies = new List<EnemyBase>(32);
+    private readonly List<float> _stuckTimers = new List<float>(32);
 
     private WavePoolEntry[] _currentPool;
+    private Camera _playerCamera;
     private float _totalPoolWeight;
     private float _healthMultiplier;
     private float _speedMultiplier;
     private float _damageMultiplier;
+    private float _relocateCheckTimer;
 
     public int AliveCount => _activeEnemies.Count;
+
+    private void Start()
+    {
+        _playerCamera = Camera.main;
+    }
+
+    private void Update()
+    {
+        if (_activeEnemies.Count == 0)
+        {
+            return;
+        }
+
+        _relocateCheckTimer -= Time.deltaTime;
+        if (_relocateCheckTimer > 0f)
+        {
+            return;
+        }
+
+        _relocateCheckTimer = _relocateCheckInterval;
+        TickRelocationChecks(_relocateCheckInterval);
+    }
 
     private void OnDestroy()
     {
@@ -80,6 +114,7 @@ public class WaveEnemySpawner : MonoBehaviour
 
         enemy.Defeated += HandleEnemyDefeated;
         _activeEnemies.Add(enemy);
+        _stuckTimers.Add(0f);
         EnemySpawned?.Invoke(spawnPosition);
     }
 
@@ -91,10 +126,88 @@ public class WaveEnemySpawner : MonoBehaviour
         }
     }
 
+    private void TickRelocationChecks(float interval)
+    {
+        if (_playerCamera == null)
+        {
+            _playerCamera = Camera.main;
+        }
+
+        Vector3 viewerPos = _playerTransform.position;
+        Vector3 viewerForward = _playerCamera != null ? _playerCamera.transform.forward : _playerTransform.forward;
+        float teleportDistSqr = _teleportDistance * _teleportDistance;
+        float stuckDistSqr = _stuckTeleportDistance * _stuckTeleportDistance;
+
+        for (int i = 0; i < _activeEnemies.Count; i++)
+        {
+            EnemyBase enemy = _activeEnemies[i];
+            float distSqr = (enemy.transform.position - viewerPos).sqrMagnitude;
+
+            if (enemy.IsNavigationStuck())
+            {
+                _stuckTimers[i] += interval;
+            }
+            else
+            {
+                _stuckTimers[i] = 0f;
+            }
+
+            bool isTooFar = distSqr >= teleportDistSqr;
+            bool isStuckTooLong = _stuckTimers[i] >= _stuckDuration && distSqr >= stuckDistSqr;
+
+            if (!isTooFar && !isStuckTooLong)
+            {
+                continue;
+            }
+
+            if (IsVisibleToPlayer(viewerPos, viewerForward, enemy.transform.position))
+            {
+                continue;
+            }
+
+            if (_spawnLocator.TryFindRelocationPoint(viewerForward, out Vector3 newPos))
+            {
+                if (enemy is FlyingEnemy)
+                {
+                    newPos.y += _config.FlyingSpawnHeightOffset;
+                }
+
+                enemy.Relocate(newPos);
+                _stuckTimers[i] = 0f;
+            }
+        }
+    }
+
+    private bool IsVisibleToPlayer(Vector3 viewerPos, Vector3 viewerForward, Vector3 enemyPos)
+    {
+        Vector3 eyePos = viewerPos + Vector3.up * 1.4f;
+        Vector3 targetPos = enemyPos + Vector3.up * 1.0f;
+        Vector3 toEnemy = targetPos - eyePos;
+        float dist = toEnemy.magnitude;
+
+        if (dist < 0.1f)
+        {
+            return true;
+        }
+
+        float dot = Vector3.Dot(viewerForward.normalized, toEnemy / dist);
+        if (dot < _visibleConeDot)
+        {
+            return false;
+        }
+
+        return !Physics.Linecast(eyePos, targetPos, VisibilityBlockingMask, QueryTriggerInteraction.Ignore);
+    }
+
     private void HandleEnemyDefeated(EnemyBase enemy)
     {
         enemy.Defeated -= HandleEnemyDefeated;
-        _activeEnemies.Remove(enemy);
+        int index = _activeEnemies.IndexOf(enemy);
+        if (index >= 0)
+        {
+            _activeEnemies.RemoveAt(index);
+            _stuckTimers.RemoveAt(index);
+        }
 
         if (_activeEnemies.Count == 0)
         {

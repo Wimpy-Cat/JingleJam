@@ -32,6 +32,48 @@ public class GroundEnemy : EnemyBase
         }
     }
 
+    public override bool IsNavigationStuck()
+    {
+        if (_jumpController.IsJumping || IsStaggered)
+        {
+            return false;
+        }
+
+        if (!_navMeshAgent.enabled || !_navMeshAgent.isOnNavMesh)
+        {
+            return true;
+        }
+
+        if (_navMeshAgent.pathStatus == NavMeshPathStatus.PathPartial || _navMeshAgent.pathStatus == NavMeshPathStatus.PathInvalid)
+        {
+            return true;
+        }
+
+        if (Target == null)
+        {
+            return false;
+        }
+
+        Vector3 toTarget = Target.position - transform.position;
+        float horizDist = new Vector2(toTarget.x, toTarget.z).magnitude;
+        return horizDist > _config.StoppingDistance + 1.5f && _navMeshAgent.velocity.sqrMagnitude < 0.09f;
+    }
+
+    public override void Relocate(Vector3 position)
+    {
+        _jumpController.ResetState();
+
+        if (!_navMeshAgent.enabled)
+        {
+            _navMeshAgent.enabled = true;
+        }
+
+        _navMeshAgent.Warp(position);
+        _navMeshAgent.ResetPath();
+        _navMeshAgent.isStopped = false;
+        _pathUpdateTimer = 0f;
+    }
+
     protected override void TickMovement(Vector3 toTarget, float deltaTime)
     {
         if (_jumpController.TickJump(toTarget, EffectiveMoveSpeedMultiplier, deltaTime))

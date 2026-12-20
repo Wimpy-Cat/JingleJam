@@ -33,9 +33,9 @@ MonoBehaviour:
   _jumpUpArcHeight: 1
   _dropDownArcHeight: 0.45
   _minVerticalDiff: 0.45
-  _maxJumpUpHeight: 2
+  _maxJumpUpHeight: 3.5
   _maxDropDownHeight: 10
-  _jumpProbeDistance: 1.6
+  _jumpProbeDistance: 2.6
   _jumpCheckInterval: 0.16
   _jumpCooldown: 0.35
   _killHealAmount: 30

@@ -30,6 +30,13 @@ public class FlyingEnemy : EnemyBase
         _rigidbody.linearVelocity = _desiredVelocity + KnockbackVelocity;
     }
 
+    public override void Relocate(Vector3 position)
+    {
+        transform.position = position;
+        _rigidbody.linearVelocity = Vector3.zero;
+        _rigidbody.angularVelocity = Vector3.zero;
+    }
+
     protected override void TickMovement(Vector3 toTarget, float deltaTime)
     {
         float bobOffset = Mathf.Sin(Time.time * _config.HoverBobFrequency + _hoverPhaseOffset) * _config.HoverBobAmplitude;
