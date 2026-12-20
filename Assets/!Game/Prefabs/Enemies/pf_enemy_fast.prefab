@@ -370,7 +370,7 @@ MonoBehaviour:
   _navMeshAgent: {fileID: 2935867805838975821}
   _surfaceMask:
     serializedVersion: 2
-    m_Bits: 4294966843
+    m_Bits: 51
   _navSampleRadius: 1.25
   _ledgeInset: 0.35
 --- !u!114 &5289994966055556117

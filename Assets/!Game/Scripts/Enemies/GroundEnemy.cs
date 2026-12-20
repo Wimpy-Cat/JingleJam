@@ -154,6 +154,12 @@ public class GroundEnemy : EnemyBase
 
     protected override void TickStaggered(float deltaTime)
     {
+        if (_jumpController.IsJumping)
+        {
+            _jumpController.TickJump(Vector3.zero, EffectiveMoveSpeedMultiplier, deltaTime);
+            return;
+        }
+
         if (_navMeshAgent.enabled && _navMeshAgent.isOnNavMesh && KnockbackVelocity.sqrMagnitude > 0.01f)
         {
             _navMeshAgent.Move(KnockbackVelocity * deltaTime);
