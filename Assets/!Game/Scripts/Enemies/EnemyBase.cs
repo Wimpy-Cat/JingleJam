@@ -10,16 +10,21 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] private Transform _target;
 
     public static event Action<EnemyConfig, GameObject, float> AnyEnemyKilled;
+    public static event Action<Vector3> AnySpawned;
 
     public event Action Attacked;
     public event Action<EnemyBase> Defeated;
     public event Action<float> Staggered;
     public event Action StaggerEnded;
+    public event Action KnockedDown;
+    public event Action RecoveredFromKnockdown;
+    public event Action<Vector3> DeathImpactBurst;
     public event Action Enraged;
 
     protected Vector3 KnockbackVelocity;
     private IDamageable _targetDamageable;
     private GameObject _lastDamageInstigator;
+    private Vector3 _lastDamageHitNormal = Vector3.back;
     private float _lastDamageKillHealMultiplier = 1f;
     private EnemyPool _pool;
     private EnemyBase _poolPrefab;
@@ -32,10 +37,15 @@ public abstract class EnemyBase : MonoBehaviour
     private float _slowTimer;
     private float _slowSpeedMultiplier = 1f;
     private float _staggerTimer;
+    private float _knockdownTimer;
+    private float _standUpTimer;
+    private bool _isDying;
     private bool _isEnraged;
 
     protected Transform Target => _target;
     protected bool IsStaggered => _staggerTimer > 0f;
+    protected bool IsKnockedDown => _knockdownTimer > 0f;
+    protected bool IsStandingUp => _standUpTimer > 0f;
     protected float EffectiveMoveSpeedMultiplier => _speedMultiplier * (_isEnraged ? _enrageSpeedMultiplier : 1f) * (_slowTimer > 0f ? _slowSpeedMultiplier : 1f);
     public bool IsEnraged => _isEnraged;
 
@@ -52,6 +62,9 @@ public abstract class EnemyBase : MonoBehaviour
         _slowTimer = 0f;
         _slowSpeedMultiplier = 1f;
         _staggerTimer = 0f;
+        _knockdownTimer = 0f;
+        _standUpTimer = 0f;
+        _isDying = false;
         _mainCollider.enabled = true;
 
         CacheTargetDamageable();
@@ -64,13 +77,41 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (_health.IsDead || _target == null)
+        if (_health.IsDead || _isDying || _target == null)
         {
             return;
         }
 
         float deltaTime = Time.deltaTime;
         UpdateKnockbackDecay(deltaTime);
+
+        if (IsKnockedDown)
+        {
+            _knockdownTimer -= deltaTime;
+            if (_knockdownTimer <= 0f)
+            {
+                _knockdownTimer = 0f;
+                _standUpTimer = Mathf.Max(0f, _config.StandUpDuration);
+                _mainCollider.enabled = true;
+                OnKnockdownEnded();
+                RecoveredFromKnockdown?.Invoke();
+            }
+
+            return;
+        }
+
+        if (IsStandingUp)
+        {
+            _standUpTimer -= deltaTime;
+            if (_standUpTimer <= 0f)
+            {
+                _standUpTimer = 0f;
+                OnStandUpEnded();
+            }
+
+            return;
+        }
+
         UpdateHitReactionTimers(deltaTime);
 
         if (IsStaggered)
@@ -109,6 +150,8 @@ public abstract class EnemyBase : MonoBehaviour
         _slowTimer = 0f;
         _slowSpeedMultiplier = 1f;
         _staggerTimer = 0f;
+        _knockdownTimer = 0f;
+        _standUpTimer = 0f;
         _isEnraged = false;
     }
 
@@ -134,6 +177,7 @@ public abstract class EnemyBase : MonoBehaviour
 
     public virtual void HandleSpawned(Vector3 position)
     {
+        AnySpawned?.Invoke(position);
     }
 
     public virtual bool IsNavigationStuck()
@@ -166,6 +210,28 @@ public abstract class EnemyBase : MonoBehaviour
         CacheTargetDamageable();
     }
 
+    public bool ApplyKnockdown(Vector3 impulse, float duration)
+    {
+        if (_health.IsDead || !_config.CanBeKnockedDown || IsKnockedDown)
+        {
+            return false;
+        }
+
+        float resolvedDuration = _config.KnockdownDurationOverride >= 0f ? _config.KnockdownDurationOverride : duration;
+        if (resolvedDuration <= 0f)
+        {
+            return false;
+        }
+
+        _knockdownTimer = resolvedDuration;
+        _staggerTimer = 0f;
+        _standUpTimer = 0f;
+        _mainCollider.enabled = false;
+        OnKnockedDown(impulse);
+        KnockedDown?.Invoke();
+        return true;
+    }
+
     protected abstract void TickMovement(Vector3 toTarget, float deltaTime);
 
     protected virtual void OnEnraged()
@@ -186,6 +252,30 @@ public abstract class EnemyBase : MonoBehaviour
 
     protected virtual void TickStaggered(float deltaTime)
     {
+    }
+
+    protected virtual void OnKnockedDown(Vector3 impulse)
+    {
+    }
+
+    protected virtual void OnKnockdownEnded()
+    {
+    }
+
+    protected virtual void OnStandUpEnded()
+    {
+    }
+
+    protected virtual bool TryStartDeathLaunch(Vector3 launchImpulse)
+    {
+        return false;
+    }
+
+    protected void FinishDeathWithBurst(Vector3 impactPoint)
+    {
+        _isDying = false;
+        DeathImpactBurst?.Invoke(impactPoint);
+        OnEnemyDied();
     }
 
     protected virtual void OnEnemyDied()
@@ -274,6 +364,7 @@ public abstract class EnemyBase : MonoBehaviour
     private void HandleDamaged(DamageInfo damageInfo)
     {
         _lastDamageInstigator = damageInfo.Instigator;
+        _lastDamageHitNormal = damageInfo.HitNormal;
         _lastDamageKillHealMultiplier = damageInfo.KillHealMultiplier;
 
         if (damageInfo.HitReaction == EnemyHitReaction.Slow && damageInfo.HitReactionDuration > 0f)
@@ -301,6 +392,25 @@ public abstract class EnemyBase : MonoBehaviour
     private void HandleDied()
     {
         AnyEnemyKilled?.Invoke(_config, _lastDamageInstigator, _lastDamageKillHealMultiplier);
+        _mainCollider.enabled = false;
+
+        Vector3 launchDir = _lastDamageHitNormal.sqrMagnitude > 0.01f ? -_lastDamageHitNormal : -transform.forward;
+        launchDir.y = 0f;
+        if (launchDir.sqrMagnitude < 0.01f)
+        {
+            launchDir = -transform.forward;
+        }
+
+        launchDir.Normalize();
+        Vector3 launchImpulse = launchDir * _config.DeathLaunchSpeed + Vector3.up * _config.DeathLaunchUpSpeed;
+
+        if (TryStartDeathLaunch(launchImpulse))
+        {
+            _isDying = true;
+            return;
+        }
+
+        DeathImpactBurst?.Invoke(transform.position + Vector3.up * 0.9f);
         OnEnemyDied();
     }
 
@@ -308,5 +418,6 @@ public abstract class EnemyBase : MonoBehaviour
     private static void ResetStaticEvents()
     {
         AnyEnemyKilled = null;
+        AnySpawned = null;
     }
 }

@@ -36,6 +36,7 @@ public abstract class EnemyAnimationDriver : MonoBehaviour
         _enemy.Attacked += HandleAttacked;
         _enemy.Staggered += HandleStaggered;
         _enemy.StaggerEnded += HandleStaggerEnded;
+        _enemy.RecoveredFromKnockdown += HandleRecoveredFromKnockdown;
         _enemy.Defeated += HandleDefeated;
         _enemy.Enraged += HandleEnraged;
 
@@ -66,6 +67,7 @@ public abstract class EnemyAnimationDriver : MonoBehaviour
         _enemy.Attacked -= HandleAttacked;
         _enemy.Staggered -= HandleStaggered;
         _enemy.StaggerEnded -= HandleStaggerEnded;
+        _enemy.RecoveredFromKnockdown -= HandleRecoveredFromKnockdown;
         _enemy.Defeated -= HandleDefeated;
         _enemy.Enraged -= HandleEnraged;
 
@@ -102,6 +104,10 @@ public abstract class EnemyAnimationDriver : MonoBehaviour
     }
 
     protected virtual void OnStaggerEnded()
+    {
+    }
+
+    protected virtual void OnRecoveredFromKnockdown()
     {
     }
 
@@ -165,6 +171,11 @@ public abstract class EnemyAnimationDriver : MonoBehaviour
     {
         _isStaggered = false;
         OnStaggerEnded();
+    }
+
+    private void HandleRecoveredFromKnockdown()
+    {
+        OnRecoveredFromKnockdown();
     }
 
     private void HandleDefeated(EnemyBase enemy)

@@ -8,4 +8,12 @@ AnimatorOverrideController:
   m_PrefabAsset: {fileID: 0}
   m_Name: aoc_enemy_knight
   m_Controller: {fileID: 9100000, guid: f5d23eafe7041a540b2571c5c747b1d0, type: 2}
-  m_Clips: []
+  m_Clips:
+  - m_OriginalClip: {fileID: -7551964380084998518, guid: d032685e1dc42724f8055226f2792555, type: 3}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 1079665108409675491, guid: d032685e1dc42724f8055226f2792555, type: 3}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: 4723146814002874508, guid: d032685e1dc42724f8055226f2792555, type: 3}
+    m_OverrideClip: {fileID: 0}
+  - m_OriginalClip: {fileID: -8912470727564347740, guid: d032685e1dc42724f8055226f2792555, type: 3}
+    m_OverrideClip: {fileID: 0}

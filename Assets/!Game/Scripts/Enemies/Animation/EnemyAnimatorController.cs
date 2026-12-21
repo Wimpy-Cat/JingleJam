@@ -12,12 +12,21 @@ public class EnemyAnimatorController : EnemyAnimationDriver
     private static readonly int JumpUpHash = Animator.StringToHash("JumpUp");
     private static readonly int JumpDownHash = Animator.StringToHash("JumpDown");
     private static readonly int LandHash = Animator.StringToHash("Land");
+    private static readonly int StandUpHash = Animator.StringToHash("StandUp");
+    private static readonly int StandUpSpeedHash = Animator.StringToHash("StandUpSpeed");
     private static readonly int DieHash = Animator.StringToHash("Die");
 
     [Header("Animator")]
     [SerializeField] private Animator _animator;
     [SerializeField] private float _movingThreshold = 0.15f;
     [SerializeField] private float _speedDampTime = 0.08f;
+
+    private float _standUpClipLength = 1f;
+
+    private void Awake()
+    {
+        CacheStandUpClipLength();
+    }
 
     protected override void OnResetState()
     {
@@ -29,6 +38,7 @@ public class EnemyAnimatorController : EnemyAnimationDriver
         _animator.SetBool(IsJumpingHash, false);
         _animator.SetBool(IsStaggeredHash, false);
         _animator.SetBool(IsEnragedHash, false);
+        _animator.SetFloat(StandUpSpeedHash, 1f);
     }
 
     protected override void OnLocomotionUpdated(float speed, float normalizedSpeed, float deltaTime)
@@ -71,6 +81,14 @@ public class EnemyAnimatorController : EnemyAnimationDriver
         _animator.SetBool(IsStaggeredHash, false);
     }
 
+    protected override void OnRecoveredFromKnockdown()
+    {
+        float targetDuration = Config.StandUpDuration;
+        float speed = targetDuration > 0.01f ? _standUpClipLength / targetDuration : 1f;
+        _animator.SetFloat(StandUpSpeedHash, speed);
+        _animator.SetTrigger(StandUpHash);
+    }
+
     protected override void OnDefeated()
     {
         _animator.SetTrigger(DieHash);
@@ -79,5 +97,25 @@ public class EnemyAnimatorController : EnemyAnimationDriver
     protected override void OnEnraged()
     {
         _animator.SetBool(IsEnragedHash, true);
+    }
+
+    private void CacheStandUpClipLength()
+    {
+        RuntimeAnimatorController controller = _animator.runtimeAnimatorController;
+        if (controller == null)
+        {
+            return;
+        }
+
+        AnimationClip[] clips = controller.animationClips;
+        for (int i = 0; i < clips.Length; i++)
+        {
+            AnimationClip clip = clips[i];
+            if (clip != null && clip.name.IndexOf("stand", System.StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                _standUpClipLength = Mathf.Max(0.05f, clip.length);
+                return;
+            }
+        }
     }
 }

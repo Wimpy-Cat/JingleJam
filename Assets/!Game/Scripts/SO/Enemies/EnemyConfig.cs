@@ -15,6 +15,17 @@ public class EnemyConfig : ScriptableObject
     [SerializeField] private float _knockbackResistance;
     [SerializeField] private float _knockbackDamping = 10f;
 
+    [Header("Knockdown")]
+    [SerializeField] private bool _canBeKnockedDown = true;
+    [Tooltip("< 0 = использовать время из MovementConfig игрока.")]
+    [SerializeField] private float _knockdownDurationOverride = -1f;
+    [SerializeField] private float _standUpDuration = 1.2f;
+
+    [Header("Death Launch")]
+    [SerializeField] private float _deathLaunchSpeed = 16f;
+    [SerializeField] private float _deathLaunchUpSpeed = 4.5f;
+    [SerializeField] private float _deathFlightMaxDuration = 1.1f;
+
     [Header("Melee / Contact Attack")]
     [SerializeField] private float _attackDamage = 15f;
     [SerializeField] private float _attackRange = 2f;
@@ -61,6 +72,12 @@ public class EnemyConfig : ScriptableObject
     public float StoppingDistance => _stoppingDistance;
     public float KnockbackResistance => _knockbackResistance;
     public float KnockbackDamping => _knockbackDamping;
+    public bool CanBeKnockedDown => _canBeKnockedDown;
+    public float KnockdownDurationOverride => _knockdownDurationOverride;
+    public float StandUpDuration => _standUpDuration;
+    public float DeathLaunchSpeed => _deathLaunchSpeed;
+    public float DeathLaunchUpSpeed => _deathLaunchUpSpeed;
+    public float DeathFlightMaxDuration => _deathFlightMaxDuration;
     public float AttackDamage => _attackDamage;
     public float AttackRange => _attackRange;
     public float AttackCooldown => _attackCooldown;

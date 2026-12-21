@@ -7,6 +7,7 @@ public class GroundEnemy : EnemyBase
     [Header("Ground Navigation")]
     [SerializeField] private NavMeshAgent _navMeshAgent;
     [SerializeField] private EnemyJumpController _jumpController;
+    [SerializeField] private EnemyRagdollController _ragdollController;
 
     private float _pathUpdateTimer;
 
@@ -21,11 +22,18 @@ public class GroundEnemy : EnemyBase
         ApplyMovementStats();
         _jumpController.ResetState();
 
+        if (_ragdollController != null)
+        {
+            _ragdollController.ResetImmediate();
+        }
+
         _pathUpdateTimer = Random.Range(0f, _config.PathUpdateInterval);
     }
 
     public override void HandleSpawned(Vector3 position)
     {
+        base.HandleSpawned(position);
+
         if (_navMeshAgent.enabled)
         {
             _navMeshAgent.Warp(position);
@@ -166,9 +174,77 @@ public class GroundEnemy : EnemyBase
         }
     }
 
+    protected override void OnKnockedDown(Vector3 impulse)
+    {
+        _jumpController.ResetState();
+
+        if (_navMeshAgent.enabled && _navMeshAgent.isOnNavMesh)
+        {
+            _navMeshAgent.ResetPath();
+        }
+
+        _navMeshAgent.enabled = false;
+
+        if (_ragdollController != null)
+        {
+            _ragdollController.Activate(impulse);
+        }
+    }
+
+    protected override void OnKnockdownEnded()
+    {
+        Vector3 recoverPosition = transform.position;
+        if (_ragdollController != null)
+        {
+            _ragdollController.Deactivate(out recoverPosition);
+        }
+
+        if (NavMesh.SamplePosition(recoverPosition, out NavMeshHit navHit, 2.5f, NavMesh.AllAreas))
+        {
+            recoverPosition = navHit.position;
+        }
+
+        transform.position = recoverPosition;
+        _navMeshAgent.enabled = true;
+        _navMeshAgent.Warp(recoverPosition);
+        _navMeshAgent.isStopped = IsStandingUp;
+        _pathUpdateTimer = 0f;
+    }
+
+    protected override void OnStandUpEnded()
+    {
+        if (_navMeshAgent.enabled && _navMeshAgent.isOnNavMesh && !IsStaggered && !IsKnockedDown)
+        {
+            _navMeshAgent.isStopped = false;
+        }
+    }
+
+    protected override bool TryStartDeathLaunch(Vector3 launchImpulse)
+    {
+        if (_ragdollController == null)
+        {
+            return false;
+        }
+
+        _jumpController.ResetState();
+        if (_navMeshAgent.enabled && _navMeshAgent.isOnNavMesh)
+        {
+            _navMeshAgent.ResetPath();
+        }
+
+        _navMeshAgent.enabled = false;
+        _ragdollController.ActivateDeathLaunch(launchImpulse, _config.DeathFlightMaxDuration, FinishDeathWithBurst);
+        return true;
+    }
+
     protected override void OnEnemyDied()
     {
         _jumpController.ResetState();
+
+        if (_ragdollController != null)
+        {
+            _ragdollController.ResetImmediate();
+        }
 
         if (_navMeshAgent.enabled && _navMeshAgent.isOnNavMesh)
         {

@@ -7,6 +7,7 @@ public class EnemyHitFeedback : MonoBehaviour
     private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
     [Header("References")]
+    [SerializeField] private EnemyBase _enemy;
     [SerializeField] private Health _health;
     [SerializeField] private Renderer[] _renderers;
 
@@ -40,7 +41,15 @@ public class EnemyHitFeedback : MonoBehaviour
     private void OnEnable()
     {
         _health.Damaged += HandleDamaged;
-        _health.Died += HandleDied;
+        if (_enemy != null)
+        {
+            _enemy.DeathImpactBurst += HandleDeathImpactBurst;
+        }
+        else
+        {
+            _health.Died += HandleDied;
+        }
+
         ResetFlash();
     }
 
@@ -65,7 +74,15 @@ public class EnemyHitFeedback : MonoBehaviour
     private void OnDisable()
     {
         _health.Damaged -= HandleDamaged;
-        _health.Died -= HandleDied;
+        if (_enemy != null)
+        {
+            _enemy.DeathImpactBurst -= HandleDeathImpactBurst;
+        }
+        else
+        {
+            _health.Died -= HandleDied;
+        }
+
         ResetFlash();
     }
 
@@ -81,6 +98,11 @@ public class EnemyHitFeedback : MonoBehaviour
     private void HandleDied()
     {
         AnyDeathBurst?.Invoke(transform.position + Vector3.up * _deathVfxYOffset);
+    }
+
+    private void HandleDeathImpactBurst(Vector3 impactPoint)
+    {
+        AnyDeathBurst?.Invoke(impactPoint);
     }
 
     private void ApplyFlash(float intensity)
