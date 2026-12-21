@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -18,11 +19,14 @@ public class WeaponLockerUi : MonoBehaviour
     [SerializeField] private TMP_Text _activeSlotText;
     [SerializeField] private TMP_Text _emptyText;
     [SerializeField] private Button _closeButton;
-    [SerializeField] private WeaponLockerSlotButton[] _slotButtons;
+    [SerializeField] private ScrollRect _scrollRect;
+    [SerializeField] private Transform _slotsContent;
+    [SerializeField] private WeaponLockerSlotButton _slotButtonPrefab;
 
     public event Action<bool> LockerOpenChanged;
 
     private readonly StringBuilder _sb = new StringBuilder(48);
+    private readonly List<WeaponLockerSlotButton> _spawnedButtons = new List<WeaponLockerSlotButton>(16);
 
     private WeaponLockerStorage _activeStorage;
     private bool _isOpen;
@@ -88,6 +92,12 @@ public class WeaponLockerUi : MonoBehaviour
 
         SetPlayerUiBlocked(true);
         RefreshView();
+
+        if (_scrollRect != null)
+        {
+            _scrollRect.verticalNormalizedPosition = 1f;
+        }
+
         LockerOpenChanged?.Invoke(true);
     }
 
@@ -119,15 +129,20 @@ public class WeaponLockerUi : MonoBehaviour
         int count = _activeStorage.StoredCount;
         _emptyText.gameObject.SetActive(count == 0);
 
-        int maxDisplay = Mathf.Min(count, _slotButtons.Length);
-        for (int i = 0; i < _slotButtons.Length; i++)
+        while (_spawnedButtons.Count < count)
         {
-            bool active = i < maxDisplay;
-            _slotButtons[i].gameObject.SetActive(active);
+            WeaponLockerSlotButton button = Instantiate(_slotButtonPrefab, _slotsContent);
+            _spawnedButtons.Add(button);
+        }
+
+        for (int i = 0; i < _spawnedButtons.Count; i++)
+        {
+            bool active = i < count;
+            _spawnedButtons[i].gameObject.SetActive(active);
 
             if (active)
             {
-                _slotButtons[i].Bind(i, _activeStorage.GetEntry(i), HandleSlotClicked);
+                _spawnedButtons[i].Bind(i, _activeStorage.GetEntry(i), HandleSlotClicked);
             }
         }
     }

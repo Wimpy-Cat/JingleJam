@@ -33,7 +33,7 @@ public class WeaponLockerSlotButton : MonoBehaviour
         _slotIndex = slotIndex;
         _onClicked = onClicked;
 
-        Sprite icon = entry.Config.Icon;
+        Sprite icon = entry.Config.GetIconForSkin(entry.SkinMaterial);
         _iconImage.sprite = icon;
         _iconImage.enabled = icon != null;
 
