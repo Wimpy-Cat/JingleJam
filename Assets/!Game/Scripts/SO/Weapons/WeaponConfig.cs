@@ -12,6 +12,14 @@ public enum WeaponDeliveryType
     Projectile
 }
 
+public enum WeaponHandPose
+{
+    Pistol = 0,
+    Rifle = 1,
+    Minigun = 2,
+    Lolipop = 3
+}
+
 [CreateAssetMenu(fileName = "data_weapon_config", menuName = "Data/Weapons/Weapon Config")]
 public class WeaponConfig : ScriptableObject
 {
@@ -74,6 +82,12 @@ public class WeaponConfig : ScriptableObject
     [Header("World Model & Skins")]
     [SerializeField] private GameObject _worldModelPrefab;
     [SerializeField] private Material[] _skinMaterials;
+    [SerializeField] private Sprite[] _skinIcons;
+
+    [Header("ViewModel & Hands")]
+    [SerializeField] private WeaponHandPose _handPose = WeaponHandPose.Pistol;
+    [SerializeField] private Vector3 _viewModelLocalPosition;
+    [SerializeField] private Vector3 _viewModelLocalRotation;
 
     [Header("Audio")]
     [SerializeField] private AudioClip[] _fireClips;
@@ -120,10 +134,31 @@ public class WeaponConfig : ScriptableObject
     public float SlowSpeedMultiplier => _slowSpeedMultiplier;
     public GameObject WorldModelPrefab => _worldModelPrefab;
     public Material[] SkinMaterials => _skinMaterials;
+    public Sprite[] SkinIcons => _skinIcons;
+    public WeaponHandPose HandPose => _handPose;
+    public Vector3 ViewModelLocalPosition => _viewModelLocalPosition;
+    public Vector3 ViewModelLocalRotation => _viewModelLocalRotation;
     public AudioClip[] FireClips => _fireClips;
     public AudioClip DryFireClip => _dryFireClip;
     public AudioClip DiscardClip => _discardClip;
     public AudioClip EquipClip => _equipClip;
     public float FireVolume => _fireVolume;
     public float FirePitchVariance => _firePitchVariance;
+
+    public Sprite GetIconForSkin(Material skinMaterial)
+    {
+        if (skinMaterial != null && _skinMaterials != null && _skinIcons != null)
+        {
+            int count = Mathf.Min(_skinMaterials.Length, _skinIcons.Length);
+            for (int i = 0; i < count; i++)
+            {
+                if (_skinMaterials[i] == skinMaterial && _skinIcons[i] != null)
+                {
+                    return _skinIcons[i];
+                }
+            }
+        }
+
+        return _icon;
+    }
 }

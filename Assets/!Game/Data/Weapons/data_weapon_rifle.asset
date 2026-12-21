@@ -48,10 +48,14 @@ MonoBehaviour:
   _hitReaction: 1
   _hitReactionDuration: 0.3
   _slowSpeedMultiplier: 0.65
-  _worldModelPrefab: {fileID: 9109366538777813544, guid: 2afb28c08d46f1e41808035b422bb340, type: 3}
+  _worldModelPrefab: {fileID: 3747630252960010354, guid: 2ae7437f91f0cbe49bc49e451ed85245, type: 3}
   _skinMaterials:
-  - {fileID: 2100000, guid: 50f476f608bda364a9c28445add15e35, type: 2}
-  - {fileID: 2100000, guid: 85fb3e793ffa1964da1c9ac9aecf89c0, type: 2}
+  - {fileID: 2100000, guid: 21a07b84905d70f4bb33dbce4fd39e12, type: 2}
+  _skinIcons:
+  - {fileID: 21300000, guid: cafe1e691b8a62f458483382996b0bb0, type: 3}
+  _handPose: 1
+  _viewModelLocalPosition: {x: 0, y: 0.04, z: 0.25}
+  _viewModelLocalRotation: {x: 0, y: 0, z: 0}
   _fireClips:
   - {fileID: 8300000, guid: d2acd534338149948892cf066e18f08b, type: 3}
   - {fileID: 8300000, guid: f5195fe20ca020546912724d5cfbee72, type: 3}

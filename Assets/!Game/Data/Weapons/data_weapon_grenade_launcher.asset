@@ -48,10 +48,18 @@ MonoBehaviour:
   _hitReaction: 2
   _hitReactionDuration: 0.45
   _slowSpeedMultiplier: 1
-  _worldModelPrefab: {fileID: 9109366538777813544, guid: 2afb28c08d46f1e41808035b422bb340, type: 3}
+  _worldModelPrefab: {fileID: 8242350354208359127, guid: 0b3049e8c71ccda4eb2e2dabe98320cf, type: 3}
   _skinMaterials:
-  - {fileID: 2100000, guid: 50f476f608bda364a9c28445add15e35, type: 2}
-  - {fileID: 2100000, guid: 85fb3e793ffa1964da1c9ac9aecf89c0, type: 2}
+  - {fileID: 2100000, guid: 060f05d41fd6fa245b4bf395db735bfb, type: 2}
+  - {fileID: 2100000, guid: 55203e196f527cc4585d927e4f10bc88, type: 2}
+  - {fileID: 2100000, guid: 9e3f97a2ebcb0754a8f3089581cdb81d, type: 2}
+  _skinIcons:
+  - {fileID: 21300000, guid: b51fbf1abd5965c47a9ac3728e1671c7, type: 3}
+  - {fileID: 21300000, guid: 09015da6ebce4a5419d9b2c511589faa, type: 3}
+  - {fileID: 21300000, guid: 3290e554749faf44794063f2c3c11346, type: 3}
+  _handPose: 2
+  _viewModelLocalPosition: {x: 0, y: 0.05, z: 0.25}
+  _viewModelLocalRotation: {x: 0, y: 0, z: 0}
   _fireClips:
   - {fileID: 8300000, guid: 0cc5386ae14501841b34f65fc360e8c9, type: 3}
   _dryFireClip: {fileID: 8300000, guid: 3c90f3e45d3dfc74490423d3bd972713, type: 3}
