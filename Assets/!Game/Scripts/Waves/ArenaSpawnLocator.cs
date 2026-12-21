@@ -17,6 +17,12 @@ public class ArenaSpawnLocator : MonoBehaviour
     [SerializeField] private int _relocateMaxAttempts = 18;
     [SerializeField] private float _hiddenViewDotThreshold = 0.35f;
 
+    [Header("Gift Spawn Validation")]
+    [SerializeField] private float _maxGiftStepHeight = 1.8f;
+    [SerializeField] private float _playerClearanceRadius = 0.55f;
+    [SerializeField] private float _playerClearanceHeight = 1.9f;
+
+    private readonly Vector3[] _cornerBuffer = new Vector3[64];
     private NavMeshPath _pathBuffer;
 
     public bool TryFindSpawnPoint(out Vector3 result)
@@ -28,6 +34,70 @@ public class ArenaSpawnLocator : MonoBehaviour
             false,
             Vector3.forward,
             out result);
+    }
+
+    public bool TryFindSpawnPoint(Vector3 viewerForward, out Vector3 result)
+    {
+        return TryFindReachablePoint(
+            _config.MinSpawnRadius,
+            _config.MaxSpawnRadius,
+            _config.MaxSpawnAttempts,
+            true,
+            viewerForward,
+            out result);
+    }
+
+    public bool TryFindGiftSpawnPoint(out Vector3 result)
+    {
+        result = Vector3.zero;
+
+        if (_pathBuffer == null)
+        {
+            _pathBuffer = new NavMeshPath();
+        }
+
+        Vector3 center = _playerTransform.position;
+        if (!NavMesh.SamplePosition(center, out NavMeshHit playerNavHit, _playerNavSampleRadius, NavMesh.AllAreas))
+        {
+            return false;
+        }
+
+        for (int i = 0; i < _config.MaxSpawnAttempts; i++)
+        {
+            float angle = Random.Range(0f, Mathf.PI * 2f);
+            float radius = Random.Range(_config.MinSpawnRadius, _config.MaxSpawnRadius);
+            Vector3 candidate = center + new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius);
+
+            if (!NavMesh.SamplePosition(candidate, out NavMeshHit hit, _config.NavMeshSampleDistance, NavMesh.AllAreas))
+            {
+                continue;
+            }
+
+            if (IsInsideHub(hit.position))
+            {
+                continue;
+            }
+
+            if (!IsReachableFrom(playerNavHit.position, hit.position))
+            {
+                continue;
+            }
+
+            if (!IsPlayerReachablePath(_pathBuffer))
+            {
+                continue;
+            }
+
+            if (!TryGetClearWalkablePoint(hit.position, out Vector3 walkablePoint))
+            {
+                continue;
+            }
+
+            result = walkablePoint;
+            return true;
+        }
+
+        return false;
     }
 
     public bool TryFindRelocationPoint(Vector3 viewerForward, out Vector3 result)
@@ -122,6 +192,47 @@ public class ArenaSpawnLocator : MonoBehaviour
     {
         bool calculated = NavMesh.CalculatePath(start, end, NavMesh.AllAreas, _pathBuffer);
         return calculated && _pathBuffer.status == NavMeshPathStatus.PathComplete;
+    }
+
+    private bool IsPlayerReachablePath(NavMeshPath path)
+    {
+        int cornerCount = path.GetCornersNonAlloc(_cornerBuffer);
+        for (int i = 1; i < cornerCount; i++)
+        {
+            float stepRise = _cornerBuffer[i].y - _cornerBuffer[i - 1].y;
+            if (stepRise > _maxGiftStepHeight)
+            {
+                return false;
+            }
+        }
+
+        return cornerCount > 0;
+    }
+
+    private bool TryGetClearWalkablePoint(Vector3 navPoint, out Vector3 floorPoint)
+    {
+        floorPoint = navPoint;
+
+        Vector3 rayOrigin = navPoint + Vector3.up * 0.6f;
+        if (!Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 2.2f, VisibilityBlockingMask, QueryTriggerInteraction.Ignore))
+        {
+            return false;
+        }
+
+        if (hit.normal.y < 0.7f)
+        {
+            return false;
+        }
+
+        Vector3 bottom = hit.point + Vector3.up * (_playerClearanceRadius + 0.05f);
+        Vector3 top = hit.point + Vector3.up * Mathf.Max(_playerClearanceRadius + 0.1f, _playerClearanceHeight - _playerClearanceRadius);
+        if (Physics.CheckCapsule(bottom, top, _playerClearanceRadius, VisibilityBlockingMask, QueryTriggerInteraction.Ignore))
+        {
+            return false;
+        }
+
+        floorPoint = hit.point;
+        return true;
     }
 
     private bool IsHiddenFromViewer(Vector3 viewerPos, Vector3 flatForward, Vector3 point)

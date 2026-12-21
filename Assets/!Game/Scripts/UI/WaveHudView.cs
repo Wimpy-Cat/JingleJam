@@ -55,7 +55,7 @@ public class WaveHudView : MonoBehaviour
 
         if (phase == WavePhase.Intermission)
         {
-            _titleBuilder.Append("HUB BREAK");
+            _titleBuilder.Append(waveNumber == 0 ? "GET READY" : "HUB BREAK");
         }
         else if (phase == WavePhase.OvertimeEnrage)
         {

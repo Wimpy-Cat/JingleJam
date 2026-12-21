@@ -12,6 +12,7 @@ public class GiftTurnInStation : MonoBehaviour, IInteractable
 
     [Header("Drop Settings")]
     [SerializeField] private Transform _playerTransform;
+    [SerializeField] private Transform _chestDropPoint;
     [SerializeField] private float _dropDistanceInFront = 2.6f;
     [SerializeField] private float _groundY;
     [SerializeField] private float _groundClearanceOffset = 0.01f;
@@ -109,7 +110,9 @@ public class GiftTurnInStation : MonoBehaviour, IInteractable
         }
 
         forward.Normalize();
-        Vector3 dropPosition = FindClearDropPosition(forward);
+        Vector3 dropPosition = _chestDropPoint != null
+            ? new Vector3(_chestDropPoint.position.x, SampleGroundY(_chestDropPoint.position), _chestDropPoint.position.z)
+            : FindClearDropPosition(forward);
         Vector3 lookDir = _playerTransform.position - dropPosition;
         lookDir.y = 0f;
         Quaternion facingRotation = lookDir.sqrMagnitude > 0.001f

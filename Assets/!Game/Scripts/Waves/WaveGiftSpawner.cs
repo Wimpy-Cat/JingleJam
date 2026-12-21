@@ -49,7 +49,7 @@ public class WaveGiftSpawner : MonoBehaviour
             return false;
         }
 
-        if (!_spawnLocator.TryFindSpawnPoint(out Vector3 navPoint))
+        if (!_spawnLocator.TryFindGiftSpawnPoint(out Vector3 navPoint))
         {
             return false;
         }

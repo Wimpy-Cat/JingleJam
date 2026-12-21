@@ -86,7 +86,8 @@ public class WaveEnemySpawner : MonoBehaviour
             return;
         }
 
-        if (!_spawnLocator.TryFindSpawnPoint(out Vector3 navPoint))
+        Vector3 viewerForward = _playerCamera != null ? _playerCamera.transform.forward : _playerTransform.forward;
+        if (!_spawnLocator.TryFindSpawnPoint(viewerForward, out Vector3 navPoint))
         {
             return;
         }

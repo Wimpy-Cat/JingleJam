@@ -199,7 +199,8 @@ public class GroundEnemy : EnemyBase
             _ragdollController.Deactivate(out recoverPosition);
         }
 
-        if (NavMesh.SamplePosition(recoverPosition, out NavMeshHit navHit, 2.5f, NavMesh.AllAreas))
+        if (NavMesh.SamplePosition(recoverPosition, out NavMeshHit navHit, 2.5f, NavMesh.AllAreas)
+            || NavMesh.SamplePosition(recoverPosition, out navHit, 10f, NavMesh.AllAreas))
         {
             recoverPosition = navHit.position;
         }
@@ -207,7 +208,11 @@ public class GroundEnemy : EnemyBase
         transform.position = recoverPosition;
         _navMeshAgent.enabled = true;
         _navMeshAgent.Warp(recoverPosition);
-        _navMeshAgent.isStopped = IsStandingUp;
+
+        if (_navMeshAgent.isOnNavMesh)
+        {
+            _navMeshAgent.isStopped = IsStandingUp;
+        }
         _pathUpdateTimer = 0f;
     }
 

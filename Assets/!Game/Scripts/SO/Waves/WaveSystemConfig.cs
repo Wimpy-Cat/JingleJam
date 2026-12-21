@@ -59,6 +59,7 @@ public class WaveSystemConfig : ScriptableObject
     [SerializeField] private float _enrageDamageMultiplier = 1.25f;
 
     [Header("Intermission (Hub Break)")]
+    [SerializeField] private float _initialDelayDuration = 10f;
     [SerializeField] private float _intermissionDuration = 25f;
 
     [Header("NavMesh Ring Spawn")]
@@ -74,6 +75,7 @@ public class WaveSystemConfig : ScriptableObject
 
     public float EnrageSpeedMultiplier => _enrageSpeedMultiplier;
     public float EnrageDamageMultiplier => _enrageDamageMultiplier;
+    public float InitialDelayDuration => _initialDelayDuration;
     public float IntermissionDuration => _intermissionDuration;
     public float MinSpawnRadius => _minSpawnRadius;
     public float MaxSpawnRadius => _maxSpawnRadius;

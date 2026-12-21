@@ -41,6 +41,16 @@ public class WaveController : MonoBehaviour
 
     private void Start()
     {
+        if (_config.InitialDelayDuration > 0f)
+        {
+            _currentWave = 0;
+            _currentPhase = WavePhase.Intermission;
+            _phaseTimer = _config.InitialDelayDuration;
+            IntermissionStarted?.Invoke(_phaseTimer);
+            OnStateTicked?.Invoke(_currentPhase, _currentWave, _phaseTimer);
+            return;
+        }
+
         StartWave(1);
     }
 
