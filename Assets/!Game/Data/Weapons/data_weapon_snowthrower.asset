@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: data_weapon_snowthrower
   m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
   _weaponName: Snowthrower
+  _icon: {fileID: 21300000, guid: 6b5c8ba8a8d772c4c9ecadc689e4553b, type: 3}
   _maxAmmo: 100
   _infiniteAmmo: 0
   _killHealMultiplier: 1

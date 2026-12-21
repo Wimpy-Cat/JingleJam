@@ -3,6 +3,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class WeaponLockerUi : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class WeaponLockerUi : MonoBehaviour
     [SerializeField] private GameObject _panelRoot;
     [SerializeField] private TMP_Text _activeSlotText;
     [SerializeField] private TMP_Text _emptyText;
-    [SerializeField] private UnityEngine.UI.Button _closeButton;
+    [SerializeField] private Button _closeButton;
     [SerializeField] private WeaponLockerSlotButton[] _slotButtons;
 
     public event Action<bool> LockerOpenChanged;
@@ -62,6 +63,12 @@ public class WeaponLockerUi : MonoBehaviour
         {
             _activeStorage.ContentsChanged -= RefreshView;
         }
+
+        if (_isOpen)
+        {
+            _isOpen = false;
+            Time.timeScale = 1f;
+        }
     }
 
     public void Open(WeaponLockerStorage storage)
@@ -77,6 +84,7 @@ public class WeaponLockerUi : MonoBehaviour
         _isOpen = true;
         _openedFrame = Time.frameCount;
         _panelRoot.SetActive(true);
+        Time.timeScale = 0f;
 
         SetPlayerUiBlocked(true);
         RefreshView();
@@ -98,6 +106,7 @@ public class WeaponLockerUi : MonoBehaviour
 
         _isOpen = false;
         _panelRoot.SetActive(false);
+        Time.timeScale = 1f;
 
         SetPlayerUiBlocked(false);
         LockerOpenChanged?.Invoke(false);
@@ -131,9 +140,9 @@ public class WeaponLockerUi : MonoBehaviour
         if (_weaponController.HasBonusWeapon)
         {
             _sb.Append(_weaponController.BonusWeapon.WeaponName);
-            _sb.Append(" [");
+            _sb.Append(" (");
             _sb.Append(_weaponController.BonusAmmo);
-            _sb.Append(']');
+            _sb.Append(')');
         }
         else
         {

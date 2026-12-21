@@ -17,6 +17,7 @@ public class WeaponConfig : ScriptableObject
 {
     [Header("Identity & Ammo")]
     [SerializeField] private string _weaponName = "Weapon";
+    [SerializeField] private Sprite _icon;
     [SerializeField] private int _maxAmmo = 30;
     [SerializeField] private bool _infiniteAmmo;
     [SerializeField] private float _killHealMultiplier = 1f;
@@ -84,6 +85,7 @@ public class WeaponConfig : ScriptableObject
     [SerializeField] private float _firePitchVariance = 0.05f;
 
     public string WeaponName => _weaponName;
+    public Sprite Icon => _icon;
     public int MaxAmmo => _maxAmmo;
     public bool InfiniteAmmo => _infiniteAmmo;
     public float KillHealMultiplier => _killHealMultiplier;

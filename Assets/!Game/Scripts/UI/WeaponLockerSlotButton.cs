@@ -2,14 +2,18 @@ using System;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class WeaponLockerSlotButton : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private UnityEngine.UI.Button _button;
-    [SerializeField] private TMP_Text _labelText;
+    [SerializeField] private Button _button;
+    [SerializeField] private Image _iconImage;
+    [SerializeField] private TMP_Text _nameText;
+    [SerializeField] private TMP_Text _ammoText;
+    [SerializeField] private TMP_Text _skinText;
 
-    private readonly StringBuilder _sb = new StringBuilder(32);
+    private readonly StringBuilder _sb = new StringBuilder(16);
 
     private Action<int> _onClicked;
     private int _slotIndex;
@@ -29,10 +33,13 @@ public class WeaponLockerSlotButton : MonoBehaviour
         _slotIndex = slotIndex;
         _onClicked = onClicked;
 
-        _sb.Clear();
-        _sb.Append(entry.Config.WeaponName);
-        _sb.Append("  [");
+        Sprite icon = entry.Config.Icon;
+        _iconImage.sprite = icon;
+        _iconImage.enabled = icon != null;
 
+        _nameText.text = entry.Config.WeaponName;
+
+        _sb.Clear();
         if (entry.Config.InfiniteAmmo || entry.Ammo < 0)
         {
             _sb.Append("INF");
@@ -42,8 +49,14 @@ public class WeaponLockerSlotButton : MonoBehaviour
             _sb.Append(entry.Ammo);
         }
 
-        _sb.Append(']');
-        _labelText.SetText(_sb);
+        _ammoText.SetText(_sb);
+
+        bool hasSkin = entry.SkinMaterial != null;
+        _skinText.gameObject.SetActive(hasSkin);
+        if (hasSkin)
+        {
+            _skinText.text = entry.SkinMaterial.name;
+        }
     }
 
     private void HandleButtonClicked()
