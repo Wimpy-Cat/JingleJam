@@ -15,7 +15,7 @@ public class PlayerInteractor : MonoBehaviour
 
     public event Action<string> PromptChanged;
 
-    private readonly RaycastHit[] _hitBuffer = new RaycastHit[8];
+    private readonly RaycastHit[] _hitBuffer = new RaycastHit[16];
 
     private IInteractable _currentInteractable;
     private string _lastPrompt = string.Empty;
@@ -88,7 +88,8 @@ public class PlayerInteractor : MonoBehaviour
                 continue;
             }
 
-            if (hit.collider.TryGetComponent(out IInteractable interactable) && hit.distance < bestDistance)
+            IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
+            if (interactable != null && interactable.CanInteract(_playerRoot) && hit.distance < bestDistance)
             {
                 bestDistance = hit.distance;
                 best = interactable;

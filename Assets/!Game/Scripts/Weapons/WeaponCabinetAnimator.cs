@@ -61,7 +61,7 @@ public class WeaponCabinetAnimator : MonoBehaviour
 
         while (elapsed < _duration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(elapsed / _duration);
             float eased = 1f - Mathf.Pow(1f - t, 3f);
             _doorTransform.localRotation = Quaternion.Slerp(startRotation, targetRotation, eased);
