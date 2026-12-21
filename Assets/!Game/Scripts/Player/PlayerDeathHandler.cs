@@ -1,15 +1,21 @@
 using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PlayerDeathHandler : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Health _playerHealth;
+    [SerializeField] private PlayerGiftWallet _giftWallet;
+    [SerializeField] private DeathScreenUi _deathScreenUi;
+
+    [Header("Player Controls")]
+    [SerializeField] private PlayerCameraController _cameraController;
+    [SerializeField] private PlayerWeaponController _weaponController;
+    [SerializeField] private PlayerMeleeAttacker _meleeAttacker;
+    [SerializeField] private PlayerInteractor _interactor;
 
     [Header("Death Transition")]
-    [SerializeField] private string _menuSceneName = "scn_main_menu";
-    [SerializeField] private float _loadDelay;
+    [SerializeField] private float _showDelay = 0.5f;
 
     private bool _isHandlingDeath;
 
@@ -31,16 +37,21 @@ public class PlayerDeathHandler : MonoBehaviour
         }
 
         _isHandlingDeath = true;
-        ReturnToMenuAsync();
+        ShowDeathScreenAsync();
     }
 
-    private async void ReturnToMenuAsync()
+    private async void ShowDeathScreenAsync()
     {
-        if (_loadDelay > 0f)
+        _cameraController.SetUiBlocked(true);
+        _weaponController.SetUiBlocked(true);
+        _meleeAttacker.SetUiBlocked(true);
+        _interactor.SetUiBlocked(true);
+
+        if (_showDelay > 0f)
         {
             try
             {
-                await Awaitable.WaitForSecondsAsync(_loadDelay, destroyCancellationToken);
+                await Awaitable.WaitForSecondsAsync(_showDelay, destroyCancellationToken);
             }
             catch (OperationCanceledException)
             {
@@ -48,9 +59,8 @@ public class PlayerDeathHandler : MonoBehaviour
             }
         }
 
-        Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        SceneManager.LoadScene(_menuSceneName);
+        _deathScreenUi.Show(_giftWallet.TotalCollected);
     }
 }

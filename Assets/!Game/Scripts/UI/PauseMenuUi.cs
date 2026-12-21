@@ -9,6 +9,7 @@ using UnityEngine.UI;
 public class PauseMenuUi : MonoBehaviour
 {
     [Header("Player Controls")]
+    [SerializeField] private Health _playerHealth;
     [SerializeField] private PlayerCameraController _cameraController;
     [SerializeField] private PlayerWeaponController _weaponController;
     [SerializeField] private PlayerMeleeAttacker _meleeAttacker;
@@ -76,7 +77,7 @@ public class PauseMenuUi : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current == null)
+        if (Keyboard.current == null || _playerHealth.IsDead)
         {
             return;
         }

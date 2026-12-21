@@ -112,7 +112,7 @@ public class MainMenuUi : MonoBehaviour
     {
         GameSettings.Save();
         Time.timeScale = 1f;
-        SceneManager.LoadScene(_gameSceneName);
+        ScreenFader.LoadSceneWithFade(_gameSceneName);
     }
 
     private void ShowMainPanel()

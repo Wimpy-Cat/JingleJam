@@ -1,8 +1,11 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GiftPickup : MonoBehaviour
 {
+    private static readonly List<GiftPickup> ActiveGifts = new List<GiftPickup>(8);
+
     [Header("Visual")]
     [SerializeField] private Transform _visualTransform;
     [SerializeField] private float _rotateSpeed = 90f;
@@ -11,11 +14,21 @@ public class GiftPickup : MonoBehaviour
 
     public event Action<GiftPickup> Collected;
 
+    public static IReadOnlyList<GiftPickup> Active => ActiveGifts;
+
     private Vector3 _visualBaseLocalPos;
 
     private void Awake()
     {
         _visualBaseLocalPos = _visualTransform.localPosition;
+    }
+
+    private void OnEnable()
+    {
+        if (!ActiveGifts.Contains(this))
+        {
+            ActiveGifts.Add(this);
+        }
     }
 
     private void Update()
@@ -38,5 +51,16 @@ public class GiftPickup : MonoBehaviour
         wallet.AddGift(1);
         gameObject.SetActive(false);
         Collected?.Invoke(this);
+    }
+
+    private void OnDisable()
+    {
+        ActiveGifts.Remove(this);
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticRegistry()
+    {
+        ActiveGifts.Clear();
     }
 }

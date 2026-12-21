@@ -6,8 +6,10 @@ public class PlayerGiftWallet : MonoBehaviour
     public event Action<int> GiftCountChanged;
 
     private int _giftCount;
+    private int _totalCollected;
 
     public int GiftCount => _giftCount;
+    public int TotalCollected => _totalCollected;
 
     public void AddGift(int amount = 1)
     {
@@ -17,6 +19,7 @@ public class PlayerGiftWallet : MonoBehaviour
         }
 
         _giftCount += amount;
+        _totalCollected += amount;
         GiftCountChanged?.Invoke(_giftCount);
     }
 
