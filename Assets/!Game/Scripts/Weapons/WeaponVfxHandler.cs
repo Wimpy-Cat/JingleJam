@@ -19,6 +19,7 @@ public class WeaponVfxHandler : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerWeaponController _weaponController;
+    [SerializeField] private PlayerWeaponViewModel _weaponViewModel;
     [SerializeField] private ShurikenVfxPool _vfxPool;
     [SerializeField] private Transform _muzzleTransform;
     [SerializeField] private Transform _ejectionPortTransform;
@@ -175,7 +176,8 @@ public class WeaponVfxHandler : MonoBehaviour
 
         if (_muzzleFlashPrefab != null)
         {
-            PooledShurikenVfx flash = _vfxPool.Get(_muzzleFlashPrefab, _muzzleTransform.position, _muzzleTransform.rotation);
+            Transform muzzle = GetMuzzleTransform();
+            PooledShurikenVfx flash = _vfxPool.Get(_muzzleFlashPrefab, muzzle.position, muzzle.rotation);
             flash.Play();
         }
 
@@ -184,7 +186,7 @@ public class WeaponVfxHandler : MonoBehaviour
 
     private void HandleHitscanPelletFired(Vector3 hitPoint, Vector3 hitNormal, Collider hitCollider)
     {
-        Vector3 startPos = _muzzleTransform.position;
+        Vector3 startPos = GetMuzzleTransform().position;
         Vector3 toTarget = hitPoint - startPos;
         float distance = toTarget.magnitude;
 
@@ -334,5 +336,15 @@ public class WeaponVfxHandler : MonoBehaviour
             UnityEngine.Random.Range(-720f, 720f));
 
         _shellCasingSystem.Emit(emitParams, 1);
+    }
+
+    private Transform GetMuzzleTransform()
+    {
+        if (_weaponViewModel != null && _weaponViewModel.ActiveMuzzleTransform != null)
+        {
+            return _weaponViewModel.ActiveMuzzleTransform;
+        }
+
+        return _muzzleTransform;
     }
 }

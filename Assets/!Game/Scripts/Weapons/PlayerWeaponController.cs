@@ -7,12 +7,26 @@ public class PlayerWeaponController : MonoBehaviour
     [SerializeField] private PlayerInputReader _inputReader;
     [SerializeField] private Transform _cameraTransform;
     [SerializeField] private Transform _muzzleTransform;
+    [SerializeField] private PlayerWeaponViewModel _weaponViewModel;
     [SerializeField] private ProjectilePool _projectilePool;
     [SerializeField] private GameObject _instigatorRoot;
 
     [Header("Loadout")]
     [SerializeField] private WeaponConfig _starterWeapon;
     [SerializeField] private float _emptyDiscardDelay = 0.35f;
+
+    [Header("Empty Weapon Throw")]
+    [SerializeField] private float _throwSpeed = 26f;
+    [SerializeField] private float _throwUpwardBoost = 2.5f;
+    [SerializeField] private float _throwGravity = 14f;
+    [SerializeField] private float _throwHitRadius = 0.22f;
+    [SerializeField] private float _minThrowDamage = 25f;
+    [SerializeField] private float _maxThrowDamage = 120f;
+    [SerializeField] private float _minThrowKnockback = 8f;
+    [SerializeField] private float _maxThrowKnockback = 24f;
+    [SerializeField] private Vector3 _throwSpinSpeed = new Vector3(900f, 180f, 0f);
+    [SerializeField] private float _throwLifetime = 3f;
+    [SerializeField] private LayerMask _throwHitMask = ~0;
 
     public event Action<WeaponConfig> WeaponEquipped;
     public event Action<WeaponConfig, Material> WeaponSkinApplied;
@@ -172,6 +186,20 @@ public class PlayerWeaponController : MonoBehaviour
         }
     }
 
+    public void RefillAllAmmo()
+    {
+        if (_bonusWeapon != null && !_bonusWeapon.InfiniteAmmo)
+        {
+            _bonusAmmo = _bonusWeapon.MaxAmmo;
+        }
+
+        if (_currentWeapon != null && !_currentWeapon.InfiniteAmmo)
+        {
+            _currentAmmo = _currentWeapon.MaxAmmo;
+            AmmoChanged?.Invoke(_currentAmmo, _currentWeapon.MaxAmmo);
+        }
+    }
+
     private void ApplyWeaponState(WeaponConfig weapon, int ammo)
     {
         _equipVersion++;
@@ -293,7 +321,39 @@ public class PlayerWeaponController : MonoBehaviour
         _isWaitingEmptyDiscard = true;
         ResetSpin();
         DryFired?.Invoke(_currentWeapon);
+        ThrowEmptyWeapon(_currentWeapon, _bonusSkinMaterial);
+        WeaponDiscarded?.Invoke(_currentWeapon);
         DiscardEmptyWeaponAsync(_equipVersion);
+    }
+
+    private void ThrowEmptyWeapon(WeaponConfig weapon, Material skinMaterial)
+    {
+        Vector3 spawnPos = GetMuzzleTransform().position;
+        Vector3 aimPoint = CalculateAimPoint();
+        Vector3 toAim = aimPoint - spawnPos;
+        Vector3 direction = toAim.sqrMagnitude > 0.01f ? toAim.normalized : _cameraTransform.forward;
+
+        GameObject thrownGo = new GameObject($"Thrown_{weapon.WeaponName}");
+        thrownGo.transform.position = spawnPos;
+        thrownGo.transform.rotation = Quaternion.LookRotation(direction);
+
+        ThrownWeaponProjectile projectile = thrownGo.AddComponent<ThrownWeaponProjectile>();
+        projectile.Initialize(
+            weapon,
+            skinMaterial,
+            direction,
+            _throwSpeed,
+            _throwUpwardBoost,
+            _throwGravity,
+            _throwHitRadius,
+            _minThrowDamage,
+            _maxThrowDamage,
+            _minThrowKnockback,
+            _maxThrowKnockback,
+            _throwHitMask,
+            _instigatorRoot,
+            _throwSpinSpeed,
+            _throwLifetime);
     }
 
     private async void DiscardEmptyWeaponAsync(int equipVersion)
@@ -315,7 +375,6 @@ public class PlayerWeaponController : MonoBehaviour
             return;
         }
 
-        WeaponDiscarded?.Invoke(_currentWeapon);
         _bonusWeapon = null;
         _bonusSkinMaterial = null;
         _bonusAmmo = 0;
@@ -430,7 +489,7 @@ public class PlayerWeaponController : MonoBehaviour
     private void FireProjectile()
     {
         Vector3 aimPoint = CalculateAimPoint();
-        Vector3 spawnPos = _muzzleTransform.position;
+        Vector3 spawnPos = GetMuzzleTransform().position;
         Vector3 toAim = aimPoint - spawnPos;
         Vector3 baseDirection = toAim.sqrMagnitude > 0.01f ? toAim.normalized : _cameraTransform.forward;
 
@@ -475,6 +534,16 @@ public class PlayerWeaponController : MonoBehaviour
         float yaw = UnityEngine.Random.Range(-spreadAngle, spreadAngle);
         float pitch = UnityEngine.Random.Range(-spreadAngle, spreadAngle);
         return Quaternion.Euler(pitch, yaw, 0f) * direction;
+    }
+
+    private Transform GetMuzzleTransform()
+    {
+        if (_weaponViewModel != null && _weaponViewModel.ActiveMuzzleTransform != null)
+        {
+            return _weaponViewModel.ActiveMuzzleTransform;
+        }
+
+        return _muzzleTransform;
     }
 
     private void ConsumeAmmo()
