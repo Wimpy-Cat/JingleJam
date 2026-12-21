@@ -181,6 +181,11 @@ public class EnemyJumpController : MonoBehaviour
                 continue;
             }
 
+            if (candidate.y - transform.position.y < _config.MinVerticalDiff)
+            {
+                continue;
+            }
+
             if (HasObstacleAboveEdge(candidate))
             {
                 continue;
@@ -238,36 +243,56 @@ public class EnemyJumpController : MonoBehaviour
         landingPoint = Vector3.zero;
 
         Vector3 clearanceOrigin = transform.position + Vector3.up * 0.8f;
-        if (TryRaycastClosest(clearanceOrigin, flatDir, _config.JumpProbeDistance, out RaycastHit _))
+        float baseProbe = _config.JumpProbeDistance;
+        float maxProbe = baseProbe + 1.0f;
+
+        if (TryRaycastClosest(clearanceOrigin, flatDir, baseProbe, out RaycastHit _))
         {
             return false;
         }
 
-        Vector3 dropOrigin = transform.position + flatDir * _config.JumpProbeDistance + Vector3.up * 0.6f;
-        if (!TryRaycastClosest(dropOrigin, Vector3.down, _config.MaxDropDownHeight + 1.2f, out RaycastHit dropHit))
+        for (float dist = baseProbe; dist <= maxProbe + 0.01f; dist += 0.5f)
         {
-            return false;
+            if (dist > baseProbe && TryRaycastClosest(clearanceOrigin, flatDir, dist, out RaycastHit _))
+            {
+                break;
+            }
+
+            Vector3 dropOrigin = transform.position + flatDir * dist + Vector3.up * 0.6f;
+            if (!TryRaycastClosest(dropOrigin, Vector3.down, _config.MaxDropDownHeight + 1.5f, out RaycastHit dropHit))
+            {
+                continue;
+            }
+
+            if (dropHit.normal.y < 0.7f)
+            {
+                continue;
+            }
+
+            float drop = transform.position.y - dropHit.point.y;
+            if (drop < _config.MinVerticalDiff || drop > _config.MaxDropDownHeight)
+            {
+                continue;
+            }
+
+            if (TrySampleWalkablePoint(dropHit.point, out Vector3 candidate))
+            {
+                if (transform.position.y - candidate.y >= _config.MinVerticalDiff)
+                {
+                    landingPoint = candidate;
+                    return true;
+                }
+            }
         }
 
-        if (dropHit.normal.y < 0.7f)
-        {
-            return false;
-        }
-
-        float drop = transform.position.y - dropHit.point.y;
-        if (drop < _config.MinVerticalDiff || drop > _config.MaxDropDownHeight)
-        {
-            return false;
-        }
-
-        return TrySampleWalkablePoint(dropHit.point, out landingPoint);
+        return false;
     }
 
     private bool TrySampleWalkablePoint(Vector3 rawPoint, out Vector3 sampledPoint)
     {
         if (NavMesh.SamplePosition(rawPoint, out NavMeshHit navHit, _navSampleRadius, NavMesh.AllAreas))
         {
-            if (Mathf.Abs(navHit.position.y - rawPoint.y) <= 0.55f)
+            if (Mathf.Abs(navHit.position.y - rawPoint.y) <= 1.15f)
             {
                 sampledPoint = navHit.position;
                 return true;
@@ -354,7 +379,23 @@ public class EnemyJumpController : MonoBehaviour
         float t = Mathf.Clamp01(_jumpElapsed / _jumpDuration);
 
         Vector3 position = Vector3.Lerp(_jumpStartPos, _jumpEndPos, t);
-        position.y += Mathf.Sin(t * Mathf.PI) * _jumpArcHeight;
+        float heightDelta = _jumpEndPos.y - _jumpStartPos.y;
+
+        float yProgress;
+        if (heightDelta > _config.MinVerticalDiff)
+        {
+            yProgress = 1f - (1f - t) * (1f - t);
+        }
+        else if (heightDelta < -_config.MinVerticalDiff)
+        {
+            yProgress = t * t;
+        }
+        else
+        {
+            yProgress = t;
+        }
+
+        position.y = Mathf.Lerp(_jumpStartPos.y, _jumpEndPos.y, yProgress) + Mathf.Sin(t * Mathf.PI) * _jumpArcHeight;
         transform.position = position;
 
         if (t >= 1f)
