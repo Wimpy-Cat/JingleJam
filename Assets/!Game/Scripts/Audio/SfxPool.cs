@@ -75,7 +75,7 @@ public class SfxPool : MonoBehaviour
         source.maxDistance = maxDistance > 0f ? maxDistance : _defaultMaxDistance;
         source.outputAudioMixerGroup = outputGroup != null ? outputGroup : _defaultOutputGroup;
         source.pitch = pitch;
-        source.volume = volume;
+        source.volume = volume * GameSettings.SfxGain;
         source.clip = clip;
         source.Play();
     }
@@ -95,7 +95,7 @@ public class SfxPool : MonoBehaviour
         source.spatialBlend = 0f;
         source.outputAudioMixerGroup = outputGroup != null ? outputGroup : _defaultOutputGroup;
         source.pitch = pitch;
-        source.volume = volume;
+        source.volume = volume * GameSettings.SfxGain;
         source.clip = clip;
         source.Play();
     }

@@ -16,11 +16,17 @@ public static class GameSettings
     public static event Action SettingsChanged;
 
     private static bool _isLoaded;
+    private static bool _hasActiveMixer;
     private static float _masterVolume = 1f;
     private static float _musicVolume = 1f;
     private static float _sfxVolume = 1f;
     private static float _mouseSensitivity = 1f;
     private static bool _invertY;
+
+    public static bool HasActiveMixer => _hasActiveMixer;
+
+    public static float SfxGain => _hasActiveMixer ? 1f : SfxVolume;
+    public static float MusicGain => _hasActiveMixer ? 1f : MusicVolume;
 
     public static float MasterVolume
     {
@@ -158,9 +164,11 @@ public static class GameSettings
 
         if (mixer == null)
         {
+            _hasActiveMixer = false;
             return;
         }
 
+        _hasActiveMixer = true;
         mixer.SetFloat("MasterVolume", LinearToDecibels(_masterVolume));
         mixer.SetFloat("MusicVolume", LinearToDecibels(_musicVolume));
         mixer.SetFloat("SfxVolume", LinearToDecibels(_sfxVolume));
@@ -176,6 +184,7 @@ public static class GameSettings
     {
         SettingsChanged = null;
         _isLoaded = false;
+        _hasActiveMixer = false;
         _masterVolume = 1f;
         _musicVolume = 1f;
         _sfxVolume = 1f;

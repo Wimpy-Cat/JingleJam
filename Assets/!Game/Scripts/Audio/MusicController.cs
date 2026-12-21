@@ -119,9 +119,12 @@ public class MusicController : MonoBehaviour
             return;
         }
 
-        float duration = goal > source.volume ? _fadeInDuration : _fadeOutDuration;
-        float speed = maxVolume / Mathf.Max(0.05f, duration);
-        source.volume = Mathf.MoveTowards(source.volume, goal, speed * deltaTime);
+        float musicGain = GameSettings.MusicGain;
+        float scaledGoal = goal * musicGain;
+        float scaledMax = maxVolume * musicGain;
+        float duration = scaledGoal > source.volume ? _fadeInDuration : _fadeOutDuration;
+        float speed = Mathf.Max(0.05f, scaledMax) / Mathf.Max(0.05f, duration);
+        source.volume = Mathf.MoveTowards(source.volume, scaledGoal, speed * deltaTime);
 
         if (goal <= 0f && source.volume <= 0.001f && source.isPlaying)
         {

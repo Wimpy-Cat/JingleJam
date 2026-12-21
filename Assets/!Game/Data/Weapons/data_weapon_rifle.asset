@@ -51,3 +51,11 @@ MonoBehaviour:
   _skinMaterials:
   - {fileID: 2100000, guid: 50f476f608bda364a9c28445add15e35, type: 2}
   - {fileID: 2100000, guid: 85fb3e793ffa1964da1c9ac9aecf89c0, type: 2}
+  _fireClips:
+  - {fileID: 8300000, guid: d2acd534338149948892cf066e18f08b, type: 3}
+  - {fileID: 8300000, guid: f5195fe20ca020546912724d5cfbee72, type: 3}
+  _dryFireClip: {fileID: 8300000, guid: 3c90f3e45d3dfc74490423d3bd972713, type: 3}
+  _discardClip: {fileID: 8300000, guid: 6020ae8ee3f7ad04995c8f6735aed384, type: 3}
+  _equipClip: {fileID: 8300000, guid: 2cd10f8d6b3941c4ab4301c2109921d8, type: 3}
+  _fireVolume: 1
+  _firePitchVariance: 0.05

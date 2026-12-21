@@ -164,6 +164,7 @@ public class EnemyAudioController : MonoBehaviour
         }
 
         _voiceSource.pitch = 1f + Random.Range(-_pitchVariance, _pitchVariance);
+        _voiceSource.volume = GameSettings.SfxGain;
         _voiceSource.clip = clip;
         _voiceSource.Play();
         _nextGlobalVoiceTime = Time.time + _globalVoiceCooldown;

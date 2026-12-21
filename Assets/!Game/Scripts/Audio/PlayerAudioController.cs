@@ -72,7 +72,7 @@ public class PlayerAudioController : MonoBehaviour
         }
 
         float speedRatio = Mathf.Clamp01(_movement.HorizontalSpeed / Mathf.Max(1f, _slideReferenceSpeed));
-        _slideLoopSource.volume = _slideMaxVolume * speedRatio;
+        _slideLoopSource.volume = _slideMaxVolume * speedRatio * GameSettings.SfxGain;
         _slideLoopSource.pitch = Mathf.Lerp(0.85f, 1.15f, speedRatio);
     }
 

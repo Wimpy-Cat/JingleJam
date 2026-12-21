@@ -112,6 +112,7 @@ public class PlayerVoiceController : MonoBehaviour
         }
 
         _voiceSource.clip = clip;
+        _voiceSource.volume = GameSettings.SfxGain;
         _voiceSource.Play();
         return true;
     }
