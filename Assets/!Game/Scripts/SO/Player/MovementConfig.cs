@@ -47,6 +47,15 @@ public class MovementConfig : ScriptableObject
     [SerializeField] private float _heightTransitionSpeed = 18f;
     [SerializeField] private LayerMask _ceilingMask = ~0;
 
+    [Header("Slide Knockdown")]
+    [SerializeField] private float _slideKnockdownMinSpeed = 14f;
+    [SerializeField] private float _slideKnockdownRadius = 1.35f;
+    [SerializeField] private float _slideKnockdownForwardOffset = 0.6f;
+    [SerializeField] private float _slideKnockdownImpulse = 9f;
+    [SerializeField] private float _slideKnockdownUpImpulse = 4.5f;
+    [SerializeField] private float _slideKnockdownDuration = 2.5f;
+    [SerializeField] private LayerMask _slideKnockdownEnemyMask = 1 << 8;
+
     [Header("Camera")]
     [SerializeField] private float _lookSensitivity = 0.15f;
     [SerializeField] private float _maxPitchAngle = 89f;
@@ -95,6 +104,13 @@ public class MovementConfig : ScriptableObject
     public float SlideHeight => _slideHeight;
     public float HeightTransitionSpeed => _heightTransitionSpeed;
     public LayerMask CeilingMask => _ceilingMask;
+    public float SlideKnockdownMinSpeed => _slideKnockdownMinSpeed;
+    public float SlideKnockdownRadius => _slideKnockdownRadius;
+    public float SlideKnockdownForwardOffset => _slideKnockdownForwardOffset;
+    public float SlideKnockdownImpulse => _slideKnockdownImpulse;
+    public float SlideKnockdownUpImpulse => _slideKnockdownUpImpulse;
+    public float SlideKnockdownDuration => _slideKnockdownDuration;
+    public LayerMask SlideKnockdownEnemyMask => _slideKnockdownEnemyMask;
     public float LookSensitivity => _lookSensitivity;
     public float MaxPitchAngle => _maxPitchAngle;
     public float StandingCameraY => _standingCameraY;

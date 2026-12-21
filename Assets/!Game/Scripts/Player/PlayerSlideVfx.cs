@@ -10,6 +10,11 @@ public class PlayerSlideVfx : MonoBehaviour
     [SerializeField] private ParticleSystem _snowSlideSystem;
     [SerializeField] private ParticleSystem _groundSlideSystem;
 
+    [Header("Knockdown Impact VFX")]
+    [SerializeField] private PlayerSlideKnockdown _slideKnockdown;
+    [SerializeField] private ShurikenVfxPool _vfxPool;
+    [SerializeField] private PooledShurikenVfx _knockdownVfxPrefab;
+
     [Header("Emission Tuning")]
     [SerializeField] private int _startBurstCount = 22;
     [SerializeField] private float _snowMaxRate = 95f;
@@ -33,6 +38,7 @@ public class PlayerSlideVfx : MonoBehaviour
     private void OnEnable()
     {
         _slider.SlideStateChanged += HandleSlideStateChanged;
+        _slideKnockdown.EnemyKnockedDown += HandleEnemyKnockedDown;
     }
 
     private void Update()
@@ -52,7 +58,18 @@ public class PlayerSlideVfx : MonoBehaviour
     private void OnDisable()
     {
         _slider.SlideStateChanged -= HandleSlideStateChanged;
+        _slideKnockdown.EnemyKnockedDown -= HandleEnemyKnockedDown;
         StopAllEmitters();
+    }
+
+    private void HandleEnemyKnockedDown(Vector3 impactPoint, Vector3 knockDirection)
+    {
+        Quaternion rotation = knockDirection.sqrMagnitude > 0.001f
+            ? Quaternion.LookRotation(knockDirection.normalized, Vector3.up)
+            : Quaternion.identity;
+
+        PooledShurikenVfx vfx = _vfxPool.Get(_knockdownVfxPrefab, impactPoint, rotation);
+        vfx.Play();
     }
 
     private void HandleSlideStateChanged(bool isSliding)

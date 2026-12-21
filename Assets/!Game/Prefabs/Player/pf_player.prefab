@@ -36,6 +36,8 @@ GameObject:
   - component: {fileID: 2484642379387949786}
   - component: {fileID: 2457932888435110591}
   - component: {fileID: 6534053075476794421}
+  - component: {fileID: 1697627531960253519}
+  - component: {fileID: 7314430826369334207}
   m_Layer: 6
   m_Name: pf_player
   m_TagString: Untagged
@@ -287,6 +289,10 @@ MonoBehaviour:
     _count: 6
   - _prefab: {fileID: 4222417775822815283, guid: 55f62e4b38ad0b040959d4da96e9e4f7, type: 3}
     _count: 16
+  - _prefab: {fileID: 7267460525977614574, guid: a5176510a98f4544d9c502b4e2463927, type: 3}
+    _count: 10
+  - _prefab: {fileID: 1703515585930291321, guid: 7ef834c01baab5b428fd6ad52362eb3e, type: 3}
+    _count: 8
 --- !u!114 &210103305939458245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307,7 +313,49 @@ MonoBehaviour:
   _muzzleFlashPrefab: {fileID: 3936616692585621645, guid: 245858d97e00b324289792e15e2ae787, type: 3}
   _bulletMeshPrefab: {fileID: 4628861739868516361, guid: dfa531c17cfa77e42b7bb7d6af5879bc, type: 3}
   _impactSparkPrefab: {fileID: 3357928263964771201, guid: fa9e76e8eeb08ac47aefcef8b0e87731, type: 3}
-  _surfaceImpacts: []
+  _surfaceImpacts:
+  - _surfaceName: Snow & Ice
+    _impactPrefab: {fileID: 568167527004249783, guid: 5405761a902070b44bc008329aecdf55, type: 3}
+    _renderMaterials:
+    - {fileID: 2100000, guid: 57f7ecc25a91bba48a1d1ed257a04e7b, type: 2}
+    - {fileID: 2100000, guid: cbbba86a6916e7844b1412ef95c93d1d, type: 2}
+    _physicsMaterials:
+    - {fileID: 13400000, guid: 8bac45e88c295aa4cb20cbadc90ab590, type: 2}
+  - _surfaceName: Wood
+    _impactPrefab: {fileID: 145345561548569764, guid: 6c28553f5093bfe4787beb2947cb941a, type: 3}
+    _renderMaterials:
+    - {fileID: 2100000, guid: a9c4460f1e6c4944da1b7b183dc62f64, type: 2}
+    - {fileID: 2100000, guid: 1046c6a4a5589b64e9885e988b64bc26, type: 2}
+    - {fileID: 2100000, guid: c32b00d969b64e146bbde00af6e18122, type: 2}
+    - {fileID: 2100000, guid: cb6233b27ef881c42b58ecfd47cf814b, type: 2}
+    - {fileID: 2100000, guid: d8b8eecb64eeac34e8e16491fa57573c, type: 2}
+    - {fileID: 2100000, guid: 4e832505d7a093a4d9322df5d4e297d5, type: 2}
+    - {fileID: 2100000, guid: 1c2f11159213fee42828a701be9bf6bb, type: 2}
+    - {fileID: 2100000, guid: 3b6f01d953abfe549964bbdc612d4ab5, type: 2}
+    _physicsMaterials: []
+  - _surfaceName: Stone
+    _impactPrefab: {fileID: 8594071207027712699, guid: 2c573495150241e47a60c57285a1d298, type: 3}
+    _renderMaterials:
+    - {fileID: 2100000, guid: e91c4777035b4644992c3f582dea15df, type: 2}
+    - {fileID: 2100000, guid: 2de791342ce164a45b4528d508ca4768, type: 2}
+    - {fileID: 2100000, guid: fdb6879e1effc4f45901ce7c73cb57c4, type: 2}
+    - {fileID: 2100000, guid: 3283fc50fb1510949b3c9007423f2b9c, type: 2}
+    - {fileID: 2100000, guid: 27bb468916e9ee24299a8b866f95a232, type: 2}
+    - {fileID: 2100000, guid: ec5b5ae1d515e934eba1d11c833e97ea, type: 2}
+    - {fileID: 2100000, guid: 5832d8101f02ede428a45fdbbc17d0b5, type: 2}
+    - {fileID: 2100000, guid: 9da5de515a9bd6a4c96ca85e91164013, type: 2}
+    - {fileID: 2100000, guid: f0febb2cfa4471945b3ca2d25a422573, type: 2}
+    - {fileID: 2100000, guid: a5d66aac18bce2c48abcc4e7796ca0b1, type: 2}
+    - {fileID: 2100000, guid: ffc212f17bce5c342a43710efd4d57d7, type: 2}
+    - {fileID: 2100000, guid: fe011fa838a780247a4a47abfab1ac5f, type: 2}
+    - {fileID: 2100000, guid: 878dbef3065dfb04486d523ea7e7872b, type: 2}
+    - {fileID: 8736603183003784053, guid: c63e91b151d4629458bbd403fdcdda13, type: 3}
+    _physicsMaterials: []
+  - _surfaceName: Metal
+    _impactPrefab: {fileID: 7680227240661982508, guid: 0f44a95922df561429c78be1a3ee4fe8, type: 3}
+    _renderMaterials:
+    - {fileID: 2100000, guid: b3d7c6feccbf6b9498905716ad410e03, type: 2}
+    _physicsMaterials: []
   _flamethrowerWeapon: {fileID: 11400000, guid: faf4c21462d9f564f851c609b4998409, type: 2}
   _flamethrowerJetSystem: {fileID: 585328063956627184}
   _flamethrowerEmberSystem: {fileID: 1435131559275387660}
@@ -427,8 +475,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathHandler
   _playerHealth: {fileID: 6513660437728365282}
-  _menuSceneName: scn_main_menu
-  _loadDelay: 0
+  _giftWallet: {fileID: 0}
+  _deathScreenUi: {fileID: 0}
+  _cameraController: {fileID: 0}
+  _weaponController: {fileID: 0}
+  _meleeAttacker: {fileID: 0}
+  _interactor: {fileID: 0}
+  _showDelay: 0.5
 --- !u!114 &6442090254375152874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -492,6 +545,9 @@ MonoBehaviour:
   _vfxPivot: {fileID: 4768406503878650326}
   _snowSlideSystem: {fileID: 2308267020737860350}
   _groundSlideSystem: {fileID: 3057531225873925859}
+  _slideKnockdown: {fileID: 1697627531960253519}
+  _vfxPool: {fileID: 2729063489477920216}
+  _knockdownVfxPrefab: {fileID: 1703515585930291321, guid: 7ef834c01baab5b428fd6ad52362eb3e, type: 3}
   _startBurstCount: 22
   _snowMaxRate: 95
   _groundMaxRate: 75
@@ -660,6 +716,36 @@ MonoBehaviour:
   _groundParticlesPerStep: 5
   _snowPuffSpeed: 2.2
   _groundPuffSpeed: 1.6
+--- !u!114 &1697627531960253519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644502235475737469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e71996619a1aaa9469dcfcf3711dd95f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSlideKnockdown
+  _config: {fileID: 11400000, guid: 7285a7b70deca9c4e97a1bd6b11f688c, type: 2}
+  _playerMovement: {fileID: 2067884653664583346}
+  _slider: {fileID: 8869718237295395069}
+--- !u!114 &7314430826369334207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644502235475737469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab8cc8f29a49a849ad046c7433a5485, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnVfxHandler
+  _vfxPool: {fileID: 2729063489477920216}
+  _spawnVfxPrefab: {fileID: 7267460525977614574, guid: a5176510a98f4544d9c502b4e2463927, type: 3}
+  _surfaceOffset: 0.06
 --- !u!1 &1849547686691237026
 GameObject:
   m_ObjectHideFlags: 0
