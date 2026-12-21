@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private CharacterController _characterController;
     [SerializeField] private Transform _orientationTransform;
+    [SerializeField] private Transform _cameraTransform;
     [SerializeField] private MovementConfig _config;
     [SerializeField] private PlayerInputReader _inputReader;
     [SerializeField] private PlayerJumper _jumper;
@@ -16,11 +18,13 @@ public class PlayerMovement : MonoBehaviour
     private PhysicsMaterial _currentGroundMaterial;
     private Collider _currentGroundCollider;
     private float _currentWeaponWeight;
+    private bool _isNoclip;
 
     public float HorizontalSpeed => new Vector2(_velocity.x, _velocity.z).magnitude;
     public Vector3 HorizontalVelocity => new Vector3(_velocity.x, 0f, _velocity.z);
     public PhysicsMaterial CurrentGroundMaterial => _currentGroundMaterial;
     public Collider CurrentGroundCollider => _currentGroundCollider;
+    public bool IsNoclip => _isNoclip;
 
     private void OnEnable()
     {
@@ -30,6 +34,12 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         float deltaTime = Time.deltaTime;
+        if (_isNoclip)
+        {
+            TickNoclipMovement(deltaTime);
+            return;
+        }
+
         bool isGrounded = _characterController.isGrounded;
 
         _jumper.TickTimers(isGrounded, deltaTime);
@@ -113,6 +123,42 @@ public class PlayerMovement : MonoBehaviour
     private void OnDisable()
     {
         _weaponController.WeaponEquipped -= HandleWeaponEquipped;
+    }
+
+    public void SetNoclip(bool isNoclip)
+    {
+        _isNoclip = isNoclip;
+        _velocity = Vector3.zero;
+        _slider.ForceStopSlide();
+        _characterController.enabled = !isNoclip;
+    }
+
+    private void TickNoclipMovement(float deltaTime)
+    {
+        Vector2 moveInput = _inputReader.MoveInput;
+        Vector3 moveDirection = _cameraTransform.forward * moveInput.y + _cameraTransform.right * moveInput.x;
+
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            if (keyboard.spaceKey.isPressed)
+            {
+                moveDirection += Vector3.up;
+            }
+
+            if (keyboard.leftCtrlKey.isPressed)
+            {
+                moveDirection += Vector3.down;
+            }
+        }
+
+        if (moveDirection.sqrMagnitude > 1f)
+        {
+            moveDirection.Normalize();
+        }
+
+        float speed = keyboard != null && keyboard.leftShiftKey.isPressed ? 45f : 20f;
+        transform.position += moveDirection * (speed * deltaTime);
     }
 
     private Vector3 CalculateWishDirection()

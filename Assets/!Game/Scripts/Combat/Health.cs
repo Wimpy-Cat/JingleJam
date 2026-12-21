@@ -13,10 +13,12 @@ public class Health : MonoBehaviour, IDamageable
 
     private float _currentHealth;
     private bool _isDead;
+    private bool _isInvulnerable;
 
     public float MaxHealth => _maxHealth;
     public float CurrentHealth => _currentHealth;
     public bool IsDead => _isDead;
+    public bool IsInvulnerable => _isInvulnerable;
 
     private void Awake()
     {
@@ -32,9 +34,14 @@ public class Health : MonoBehaviour, IDamageable
         HealthChanged?.Invoke(_currentHealth, _maxHealth);
     }
 
+    public void SetInvulnerable(bool isInvulnerable)
+    {
+        _isInvulnerable = isInvulnerable;
+    }
+
     public void TakeDamage(DamageInfo damageInfo)
     {
-        if (_isDead || damageInfo.Amount <= 0f)
+        if (_isDead || _isInvulnerable || damageInfo.Amount <= 0f)
         {
             return;
         }

@@ -210,6 +210,24 @@ public abstract class EnemyBase : MonoBehaviour
         CacheTargetDamageable();
     }
 
+    public void ForceKill()
+    {
+        if (_health.IsDead || _isDying)
+        {
+            return;
+        }
+
+        GameObject instigator = _target != null ? _target.gameObject : null;
+        DamageInfo killInfo = new DamageInfo(
+            _health.MaxHealth + 1f,
+            transform.position,
+            Vector3.up,
+            Vector3.zero,
+            instigator);
+
+        _health.TakeDamage(killInfo);
+    }
+
     public bool ApplyKnockdown(Vector3 impulse, float duration)
     {
         if (_health.IsDead || !_config.CanBeKnockedDown || IsKnockedDown)
