@@ -221,6 +221,11 @@ public class WeaponVfxHandler : MonoBehaviour
             hitRenderer = hitCollider.GetComponentInChildren<Renderer>();
         }
 
+        if (hitRenderer == null)
+        {
+            hitRenderer = hitCollider.GetComponentInParent<Renderer>();
+        }
+
         if (hitRenderer != null)
         {
             _materialBuffer.Clear();
