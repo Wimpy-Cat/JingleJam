@@ -15,6 +15,7 @@ public class PauseMenuUi : MonoBehaviour
     [SerializeField] private PlayerMeleeAttacker _meleeAttacker;
     [SerializeField] private PlayerInteractor _interactor;
     [SerializeField] private WeaponLockerUi _lockerUi;
+    [SerializeField] private TutorialPanelUi _tutorialUi;
 
     [Header("Audio (Optional Mixer)")]
     [SerializeField] private AudioMixer _audioMixer;
@@ -45,6 +46,7 @@ public class PauseMenuUi : MonoBehaviour
 
     private bool _isOpen;
     private int _lockerClosedFrame = -1;
+    private int _tutorialClosedFrame = -1;
 
     public bool IsOpen => _isOpen;
 
@@ -62,6 +64,10 @@ public class PauseMenuUi : MonoBehaviour
     private void OnEnable()
     {
         _lockerUi.LockerOpenChanged += HandleLockerOpenChanged;
+        if (_tutorialUi != null)
+        {
+            _tutorialUi.TutorialOpenChanged += HandleTutorialOpenChanged;
+        }
 
         _settingsTabButton.onClick.AddListener(ShowSettingsTab);
         _controlsTabButton.onClick.AddListener(ShowControlsTab);
@@ -87,6 +93,11 @@ public class PauseMenuUi : MonoBehaviour
             return;
         }
 
+        if (_tutorialUi != null && (_tutorialUi.IsOpen || Time.frameCount == _tutorialClosedFrame))
+        {
+            return;
+        }
+
         if (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.tabKey.wasPressedThisFrame)
         {
             if (_isOpen)
@@ -103,6 +114,10 @@ public class PauseMenuUi : MonoBehaviour
     private void OnDisable()
     {
         _lockerUi.LockerOpenChanged -= HandleLockerOpenChanged;
+        if (_tutorialUi != null)
+        {
+            _tutorialUi.TutorialOpenChanged -= HandleTutorialOpenChanged;
+        }
 
         _settingsTabButton.onClick.RemoveListener(ShowSettingsTab);
         _controlsTabButton.onClick.RemoveListener(ShowControlsTab);
@@ -250,5 +265,13 @@ public class PauseMenuUi : MonoBehaviour
         _weaponController.SetUiBlocked(isBlocked);
         _meleeAttacker.SetUiBlocked(isBlocked);
         _interactor.SetUiBlocked(isBlocked);
+    }
+
+    private void HandleTutorialOpenChanged(bool isOpen)
+    {
+        if (!isOpen)
+        {
+            _tutorialClosedFrame = Time.frameCount;
+        }
     }
 }

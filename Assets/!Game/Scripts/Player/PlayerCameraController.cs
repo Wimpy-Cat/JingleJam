@@ -43,8 +43,12 @@ public class PlayerCameraController : MonoBehaviour
     {
         GameSettings.EnsureLoaded();
         _playerCamera.fieldOfView = _config.BaseFov;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+
+        if (!_isUiBlocked)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     private void Update()
