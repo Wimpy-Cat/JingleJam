@@ -197,7 +197,23 @@ public class MusicController : MonoBehaviour
 
     private void HandleCutsceneFinished()
     {
+        if (_waveController.CurrentPhase == WavePhase.Intermission)
+        {
+            if (_hubSource != null && _menuSource != null && _hubSource.clip == _menuSource.clip && _menuSource.isPlaying)
+            {
+                _hubSource.time = _menuSource.time;
+                _hubSource.volume = _menuSource.volume;
+            }
+
+            _menuGoal = 0f;
+            _waveGoal = 0f;
+            StartTrack(_hubSource);
+            _hubGoal = _hubTargetVolume;
+            return;
+        }
+
         _menuGoal = 0f;
+        _hubGoal = 0f;
         AssignNextWaveClip();
         StartTrack(_waveSource);
         _waveGoal = _waveTargetVolume;
@@ -210,6 +226,12 @@ public class MusicController : MonoBehaviour
 
     private void HandleIntermissionStarted(float duration)
     {
+        if (_cutsceneController != null && _cutsceneController.IsPlaying)
+        {
+            return;
+        }
+
+        _menuGoal = 0f;
         _waveGoal = 0f;
         StartTrack(_hubSource);
         _hubGoal = _hubTargetVolume;
