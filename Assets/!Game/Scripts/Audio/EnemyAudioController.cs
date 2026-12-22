@@ -35,6 +35,7 @@ public class EnemyAudioController : MonoBehaviour
         _health.Damaged += HandleDamaged;
         _enemy.Defeated += HandleDefeated;
         _enemy.Enraged += HandleEnraged;
+        GameSettings.SettingsChanged += HandleSettingsChanged;
 
         if (_jumpController != null)
         {
@@ -60,6 +61,7 @@ public class EnemyAudioController : MonoBehaviour
         _health.Damaged -= HandleDamaged;
         _enemy.Defeated -= HandleDefeated;
         _enemy.Enraged -= HandleEnraged;
+        GameSettings.SettingsChanged -= HandleSettingsChanged;
 
         if (_jumpController != null)
         {
@@ -184,6 +186,11 @@ public class EnemyAudioController : MonoBehaviour
     private void ResetVoiceTimer()
     {
         _voiceTimer = Random.Range(_voiceMinInterval, _voiceMaxInterval);
+    }
+
+    private void HandleSettingsChanged()
+    {
+        _voiceSource.volume = GameSettings.SfxGain;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

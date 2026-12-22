@@ -10,11 +10,13 @@ public class SfxPool : MonoBehaviour
     [SerializeField] private float _defaultMaxDistance = 35f;
 
     private AudioSource[] _sources;
+    private float[] _baseVolumes;
     private int _nextIndex;
 
     private void Awake()
     {
         _sources = new AudioSource[_poolSize];
+        _baseVolumes = new float[_poolSize];
 
         for (int i = 0; i < _poolSize; i++)
         {
@@ -32,6 +34,16 @@ public class SfxPool : MonoBehaviour
         }
 
         EnemyAudioController.RegisterPool(this);
+    }
+
+    private void OnEnable()
+    {
+        GameSettings.SettingsChanged += HandleSettingsChanged;
+    }
+
+    private void OnDisable()
+    {
+        GameSettings.SettingsChanged -= HandleSettingsChanged;
     }
 
     private void OnDestroy()
@@ -68,7 +80,8 @@ public class SfxPool : MonoBehaviour
             return;
         }
 
-        AudioSource source = AcquireSource();
+        AudioSource source = AcquireSource(out int index);
+        _baseVolumes[index] = volume;
         source.transform.position = position;
         source.spatialBlend = 1f;
         source.minDistance = minDistance > 0f ? minDistance : _defaultMinDistance;
@@ -91,7 +104,8 @@ public class SfxPool : MonoBehaviour
             return;
         }
 
-        AudioSource source = AcquireSource();
+        AudioSource source = AcquireSource(out int index);
+        _baseVolumes[index] = volume;
         source.spatialBlend = 0f;
         source.outputAudioMixerGroup = outputGroup != null ? outputGroup : _defaultOutputGroup;
         source.pitch = pitch;
@@ -100,7 +114,7 @@ public class SfxPool : MonoBehaviour
         source.Play();
     }
 
-    private AudioSource AcquireSource()
+    private AudioSource AcquireSource(out int acquiredIndex)
     {
         int count = _sources.Length;
         for (int i = 0; i < count; i++)
@@ -109,12 +123,26 @@ public class SfxPool : MonoBehaviour
             if (!_sources[index].isPlaying)
             {
                 _nextIndex = (index + 1) % count;
+                acquiredIndex = index;
                 return _sources[index];
             }
         }
 
-        AudioSource fallback = _sources[_nextIndex];
+        int fallbackIndex = _nextIndex;
         _nextIndex = (_nextIndex + 1) % count;
-        return fallback;
+        acquiredIndex = fallbackIndex;
+        return _sources[fallbackIndex];
+    }
+
+    private void HandleSettingsChanged()
+    {
+        float gain = GameSettings.SfxGain;
+        for (int i = 0; i < _sources.Length; i++)
+        {
+            if (_sources[i].isPlaying)
+            {
+                _sources[i].volume = _baseVolumes[i] * gain;
+            }
+        }
     }
 }

@@ -27,6 +27,7 @@ public class PlayerVoiceController : MonoBehaviour
         _waveController.WaveOvertimeStarted += HandleWaveOvertimeStarted;
         _waveController.WaveCompleted += HandleWaveCompleted;
         EnemyBase.AnyEnemyKilled += HandleAnyEnemyKilled;
+        GameSettings.SettingsChanged += HandleSettingsChanged;
         ResetPeriodicTimer();
     }
 
@@ -59,6 +60,7 @@ public class PlayerVoiceController : MonoBehaviour
         _waveController.WaveOvertimeStarted -= HandleWaveOvertimeStarted;
         _waveController.WaveCompleted -= HandleWaveCompleted;
         EnemyBase.AnyEnemyKilled -= HandleAnyEnemyKilled;
+        GameSettings.SettingsChanged -= HandleSettingsChanged;
     }
 
     private void HandleWaveStarted(int waveNumber)
@@ -120,5 +122,10 @@ public class PlayerVoiceController : MonoBehaviour
     private void ResetPeriodicTimer()
     {
         _periodicTimer = Random.Range(_periodicMinInterval, _periodicMaxInterval);
+    }
+
+    private void HandleSettingsChanged()
+    {
+        _voiceSource.volume = GameSettings.SfxGain;
     }
 }

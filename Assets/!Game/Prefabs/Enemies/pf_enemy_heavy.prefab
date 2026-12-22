@@ -363,7 +363,7 @@ MonoBehaviour:
   _navMeshAgent: {fileID: 5062878186304927186}
   _jumpController: {fileID: 8241953193571043998}
   _voiceSource: {fileID: 319774468214039291}
-  _sfxGroup: {fileID: 0}
+  _sfxGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   _stepDistance: 2
   _minWalkSpeed: 0.8
   _pitchVariance: 0.08
@@ -476,7 +476,7 @@ AudioSource:
   m_GameObject: {fileID: 8798890934900283116}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0

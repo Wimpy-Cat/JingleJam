@@ -57,10 +57,14 @@ MonoBehaviour:
   _viewModelLocalPosition: {x: 0, y: 0.04, z: 0.25}
   _viewModelLocalRotation: {x: 0, y: 0, z: 0}
   _fireClips:
-  - {fileID: 8300000, guid: d2acd534338149948892cf066e18f08b, type: 3}
-  - {fileID: 8300000, guid: f5195fe20ca020546912724d5cfbee72, type: 3}
-  _dryFireClip: {fileID: 8300000, guid: 3c90f3e45d3dfc74490423d3bd972713, type: 3}
-  _discardClip: {fileID: 8300000, guid: 6020ae8ee3f7ad04995c8f6735aed384, type: 3}
-  _equipClip: {fileID: 8300000, guid: 2cd10f8d6b3941c4ab4301c2109921d8, type: 3}
+  - {fileID: 8300000, guid: 202db8978f1cd864ab0d92621473257c, type: 3}
+  - {fileID: 8300000, guid: e2febac195031a646a1858787edfdc7b, type: 3}
+  - {fileID: 8300000, guid: e42895e67d0916946b7b22f3dc6698ae, type: 3}
+  - {fileID: 8300000, guid: 8113a92ccdfc7c14ba2b5b3997e44782, type: 3}
+  _dryFireClip: {fileID: 8300000, guid: 7746cec5c61d935429687381e9435e84, type: 3}
+  _discardClips:
+  - {fileID: 8300000, guid: 8616079424e23f647a3fdc3c7a3f4b06, type: 3}
+  - {fileID: 8300000, guid: 3cfa72257be0f4d46be725c5a0127550, type: 3}
+  _equipClip: {fileID: 8300000, guid: 9b68c4306f7f5ef4ab73491afc8d38cc, type: 3}
   _fireVolume: 1
   _firePitchVariance: 0.05

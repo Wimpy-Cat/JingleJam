@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -19,12 +20,16 @@ public class IntroCutsceneController : MonoBehaviour
     [SerializeField] private GameObject _playerSpriteObject;
     [SerializeField] private GameObject _hudRoot;
 
+    public event Action CutsceneStarted;
+    public event Action CutsceneFinished;
+
     private static bool s_hasPlayed;
 
     private bool _isPlaying;
     private bool _isDestroyed;
 
     public static bool HasPlayed => s_hasPlayed;
+    public bool IsPlaying => _isPlaying;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStaticState()
@@ -112,6 +117,7 @@ public class IntroCutsceneController : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        CutsceneStarted?.Invoke();
     }
 
     private void HandleDirectorStopped(PlayableDirector director)
@@ -148,5 +154,6 @@ public class IntroCutsceneController : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        CutsceneFinished?.Invoke();
     }
 }

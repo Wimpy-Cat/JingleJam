@@ -7,13 +7,15 @@ public class MusicController : MonoBehaviour
 
     [Header("Gameplay References")]
     [SerializeField] private WaveController _waveController;
-    [SerializeField] private GiftTurnInStation _giftTurnInStation;
-    [SerializeField] private WeaponChestController _chestController;
+    [SerializeField] private IntroCutsceneController _cutsceneController;
 
     [Header("Sources")]
     [SerializeField] private AudioSource _menuSource;
     [SerializeField] private AudioSource _waveSource;
-    [SerializeField] private AudioSource _giftTurnInSource;
+    [SerializeField] private AudioSource _hubSource;
+
+    [Header("Wave Playlist")]
+    [SerializeField] private AudioClip[] _waveClips;
 
     [Header("Volumes & Fades")]
     [Range(0f, 1f)]
@@ -21,19 +23,20 @@ public class MusicController : MonoBehaviour
     [Range(0f, 1f)]
     [SerializeField] private float _waveTargetVolume = 0.8f;
     [Range(0f, 1f)]
-    [SerializeField] private float _giftTargetVolume = 0.85f;
+    [SerializeField] private float _hubTargetVolume = 0.75f;
     [SerializeField] private float _fadeInDuration = 1.5f;
     [SerializeField] private float _fadeOutDuration = 1.5f;
 
     private float _menuGoal;
     private float _waveGoal;
-    private float _giftGoal;
+    private float _hubGoal;
+    private int _waveTrackIndex = -1;
 
     private void Awake()
     {
         SetupSource(_menuSource);
         SetupSource(_waveSource);
-        SetupSource(_giftTurnInSource);
+        SetupSource(_hubSource);
     }
 
     private void OnEnable()
@@ -45,8 +48,13 @@ public class MusicController : MonoBehaviour
 
         _waveController.WaveStarted += HandleWaveStarted;
         _waveController.WaveCompleted += HandleWaveCompleted;
-        _giftTurnInStation.GiftTurnedIn += HandleGiftTurnedIn;
-        _chestController.RewardCollected += HandleRewardCollected;
+        _waveController.IntermissionStarted += HandleIntermissionStarted;
+
+        if (_cutsceneController != null)
+        {
+            _cutsceneController.CutsceneStarted += HandleCutsceneStarted;
+            _cutsceneController.CutsceneFinished += HandleCutsceneFinished;
+        }
     }
 
     private void Start()
@@ -58,11 +66,23 @@ public class MusicController : MonoBehaviour
             return;
         }
 
-        if (_waveController.CurrentPhase == WavePhase.Combat || _waveController.CurrentPhase == WavePhase.OvertimeEnrage)
+        if (_cutsceneController != null && _cutsceneController.IsPlaying)
         {
-            StartTrack(_waveSource);
-            _waveGoal = _waveTargetVolume;
+            StartTrack(_menuSource);
+            _menuGoal = _menuTargetVolume;
+            return;
         }
+
+        if (_waveController.CurrentPhase == WavePhase.Intermission)
+        {
+            StartTrack(_hubSource);
+            _hubGoal = _hubTargetVolume;
+            return;
+        }
+
+        AssignNextWaveClip();
+        StartTrack(_waveSource);
+        _waveGoal = _waveTargetVolume;
     }
 
     private void Update()
@@ -70,7 +90,7 @@ public class MusicController : MonoBehaviour
         float deltaTime = Time.unscaledDeltaTime;
         TickFade(_menuSource, _menuGoal, _menuTargetVolume, deltaTime);
         TickFade(_waveSource, _waveGoal, _waveTargetVolume, deltaTime);
-        TickFade(_giftTurnInSource, _giftGoal, _giftTargetVolume, deltaTime);
+        TickFade(_hubSource, _hubGoal, _hubTargetVolume, deltaTime);
     }
 
     private void OnDisable()
@@ -82,8 +102,13 @@ public class MusicController : MonoBehaviour
 
         _waveController.WaveStarted -= HandleWaveStarted;
         _waveController.WaveCompleted -= HandleWaveCompleted;
-        _giftTurnInStation.GiftTurnedIn -= HandleGiftTurnedIn;
-        _chestController.RewardCollected -= HandleRewardCollected;
+        _waveController.IntermissionStarted -= HandleIntermissionStarted;
+
+        if (_cutsceneController != null)
+        {
+            _cutsceneController.CutsceneStarted -= HandleCutsceneStarted;
+            _cutsceneController.CutsceneFinished -= HandleCutsceneFinished;
+        }
     }
 
     private void SetupSource(AudioSource source)
@@ -132,9 +157,48 @@ public class MusicController : MonoBehaviour
         }
     }
 
+    private void AssignNextWaveClip()
+    {
+        if (_waveSource == null || _waveClips == null || _waveClips.Length == 0)
+        {
+            return;
+        }
+
+        _waveTrackIndex = (_waveTrackIndex + 1) % _waveClips.Length;
+        AudioClip nextClip = _waveClips[_waveTrackIndex];
+        if (nextClip != null && _waveSource.clip != nextClip)
+        {
+            _waveSource.Stop();
+            _waveSource.clip = nextClip;
+        }
+    }
+
     private void HandleWaveStarted(int waveNumber)
     {
-        _giftGoal = 0f;
+        if (_cutsceneController != null && _cutsceneController.IsPlaying)
+        {
+            return;
+        }
+
+        _menuGoal = 0f;
+        _hubGoal = 0f;
+        AssignNextWaveClip();
+        StartTrack(_waveSource);
+        _waveGoal = _waveTargetVolume;
+    }
+
+    private void HandleCutsceneStarted()
+    {
+        _waveGoal = 0f;
+        _hubGoal = 0f;
+        StartTrack(_menuSource);
+        _menuGoal = _menuTargetVolume;
+    }
+
+    private void HandleCutsceneFinished()
+    {
+        _menuGoal = 0f;
+        AssignNextWaveClip();
         StartTrack(_waveSource);
         _waveGoal = _waveTargetVolume;
     }
@@ -144,14 +208,10 @@ public class MusicController : MonoBehaviour
         _waveGoal = 0f;
     }
 
-    private void HandleGiftTurnedIn(WeaponConfig rewardWeapon, Material rolledSkin)
+    private void HandleIntermissionStarted(float duration)
     {
-        StartTrack(_giftTurnInSource);
-        _giftGoal = _giftTargetVolume;
-    }
-
-    private void HandleRewardCollected(WeaponConfig weapon, Material skin, bool storedInLocker)
-    {
-        _giftGoal = 0f;
+        _waveGoal = 0f;
+        StartTrack(_hubSource);
+        _hubGoal = _hubTargetVolume;
     }
 }

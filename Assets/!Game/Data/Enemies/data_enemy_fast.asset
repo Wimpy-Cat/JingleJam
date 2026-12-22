@@ -20,6 +20,7 @@ MonoBehaviour:
   _knockbackDamping: 10
   _canBeKnockedDown: 1
   _knockdownDurationOverride: -1
+  _standUpDuration: 1.2
   _deathLaunchSpeed: 16
   _deathLaunchUpSpeed: 4.5
   _deathFlightMaxDuration: 1.1
@@ -45,19 +46,10 @@ MonoBehaviour:
   _jumpCooldown: 0.35
   _killHealAmount: 8
   _hurtClips:
-  - {fileID: 8300000, guid: 57e742d012fe96d49a10f7ebfd2fb76c, type: 3}
-  - {fileID: 8300000, guid: a144a7d8860b8214dad3bb271f6d8187, type: 3}
-  _deathClips:
-  - {fileID: 8300000, guid: be39dea810bb9d14383f6a4aa9beabb4, type: 3}
-  - {fileID: 8300000, guid: 06726c6e4732f9d4191e729952518797, type: 3}
-  _footstepClips:
-  - {fileID: 8300000, guid: 604315abf6d2bb949af237c9d79f9b84, type: 3}
-  - {fileID: 8300000, guid: 8760b670415f41b4f84dfdcd381b64e4, type: 3}
-  _jumpClips:
-  - {fileID: 8300000, guid: e61ed09dced08c3438c30768a2fceafc, type: 3}
-  _landClips:
-  - {fileID: 8300000, guid: 2feba69967f9db04e997854d4a53716c, type: 3}
-  _combatVoiceClips:
-  - {fileID: 8300000, guid: 1e571a2e57675074d8a755461ecb607b, type: 3}
-  _enragedVoiceClips:
-  - {fileID: 8300000, guid: cf075f545652162458ca8aeae911d5bb, type: 3}
+  - {fileID: 8300000, guid: 98d3e3b3d262f844c9c3288c1ed1804a, type: 3}
+  _deathClips: []
+  _footstepClips: []
+  _jumpClips: []
+  _landClips: []
+  _combatVoiceClips: []
+  _enragedVoiceClips: []

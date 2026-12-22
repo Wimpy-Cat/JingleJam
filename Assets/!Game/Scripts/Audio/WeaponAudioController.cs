@@ -53,7 +53,8 @@ public class WeaponAudioController : MonoBehaviour
 
     private void HandleWeaponDiscarded(WeaponConfig weapon)
     {
-        _sfxPool.Play2DSound(weapon.DiscardClip, 1f, 1f, _weaponGroup);
+        AudioClip clip = SfxPool.PickRandom(weapon.DiscardClips);
+        _sfxPool.Play2DSound(clip, 1f, 1f, _weaponGroup);
     }
 
     private void HandleSlotChanged(int slotIndex)

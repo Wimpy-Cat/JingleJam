@@ -92,7 +92,7 @@ public class WeaponConfig : ScriptableObject
     [Header("Audio")]
     [SerializeField] private AudioClip[] _fireClips;
     [SerializeField] private AudioClip _dryFireClip;
-    [SerializeField] private AudioClip _discardClip;
+    [SerializeField] private AudioClip[] _discardClips;
     [SerializeField] private AudioClip _equipClip;
     [Range(0f, 1f)]
     [SerializeField] private float _fireVolume = 1f;
@@ -140,7 +140,7 @@ public class WeaponConfig : ScriptableObject
     public Vector3 ViewModelLocalRotation => _viewModelLocalRotation;
     public AudioClip[] FireClips => _fireClips;
     public AudioClip DryFireClip => _dryFireClip;
-    public AudioClip DiscardClip => _discardClip;
+    public AudioClip[] DiscardClips => _discardClips;
     public AudioClip EquipClip => _equipClip;
     public float FireVolume => _fireVolume;
     public float FirePitchVariance => _firePitchVariance;

@@ -287,14 +287,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MusicController
   _isMenuScene: 0
   _waveController: {fileID: 617314783}
-  _giftTurnInStation: {fileID: 896029147}
-  _chestController: {fileID: 1040743439}
+  _cutsceneController: {fileID: 0}
   _menuSource: {fileID: 2029974044}
   _waveSource: {fileID: 1613595903}
-  _giftTurnInSource: {fileID: 1535477372}
+  _hubSource: {fileID: 1535477372}
+  _waveClips:
+  - {fileID: 8300000, guid: e4084634791999246b24c0cac7bc7d3b, type: 3}
+  - {fileID: 8300000, guid: 7b7b3a87ef0635048b5e1d1ca28945c3, type: 3}
   _menuTargetVolume: 0.7
   _waveTargetVolume: 0.8
-  _giftTargetVolume: 0.85
+  _hubTargetVolume: 0.75
   _fadeInDuration: 1.5
   _fadeOutDuration: 1.5
 --- !u!1 &177973169
@@ -412,10 +414,10 @@ AudioSource:
   m_GameObject: {fileID: 184885000}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: c311be38a3ac4e646a2282deeaf47870, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -804,7 +806,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SfxPool
   _poolSize: 24
-  _defaultOutputGroup: {fileID: 0}
+  _defaultOutputGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   _defaultMinDistance: 2
   _defaultMaxDistance: 35
 --- !u!4 &236861564
@@ -1140,7 +1142,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 39.35
+  m_fontSize: 37.7
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1300,7 +1302,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 62.65
+  m_fontSize: 60
   m_fontSizeBase: 54
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1394,7 +1396,7 @@ AudioSource:
   m_GameObject: {fileID: 534664129}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -1833,7 +1835,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 830661759}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 908626727}
+        m_TargetAssemblyTypeName: UiAudioController, Assembly-CSharp
+        m_MethodName: PlayButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &830661759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1972,6 +1986,30 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -54
       objectReference: {fileID: 0}
+    - target: {fileID: 648250458856820365, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 648250458856820365, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 648250458856820365, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 908626727}
+    - target: {fileID: 648250458856820365, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 648250458856820365, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 648250458856820365, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UiAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 662592872079588700, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2104,6 +2142,30 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 1041793357385895112, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1041793357385895112, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1041793357385895112, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 908626727}
+    - target: {fileID: 1041793357385895112, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1041793357385895112, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 1041793357385895112, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UiAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 1214613566711928601, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4293981685
@@ -2183,6 +2245,30 @@ PrefabInstance:
     - target: {fileID: 1366049064626344659, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1692638635869582744, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1692638635869582744, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1692638635869582744, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 908626727}
+    - target: {fileID: 1692638635869582744, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1692638635869582744, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 1692638635869582744, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UiAudioController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 1810788666747165094, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: m_AnchorMax.x
@@ -2284,6 +2370,30 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 2627292784492649584, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2627292784492649584, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2627292784492649584, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 908626727}
+    - target: {fileID: 2627292784492649584, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2627292784492649584, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 2627292784492649584, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UiAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 3000222137744650965, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4291279021
@@ -2352,6 +2462,54 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 3384086128516051300, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3384086128516051300, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3384086128516051300, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 908626727}
+    - target: {fileID: 3384086128516051300, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3384086128516051300, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 3384086128516051300, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UiAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3386589540333418903, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3386589540333418903, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3386589540333418903, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 908626727}
+    - target: {fileID: 3386589540333418903, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3386589540333418903, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 3386589540333418903, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UiAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 3395070433486499060, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4289128703
@@ -2416,6 +2574,10 @@ PrefabInstance:
       propertyPath: _waveController
       value: 
       objectReference: {fileID: 617314783}
+    - target: {fileID: 4073740618030585301, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: _audioMixer
+      value: 
+      objectReference: {fileID: 24100000, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
     - target: {fileID: 4073740618030585301, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: _interactor
       value: 
@@ -3068,6 +3230,30 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 8229960197885156097, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229960197885156097, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229960197885156097, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 908626727}
+    - target: {fileID: 8229960197885156097, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229960197885156097, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 8229960197885156097, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UiAudioController, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 8241910430281742717, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -3099,6 +3285,30 @@ PrefabInstance:
     - target: {fileID: 8812075669176125895, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8969633046712702635, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8969633046712702635, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8969633046712702635, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 908626727}
+    - target: {fileID: 8969633046712702635, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8969633046712702635, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 8969633046712702635, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UiAudioController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8989858045762551507, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: _interactor
@@ -3220,12 +3430,11 @@ MonoBehaviour:
   _weaponController: {fileID: 1958100376}
   _meleeAttacker: {fileID: 1958100374}
   _sfxPool: {fileID: 236861563}
-  _weaponGroup: {fileID: 0}
-  _explosionGroup: {fileID: 0}
+  _weaponGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
+  _explosionGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   _explosionClips:
-  - {fileID: 8300000, guid: 379cc679b786be340a4cf52238c2c82d, type: 3}
-  - {fileID: 8300000, guid: bf649712c0c101343842fe5464dd3677, type: 3}
-  _slotSwitchClip: {fileID: 8300000, guid: 2cd10f8d6b3941c4ab4301c2109921d8, type: 3}
+  - {fileID: 8300000, guid: 20b85e24f077d78489e831024fb88d66, type: 3}
+  _slotSwitchClip: {fileID: 8300000, guid: 9b68c4306f7f5ef4ab73491afc8d38cc, type: 3}
   _explosionVolume: 1
   _startupIgnoreTime: 0.2
 --- !u!114 &889563606
@@ -3244,12 +3453,9 @@ MonoBehaviour:
   _playerHealth: {fileID: 1958100373}
   _voiceSource: {fileID: 534664131}
   _combatClips:
-  - {fileID: 8300000, guid: fdad6ddb1f3261b42b0d12c8d9853433, type: 3}
-  - {fileID: 8300000, guid: adfe7a3f8fec7c345a9e8877b2eb3b63, type: 3}
-  - {fileID: 8300000, guid: 087660294b9be1c4f935e120b26d2874, type: 3}
+  - {fileID: 8300000, guid: 4725cb2a1ce13214eb6b930e0c913996, type: 3}
   _waveCompleteClips:
-  - {fileID: 8300000, guid: dc1a6cd9381211e498097ee4b8a6016d, type: 3}
-  - {fileID: 8300000, guid: a71edfc05701e0b47813b5cfa4842255, type: 3}
+  - {fileID: 8300000, guid: 4043efa281bad9c4587df3157f485be3, type: 3}
   _combatCooldown: 7
   _killBarkChance: 0.28
   _periodicMinInterval: 18
@@ -3276,15 +3482,13 @@ MonoBehaviour:
   _surfaceConfig: {fileID: 11400000, guid: 8d1ffce834ef578418f689d097ae9237, type: 2}
   _sfxPool: {fileID: 236861563}
   _slideLoopSource: {fileID: 1006695023}
-  _playerSfxGroup: {fileID: 0}
-  _playerVoiceGroup: {fileID: 0}
+  _playerSfxGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
+  _playerVoiceGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   _jumpEffortClips:
-  - {fileID: 8300000, guid: e0d125d585cfe91488ebb2cf726b80fa, type: 3}
-  - {fileID: 8300000, guid: 0e79aafd3a7e74b4688dd3d3dd98ea6f, type: 3}
+  - {fileID: 8300000, guid: 60a1011acbcc4ed4e84128eed6fc5e2f, type: 3}
   _hurtClips:
-  - {fileID: 8300000, guid: f3778e692aa7adc488157015e4d9dea1, type: 3}
-  - {fileID: 8300000, guid: 91c39bab5ce7c7f43a530b508fedb2d2, type: 3}
-  _deathClip: {fileID: 8300000, guid: 059515ad8f1162b4a94594edba7a4f64, type: 3}
+  - {fileID: 8300000, guid: 1efd4c49f5995754c99398c98d336dac, type: 3}
+  _deathClip: {fileID: 8300000, guid: ec2d8eb328cbc7c429c50ea55d4a7425, type: 3}
   _startupLandIgnoreTime: 0.15
   _stepVolume: 0.65
   _jumpSurfaceVolume: 0.7
@@ -3682,16 +3886,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UiAudioController
   _sfxPool: {fileID: 236861563}
-  _uiGroup: {fileID: 0}
+  _uiGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   _pauseMenu: {fileID: 882983958}
   _lockerUi: {fileID: 882983957}
   _lockerStorage: {fileID: 151005810}
-  _buttonClickClip: {fileID: 8300000, guid: 0b0ca2f277884ed42bd09a76ab73c496, type: 3}
-  _pauseOpenClip: {fileID: 8300000, guid: 6127b0107e3f79043a846daa51ccf0e0, type: 3}
-  _pauseCloseClip: {fileID: 8300000, guid: c2555c4d1957b1c4ab2b1a273925827b, type: 3}
-  _lockerOpenClip: {fileID: 8300000, guid: f803ea5dffb243a4bb972426c8853df8, type: 3}
-  _lockerCloseClip: {fileID: 8300000, guid: 2d97700a798902e4791b0963e7a72236, type: 3}
-  _lockerWeaponTakenClip: {fileID: 8300000, guid: 6d0d9ee124a9acd42b04ef15129faad6, type: 3}
+  _buttonClickClip: {fileID: 8300000, guid: d0014ca56bd13424b874baa98ffea14f, type: 3}
+  _pauseOpenClip: {fileID: 8300000, guid: 1e03058dfce97cc41af2d7218f9c4211, type: 3}
+  _pauseCloseClip: {fileID: 8300000, guid: 1e03058dfce97cc41af2d7218f9c4211, type: 3}
+  _lockerOpenClip: {fileID: 8300000, guid: d0014ca56bd13424b874baa98ffea14f, type: 3}
+  _lockerCloseClip: {fileID: 8300000, guid: d0014ca56bd13424b874baa98ffea14f, type: 3}
+  _lockerWeaponTakenClip: {fileID: 8300000, guid: 995c020226ef1e7478cc3cb0ef1b0476, type: 3}
 --- !u!1 &926497859
 GameObject:
   m_ObjectHideFlags: 0
@@ -3764,7 +3968,7 @@ AudioSource:
   m_GameObject: {fileID: 1006695021}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -4336,10 +4540,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmbientPeriodicAudio
   _sfxPool: {fileID: 236861563}
-  _ambientGroup: {fileID: 0}
-  _clips:
-  - {fileID: 8300000, guid: e19b30804bf40d043a08375f71ee6059, type: 3}
-  - {fileID: 8300000, guid: dc394db8efae4bd44b403d60d735964c, type: 3}
+  _ambientGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
+  _clips: []
   _minInterval: 6
   _maxInterval: 16
   _volume: 0.6
@@ -4875,10 +5077,10 @@ AudioSource:
   m_GameObject: {fileID: 1418436846}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1ca75b5871d889245acc310cfb24d908, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -5047,7 +5249,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 39.35
+  m_fontSize: 26.05
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5365,9 +5567,9 @@ AudioSource:
   m_GameObject: {fileID: 1535477370}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -2589832222920411308, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 830cd84289c402e489492cc6fb97abcf, type: 3}
+  m_Resource: {fileID: 8300000, guid: d575b55bf74455648b3375ad4c8110d9, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -5537,7 +5739,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 39.35
+  m_fontSize: 35.35
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -5631,9 +5833,9 @@ AudioSource:
   m_GameObject: {fileID: 1613595901}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -2589832222920411308, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 4b1c0d804c5c5ac42ab504c75029401b, type: 3}
+  m_Resource: {fileID: 8300000, guid: e4084634791999246b24c0cac7bc7d3b, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -6054,7 +6256,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1672747551}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 908626727}
+        m_TargetAssemblyTypeName: UiAudioController, Assembly-CSharp
+        m_MethodName: PlayButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1894865345
 GameObject:
   m_ObjectHideFlags: 0
@@ -6550,9 +6764,9 @@ AudioSource:
   m_GameObject: {fileID: 2029974042}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -2589832222920411308, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 3ded59728bb488b449ec4aee3af7a83d, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -6730,7 +6944,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 39.35
+  m_fontSize: 37.7
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1

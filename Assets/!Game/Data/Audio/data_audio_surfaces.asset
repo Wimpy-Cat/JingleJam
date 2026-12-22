@@ -19,67 +19,41 @@ MonoBehaviour:
   _soundSets:
   - _surfaceType: 0
     _footstepClips:
-    - {fileID: 8300000, guid: 20f9ae668cbbee841b3c0296921e60f4, type: 3}
-    - {fileID: 8300000, guid: fa007f17973ac2c4ba6f59dc379c7828, type: 3}
-    _jumpClips:
-    - {fileID: 8300000, guid: 6f85eed6cc339254f9e763e20a198701, type: 3}
-    _landClips:
-    - {fileID: 8300000, guid: 7e110b5de483f014886668fc19d46e15, type: 3}
-    _slideLoopClip: {fileID: 8300000, guid: 0b7b8deed2e492f40b4c021e272f399a, type: 3}
-    _wallBounceClips:
-    - {fileID: 8300000, guid: 08c44f06a2a36dc4e8e178ea19f40d4a, type: 3}
+    - {fileID: 8300000, guid: 7ccd64c159ec14943ac4e5b1bbbb5a7e, type: 3}
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
   - _surfaceType: 1
     _footstepClips:
-    - {fileID: 8300000, guid: 3677929f77dd8d542a2f18ccf88c3633, type: 3}
-    - {fileID: 8300000, guid: fe5438d4cf13c6348a9c2341fdf4449c, type: 3}
-    _jumpClips:
-    - {fileID: 8300000, guid: 7595a3011f010014db474c4fed1eae4d, type: 3}
-    _landClips:
-    - {fileID: 8300000, guid: 04640675233914e488c8bb343a3d0a53, type: 3}
-    _slideLoopClip: {fileID: 8300000, guid: 27cb435b1d70e1949ac0f6d666f88582, type: 3}
-    _wallBounceClips:
-    - {fileID: 8300000, guid: 3ffc91ce1e9bb1744aadb85113b14ffc, type: 3}
+    - {fileID: 8300000, guid: 7ccd64c159ec14943ac4e5b1bbbb5a7e, type: 3}
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
   - _surfaceType: 2
-    _footstepClips:
-    - {fileID: 8300000, guid: afa1327257a254142a916b22344448e0, type: 3}
-    - {fileID: 8300000, guid: 656f8c8ec3e79224da43297ba080705d, type: 3}
-    _jumpClips:
-    - {fileID: 8300000, guid: 219390ad76ab6e147892bb44dce8e702, type: 3}
-    _landClips:
-    - {fileID: 8300000, guid: 19dd6c9be9220fb41ad845663bc5e75c, type: 3}
-    _slideLoopClip: {fileID: 8300000, guid: 62dadc35174e12c40ab9de1e789e617b, type: 3}
-    _wallBounceClips:
-    - {fileID: 8300000, guid: 405e3192aea20804c9d0162c0e4986e3, type: 3}
+    _footstepClips: []
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
   - _surfaceType: 3
     _footstepClips:
-    - {fileID: 8300000, guid: 19d9a33ad6b869c4eb3fd2694adb3063, type: 3}
-    - {fileID: 8300000, guid: f5016849852274a42b64b05760023f03, type: 3}
-    _jumpClips:
-    - {fileID: 8300000, guid: a15b977a716657341a094afbd1ceca8b, type: 3}
-    _landClips:
-    - {fileID: 8300000, guid: 2e227b79d80c2234fba26bb75b1e4fa7, type: 3}
-    _slideLoopClip: {fileID: 8300000, guid: 9d260e0b94d60b64aae8650cb46f78f1, type: 3}
-    _wallBounceClips:
-    - {fileID: 8300000, guid: 716b4afc7760d2843837763c7b7c4a87, type: 3}
+    - {fileID: 8300000, guid: b59569f3c02ab004b9377d3b4a3ce3c5, type: 3}
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
   - _surfaceType: 4
     _footstepClips:
-    - {fileID: 8300000, guid: 468f5086b23bdcf478f5f0ebb7c70659, type: 3}
-    - {fileID: 8300000, guid: bada3c3030baee841ade4ee4cde0f1a8, type: 3}
-    _jumpClips:
-    - {fileID: 8300000, guid: edd58a4074a80104cbfe92e1e39930e8, type: 3}
-    _landClips:
-    - {fileID: 8300000, guid: cb5bad5b17df19f49a1c39372606c197, type: 3}
-    _slideLoopClip: {fileID: 8300000, guid: 91f87dd4a45674443bcffdb38d4598cf, type: 3}
-    _wallBounceClips:
-    - {fileID: 8300000, guid: 4055cecffb4683a4aba76a1052a4e72f, type: 3}
+    - {fileID: 8300000, guid: 233050135842e044ea8587d35266b1a2, type: 3}
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
   - _surfaceType: 5
-    _footstepClips:
-    - {fileID: 8300000, guid: 6974d3779f31885469871fe99d18ebd0, type: 3}
-    - {fileID: 8300000, guid: 93d24133d41bafd43808b20244e57c3d, type: 3}
-    _jumpClips:
-    - {fileID: 8300000, guid: 2ef522028076f9b4581e62be687f9362, type: 3}
-    _landClips:
-    - {fileID: 8300000, guid: 86b6113813d24a64eaf0e00d1679cba7, type: 3}
-    _slideLoopClip: {fileID: 8300000, guid: ecc7a8901bc51d448b769693480fc7f3, type: 3}
-    _wallBounceClips:
-    - {fileID: 8300000, guid: 528837f56adfb5e459deb58daf968d09, type: 3}
+    _footstepClips: []
+    _jumpClips: []
+    _landClips: []
+    _slideLoopClip: {fileID: 0}
+    _wallBounceClips: []
