@@ -65930,6 +65930,14 @@ PrefabInstance:
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 832926472629785393, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: _hubTarget
+      value: 
+      objectReference: {fileID: 400472345}
+    - target: {fileID: 832926472629785393, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: _waveController
+      value: 
+      objectReference: {fileID: 2075552663}
+    - target: {fileID: 832926472629785393, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: _playerTransform
       value: 
       objectReference: {fileID: 2130047645}
@@ -66677,6 +66685,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5962378098283132347, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: _interactor
+      value: 
+      objectReference: {fileID: 2130047652}
+    - target: {fileID: 5962378098283132347, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: _meleeAttacker
+      value: 
+      objectReference: {fileID: 2130047644}
+    - target: {fileID: 5962378098283132347, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: _cameraController
+      value: 
+      objectReference: {fileID: 2130047653}
+    - target: {fileID: 5962378098283132347, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
+      propertyPath: _weaponController
+      value: 
+      objectReference: {fileID: 2092906199}
     - target: {fileID: 6014367871359184874, guid: 9e16ac082eeef2e4a8e3e59f183e7c9d, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4291279021
@@ -72393,15 +72417,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6676411281596267828, guid: 75f4e3ba51202a14094befb3cdd35ae9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 39.0292
+      value: 41.41
       objectReference: {fileID: 0}
     - target: {fileID: 6676411281596267828, guid: 75f4e3ba51202a14094befb3cdd35ae9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.26242006
+      value: 0.29
       objectReference: {fileID: 0}
     - target: {fileID: 6676411281596267828, guid: 75f4e3ba51202a14094befb3cdd35ae9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.581909
+      value: 6.16
       objectReference: {fileID: 0}
     - target: {fileID: 6676411281596267828, guid: 75f4e3ba51202a14094befb3cdd35ae9, type: 3}
       propertyPath: m_LocalRotation.w
