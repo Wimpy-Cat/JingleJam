@@ -42,7 +42,7 @@ public class WeaponLockerSlotButton : MonoBehaviour
         _sb.Clear();
         if (entry.Config.InfiniteAmmo || entry.Ammo < 0)
         {
-            _sb.Append("INF");
+            _sb.Append("∞");
         }
         else
         {

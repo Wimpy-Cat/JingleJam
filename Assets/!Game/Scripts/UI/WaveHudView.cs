@@ -55,17 +55,17 @@ public class WaveHudView : MonoBehaviour
 
         if (phase == WavePhase.Intermission)
         {
-            _titleBuilder.Append(waveNumber == 0 ? "GET READY" : "HUB BREAK");
+            _titleBuilder.Append(waveNumber == 0 ? "ПРИГОТОВЬТЕСЬ" : "ПЕРЕРЫВ");
         }
         else if (phase == WavePhase.OvertimeEnrage)
         {
-            _titleBuilder.Append("WAVE ");
+            _titleBuilder.Append("ВОЛНА ");
             _titleBuilder.Append(waveNumber);
-            _titleBuilder.Append(" - CLEAR!");
+            _titleBuilder.Append(" - ЗАЧИСТКА!");
         }
         else
         {
-            _titleBuilder.Append("WAVE ");
+            _titleBuilder.Append("ВОЛНА ");
             _titleBuilder.Append(waveNumber);
         }
 
@@ -78,7 +78,7 @@ public class WaveHudView : MonoBehaviour
 
         if (phase == WavePhase.OvertimeEnrage)
         {
-            _timerBuilder.Append("ENRAGED");
+            _timerBuilder.Append("ЯРОСТЬ");
             _waveTimerText.SetText(_timerBuilder);
             return;
         }

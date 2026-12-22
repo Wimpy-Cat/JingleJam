@@ -150,7 +150,7 @@ public class WeaponLockerUi : MonoBehaviour
     private void UpdateActiveSlotHeader()
     {
         _sb.Clear();
-        _sb.Append("Slot 2: ");
+        _sb.Append("Слот 2: ");
 
         if (_weaponController.HasBonusWeapon)
         {
@@ -161,7 +161,7 @@ public class WeaponLockerUi : MonoBehaviour
         }
         else
         {
-            _sb.Append("Empty");
+            _sb.Append("Пусто");
         }
 
         _activeSlotText.SetText(_sb);

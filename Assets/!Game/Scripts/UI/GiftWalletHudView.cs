@@ -28,7 +28,7 @@ public class GiftWalletHudView : MonoBehaviour
     private void HandleGiftCountChanged(int count)
     {
         _sb.Clear();
-        _sb.Append("GIFTS: ");
+        _sb.Append("ПОДАРКИ: ");
         _sb.Append(count);
         _giftCountText.SetText(_sb);
     }
