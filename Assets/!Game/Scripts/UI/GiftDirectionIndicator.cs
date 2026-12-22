@@ -10,9 +10,13 @@ public class GiftDirectionIndicator : MonoBehaviour
     [SerializeField] private RectTransform _arrowRect;
     [SerializeField] private Image _arrowImage;
 
+    [Header("Hub Target")]
+    [SerializeField] private WaveController _waveController;
+    [SerializeField] private Transform _hubTarget;
+
     private void LateUpdate()
     {
-        if (!TryGetNearestGiftPosition(out Vector3 nearestGiftPos))
+        if (!TryGetTargetPosition(out Vector3 targetPos))
         {
             if (_arrowImage.enabled)
             {
@@ -27,10 +31,10 @@ public class GiftDirectionIndicator : MonoBehaviour
             _arrowImage.enabled = true;
         }
 
-        Vector3 flatToGift = nearestGiftPos - _playerTransform.position;
-        flatToGift.y = 0f;
+        Vector3 flatToTarget = targetPos - _playerTransform.position;
+        flatToTarget.y = 0f;
 
-        if (flatToGift.sqrMagnitude < 0.001f)
+        if (flatToTarget.sqrMagnitude < 0.001f)
         {
             return;
         }
@@ -43,8 +47,22 @@ public class GiftDirectionIndicator : MonoBehaviour
             flatForward = Vector3.forward;
         }
 
-        float signedAngle = Vector3.SignedAngle(flatToGift.normalized, flatForward.normalized, Vector3.up);
+        float signedAngle = Vector3.SignedAngle(flatToTarget.normalized, flatForward.normalized, Vector3.up);
         _arrowRect.localEulerAngles = new Vector3(0f, 0f, signedAngle);
+    }
+
+    private bool TryGetTargetPosition(out Vector3 targetPosition)
+    {
+        if (_waveController != null
+            && _hubTarget != null
+            && _waveController.CurrentPhase == WavePhase.Intermission
+            && _waveController.CurrentWave > 0)
+        {
+            targetPosition = _hubTarget.position;
+            return true;
+        }
+
+        return TryGetNearestGiftPosition(out targetPosition);
     }
 
     private bool TryGetNearestGiftPosition(out Vector3 nearestPosition)
