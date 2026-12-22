@@ -49,8 +49,10 @@ MonoBehaviour:
   _hitReactionDuration: 0.3
   _slowSpeedMultiplier: 1
   _worldModelPrefab: {fileID: 3299417219650841932, guid: b20b09d29647a654baa77c02fc28f294, type: 3}
-  _skinMaterials: []
-  _skinIcons: []
+  _skinMaterials:
+  - {fileID: 2100000, guid: 0840a315ff7cf654b98a767541bd30a2, type: 2}
+  _skinIcons:
+  - {fileID: 21300000, guid: 1a7ae42666ac7774995478b56d5a2192, type: 3}
   _handPose: 0
   _viewModelLocalPosition: {x: 0, y: 0.03, z: 0.06}
   _viewModelLocalRotation: {x: 0, y: 0, z: 0}
