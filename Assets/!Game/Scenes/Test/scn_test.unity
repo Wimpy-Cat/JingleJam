@@ -906,6 +906,36 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3672708964571620980, guid: 61f74d4e1898b494ba87ff47379f1ce3, type: 3}
   m_PrefabInstance: {fileID: 271284530}
   m_PrefabAsset: {fileID: 0}
+--- !u!65 &271284535 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 8754824881689628477, guid: 61f74d4e1898b494ba87ff47379f1ce3, type: 3}
+  m_PrefabInstance: {fileID: 271284530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &271284536 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 3824732543548793780, guid: 61f74d4e1898b494ba87ff47379f1ce3, type: 3}
+  m_PrefabInstance: {fileID: 271284530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &271284537 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 4878278843420331429, guid: 61f74d4e1898b494ba87ff47379f1ce3, type: 3}
+  m_PrefabInstance: {fileID: 271284530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &271284538 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 4071411172867661989, guid: 61f74d4e1898b494ba87ff47379f1ce3, type: 3}
+  m_PrefabInstance: {fileID: 271284530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &271284539 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 2459702353481976643, guid: 61f74d4e1898b494ba87ff47379f1ce3, type: 3}
+  m_PrefabInstance: {fileID: 271284530}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &271284540 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 8488357325941365047, guid: 61f74d4e1898b494ba87ff47379f1ce3, type: 3}
+  m_PrefabInstance: {fileID: 271284530}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &343588916
 GameObject:
   m_ObjectHideFlags: 0
@@ -3280,6 +3310,7 @@ MonoBehaviour:
   _treeGiftDisplay: {fileID: 1255233853}
   _playerTransform: {fileID: 1958100371}
   _chestDropPoint: {fileID: 479533336}
+  _chestDropPointBack: {fileID: 926497860}
   _dropDistanceInFront: 2.6
   _groundY: 0
   _groundClearanceOffset: 0.01
@@ -3637,6 +3668,37 @@ MonoBehaviour:
   _lockerOpenClip: {fileID: 8300000, guid: f803ea5dffb243a4bb972426c8853df8, type: 3}
   _lockerCloseClip: {fileID: 8300000, guid: 2d97700a798902e4791b0963e7a72236, type: 3}
   _lockerWeaponTakenClip: {fileID: 8300000, guid: 6d0d9ee124a9acd42b04ef15129faad6, type: 3}
+--- !u!1 &926497859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 926497860}
+  m_Layer: 0
+  m_Name: grp_chest_drop_point_back
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &926497860
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 926497859}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -19, y: 0.6, z: -18}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1006695021
 GameObject:
   m_ObjectHideFlags: 0
@@ -3948,6 +4010,18 @@ MonoBehaviour:
   _weaponRiseDuration: 0.55
   _weaponHoverHeight: 1.05
   _weaponSpinSpeed: 110
+  _solidColliders:
+  - {fileID: 271284540}
+  - {fileID: 271284539}
+  - {fileID: 271284538}
+  - {fileID: 271284537}
+  - {fileID: 271284536}
+  - {fileID: 271284535}
+  _playerLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+  _playerClearanceHalfExtents: {x: 1.95, y: 1, z: 1}
+  _playerClearanceOffset: {x: 0, y: 0.8, z: 0}
 --- !u!4 &1040743442
 Transform:
   m_ObjectHideFlags: 0
@@ -6790,3 +6864,4 @@ SceneRoots:
   - {fileID: 1234837546}
   - {fileID: 479533336}
   - {fileID: 3581791875980019099}
+  - {fileID: 926497860}
