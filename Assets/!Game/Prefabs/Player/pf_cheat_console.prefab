@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2906026340357999624
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6160460164882815304}
+  - component: {fileID: 7974329446000612464}
+  m_Layer: 0
+  m_Name: pf_cheat_console
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6160460164882815304
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2906026340357999624}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7974329446000612464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2906026340357999624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91b65ea74c0b72d448b6b44ad5b296c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheatConsole
+  _playerHealth: {fileID: 0}
+  _playerMovement: {fileID: 0}
+  _cameraController: {fileID: 0}
+  _weaponController: {fileID: 0}
+  _meleeAttacker: {fileID: 0}
+  _interactor: {fileID: 0}
+  _lockerStorage: {fileID: 0}
+  _allWeapons:
+  - {fileID: 11400000, guid: faf4c21462d9f564f851c609b4998409, type: 2}
+  - {fileID: 11400000, guid: 2dc8c19ad7db4d249a6be9fdc2bc0a3f, type: 2}
+  - {fileID: 11400000, guid: 3599e860caee59b449add7d1480f28ad, type: 2}
+  - {fileID: 11400000, guid: 5a3e2f67819880a41be5e400d13dc46d, type: 2}
+  - {fileID: 11400000, guid: e185bcd34ddd1b6459d398ed177ce892, type: 2}
+  - {fileID: 11400000, guid: 5e3bf993f857a634d9afb3f7783e6ba5, type: 2}
+  - {fileID: 11400000, guid: f9c5798a205139b4aa97c9d1cb8458ee, type: 2}
+  - {fileID: 11400000, guid: 4aa1d5d9c14034048b19502c2cc89fa1, type: 2}
+  - {fileID: 11400000, guid: 94d6a041f6c971a4fbc2051c19f35b67, type: 2}
+  - {fileID: 11400000, guid: 50b4dd6619839a547953ac8bf2b27571, type: 2}
+  - {fileID: 11400000, guid: 225f522f2671b044397eb8fff3d15e3b, type: 2}

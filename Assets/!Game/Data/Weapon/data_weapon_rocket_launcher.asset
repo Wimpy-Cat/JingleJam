@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d9434836001fa041b775595890fe448, type: 3}
+  m_Name: data_weapon_rocket_launcher
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponConfig
+  _weaponName: "\u0420\u0430\u043A\u0435\u0442\u043E\u043C\u0451\u0442"
+  _icon: {fileID: 21300000, guid: d99f1590f9329164c940522b10e9ccbd, type: 3}
+  _maxAmmo: 8
+  _infiniteAmmo: 0
+  _killHealMultiplier: 1
+  _weight: 0.75
+  _fireMode: 0
+  _deliveryType: 1
+  _roundsPerMinute: 75
+  _spinUpTime: 0
+  _damage: 90
+  _knockbackImpulse: 18
+  _pelletsPerShot: 1
+  _spreadAngle: 0
+  _range: 120
+  _hitRadius: 0
+  _hitMask:
+    serializedVersion: 2
+    m_Bits: 311
+  _projectilePrefab: {fileID: 1864471727886962200, guid: a60fe014aff7e8841a0fce64455b88e4, type: 3}
+  _projectileSpeed: 38
+  _projectileGravityScale: 0
+  _projectileLifetime: 5
+  _explosionRadius: 4.5
+  _maxBounces: 0
+  _explodeOnDirectHit: 1
+  _crosshairBaseSize: 10
+  _crosshairBloomPerShot: 14
+  _crosshairMaxSize: 32
+  _crosshairReturnSpeed: 8
+  _cameraShakeIntensity: 4
+  _cameraShakeDuration: 0.28
+  _cameraRecoilKick: 3.6
+  _hitReaction: 2
+  _hitReactionDuration: 0.55
+  _slowSpeedMultiplier: 1
+  _worldModelPrefab: {fileID: 8714904225842630370, guid: b567bb5cfdb32184e87ed1bcd99dac73, type: 3}
+  _skinMaterials: []
+  _skinIcons: []
+  _handPose: 2
+  _viewModelLocalPosition: {x: -0.02, y: 0.07, z: 0.28}
+  _viewModelLocalRotation: {x: 0, y: 0, z: 0}
+  _fireClips:
+  - {fileID: 8300000, guid: a4d75bde19067d948b6f62f881d2e695, type: 3}
+  _dryFireClip: {fileID: 8300000, guid: 3c90f3e45d3dfc74490423d3bd972713, type: 3}
+  _discardClip: {fileID: 8300000, guid: 6020ae8ee3f7ad04995c8f6735aed384, type: 3}
+  _equipClip: {fileID: 8300000, guid: 2cd10f8d6b3941c4ab4301c2109921d8, type: 3}
+  _fireVolume: 1
+  _firePitchVariance: 0.05

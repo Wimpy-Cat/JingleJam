@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4034880423571560659
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4113450019095767943}
+  - component: {fileID: 6091966627677103773}
+  - component: {fileID: 2053119392879095790}
+  m_Layer: 0
+  m_Name: pf_weapon_locker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4113450019095767943
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4034880423571560659}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 48.161, y: 0.275, z: 8.515}
+  m_LocalScale: {x: 4.25, y: 4.55, z: 1.9}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8952532360654115299}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!114 &6091966627677103773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4034880423571560659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c455be91c522c44aba95d68efd4385e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponLockerStorage
+--- !u!114 &2053119392879095790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4034880423571560659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c034507eaa1f034492c362b1dd8d664, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponLockerStation
+  _storage: {fileID: 6091966627677103773}
+  _lockerUi: {fileID: 0}
+  _cabinetAnimator: {fileID: 8765428497691316977}
+--- !u!1001 &1372311510594112805
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4113450019095767943}
+    m_Modifications:
+    - target: {fileID: 4280426214873622956, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_Name
+      value: pf_weapon_cabinet
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.47619048
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.36363634
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8695652
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+--- !u!114 &8765428497691316977 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7687188040218730452, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+  m_PrefabInstance: {fileID: 1372311510594112805}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffb14fd2504df4745998319652fe465e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponCabinetAnimator
+--- !u!4 &8952532360654115299 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8013775877145763014, guid: aac51748929ae2d4f8bea5fd12a2fc82, type: 3}
+  m_PrefabInstance: {fileID: 1372311510594112805}
+  m_PrefabAsset: {fileID: 0}

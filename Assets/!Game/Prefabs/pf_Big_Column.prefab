@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2047530975935948276}
   - component: {fileID: 6335105756925857758}
   m_Layer: 0
-  m_Name: pf_Big_Column
+  m_Name: pf_big_column
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

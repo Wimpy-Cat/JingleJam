@@ -5447,7 +5447,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_Name
-      value: pf_Torch_10
+      value: pf_torch.10
       objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7860,7 +7860,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SFX Volume
+  m_text: "\u0413\u0440\u043E\u043C\u043A\u043E\u0441\u0442\u044C \u044D\u0444\u0444\u0435\u043A\u0442\u043E\u0432"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8055,7 +8055,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_Name
-      value: pf_Torch_8
+      value: pf_torch.8
       objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8801,7 +8801,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Music Volume
+  m_text: "\u0413\u0440\u043E\u043C\u043A\u043E\u0441\u0442\u044C \u043C\u0443\u0437\u044B\u043A\u0438"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8972,7 +8972,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Mouse Sensitivity
+  m_text: "\u0427\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C
+    \u043C\u044B\u0448\u0438"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -9899,7 +9900,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Invert Y Axis
+  m_text: "\u0418\u043D\u0432\u0435\u0440\u0441\u0438\u044F \u043E\u0441\u0438 Y"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -10220,7 +10221,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_Name
-      value: pf_Torch_9
+      value: pf_torch.9
       objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12206,7 +12207,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_Name
-      value: pf_Torch_7
+      value: pf_torch.7
       objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13004,7 +13005,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Master Volume
+  m_text: "\u041E\u0431\u0449\u0430\u044F \u0433\u0440\u043E\u043C\u043A\u043E\u0441\u0442\u044C"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -15842,7 +15843,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_Name
-      value: pf_Torch_6
+      value: pf_torch.6
       objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23170,10 +23171,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8325990147350105542, guid: 02ce0623e15190c40bb711e664799c38, type: 3}
-      propertyPath: m_Name
-      value: pf_wall_
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23419,7 +23416,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5992296923090033233, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_Name
-      value: pf_Coridor_Column.2_1
+      value: pf_coridor_column.1
       objectReference: {fileID: 0}
     - target: {fileID: 6368999036271378667, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_LocalPosition.x
@@ -24718,7 +24715,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5992296923090033233, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_Name
-      value: pf_Coridor_Column.1_2
+      value: pf_coridor_column.2
       objectReference: {fileID: 0}
     - target: {fileID: 6368999036271378667, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25076,7 +25073,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_Name
-      value: pf_Torch_2
+      value: pf_torch.2
       objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25870,7 +25867,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 242895450600737054, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_Name
-      value: pf_Basket_3
+      value: pf_basket.3
       objectReference: {fileID: 0}
     - target: {fileID: 582407514632344484, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25946,7 +25943,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_Name
-      value: pf_Torch_3
+      value: pf_torch.3
       objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26070,7 +26067,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 242895450600737054, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_Name
-      value: pf_Basket_2
+      value: pf_basket.2
       objectReference: {fileID: 0}
     - target: {fileID: 582407514632344484, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26248,7 +26245,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 242895450600737054, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_Name
-      value: pf_Basket_5
+      value: pf_basket.5
       objectReference: {fileID: 0}
     - target: {fileID: 582407514632344484, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_LocalPosition.x
@@ -26718,10 +26715,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 904342288468973510}
     m_Modifications:
-    - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
-      propertyPath: m_Name
-      value: pf_Torch
-      objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
       value: 75.25815
@@ -26796,7 +26789,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 242895450600737054, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_Name
-      value: pf_Basket_1
+      value: pf_basket.1
       objectReference: {fileID: 0}
     - target: {fileID: 582407514632344484, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_LocalPosition.x
@@ -27170,7 +27163,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 242895450600737054, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_Name
-      value: pf_Basket_4
+      value: pf_basket.4
       objectReference: {fileID: 0}
     - target: {fileID: 582407514632344484, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_LocalPosition.x
@@ -27824,7 +27817,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_Name
-      value: pf_Torch_4
+      value: pf_torch.4
       objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28100,7 +28093,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_Name
-      value: pf_Torch_5
+      value: pf_torch.5
       objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28263,7 +28256,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 242895450600737054, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_Name
-      value: pf_Basket_6
+      value: pf_basket.6
       objectReference: {fileID: 0}
     - target: {fileID: 582407514632344484, guid: 94db9ae1316635647b7fd50cf57b0d81, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28830,7 +28823,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3624841374702333948, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_Name
-      value: pf_Torch_1
+      value: pf_torch.1
       objectReference: {fileID: 0}
     - target: {fileID: 4108926264720831814, guid: 68a81b6f6c4568741a4cfd79400f8d69, type: 3}
       propertyPath: m_LocalPosition.x
@@ -29868,7 +29861,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5992296923090033233, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_Name
-      value: pf_Coridor_Column.4_1
+      value: pf_coridor_column.1
       objectReference: {fileID: 0}
     - target: {fileID: 6368999036271378667, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_LocalPosition.x
@@ -30626,7 +30619,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5992296923090033233, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_Name
-      value: pf_Coridor_Column.3_1
+      value: pf_coridor_column.1
       objectReference: {fileID: 0}
     - target: {fileID: 6368999036271378667, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_LocalPosition.x
@@ -31640,7 +31633,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7744088847759664449, guid: f69367af6f7b3e748a11617703256507, type: 3}
       propertyPath: m_Name
-      value: pf_Bush_1
+      value: pf_bush.1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -31734,7 +31727,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5992296923090033233, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_Name
-      value: pf_Coridor_Column.5_1
+      value: pf_coridor_column.1
       objectReference: {fileID: 0}
     - target: {fileID: 6368999036271378667, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_LocalPosition.x
@@ -32116,7 +32109,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5992296923090033233, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_Name
-      value: pf_Coridor_Column_2
+      value: pf_coridor_column.2
       objectReference: {fileID: 0}
     - target: {fileID: 6368999036271378667, guid: f5ea731686a6e204e92b3f87d4491848, type: 3}
       propertyPath: m_LocalPosition.x

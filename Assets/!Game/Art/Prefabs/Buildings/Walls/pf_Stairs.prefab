@@ -355,7 +355,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5396100560415487828}
   m_Layer: 0
-  m_Name: pf_Stairs
+  m_Name: pf_stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
