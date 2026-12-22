@@ -31,12 +31,20 @@ public class TutorialPanelUi : MonoBehaviour
 
     public event Action<bool> TutorialOpenChanged;
 
+    private static bool s_shownThisSession;
+
     private readonly StringBuilder _sb = new StringBuilder(16);
 
     private int _currentIndex;
     private bool _isOpen;
 
     public bool IsOpen => _isOpen;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStaticState()
+    {
+        s_shownThisSession = false;
+    }
 
     private void Awake()
     {
@@ -53,8 +61,9 @@ public class TutorialPanelUi : MonoBehaviour
 
     private void Start()
     {
-        if (_openOnceOnStart && PlayerPrefs.GetInt(TutorialShownKey, 0) == 0 && _config.Slides.Length > 0)
+        if (_openOnceOnStart && !s_shownThisSession && PlayerPrefs.GetInt(TutorialShownKey, 0) == 0 && _config.Slides.Length > 0)
         {
+            s_shownThisSession = true;
             Open(0);
         }
     }

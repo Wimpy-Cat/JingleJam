@@ -29,6 +29,8 @@ public class WaveController : MonoBehaviour
 
     private float _currentSpawnInterval;
     private int _currentMaxAlive;
+    private bool _isPaused;
+    private bool _isInitialized;
 
     public WavePhase CurrentPhase => _currentPhase;
     public int CurrentWave => _currentWave;
@@ -41,21 +43,21 @@ public class WaveController : MonoBehaviour
 
     private void Start()
     {
-        if (_config.InitialDelayDuration > 0f)
+        if (_isPaused)
         {
-            _currentWave = 0;
-            _currentPhase = WavePhase.Intermission;
-            _phaseTimer = _config.InitialDelayDuration;
-            IntermissionStarted?.Invoke(_phaseTimer);
-            OnStateTicked?.Invoke(_currentPhase, _currentWave, _phaseTimer);
             return;
         }
 
-        StartWave(1);
+        InitializeWaves();
     }
 
     private void Update()
     {
+        if (_isPaused)
+        {
+            return;
+        }
+
         float deltaTime = Time.deltaTime;
 
         if (_currentPhase == WavePhase.Combat)
@@ -75,6 +77,15 @@ public class WaveController : MonoBehaviour
         _enemySpawner.AllEnemiesDefeated -= HandleAllEnemiesDefeated;
     }
 
+    public void SetPaused(bool isPaused)
+    {
+        _isPaused = isPaused;
+        if (!_isPaused && !_isInitialized)
+        {
+            InitializeWaves();
+        }
+    }
+
     public void SkipWaveToIntermission()
     {
         if (_currentPhase == WavePhase.Intermission)
@@ -85,6 +96,23 @@ public class WaveController : MonoBehaviour
         CompleteCurrentWave();
         _enemySpawner.ForceKillAll();
         OnStateTicked?.Invoke(_currentPhase, _currentWave, _phaseTimer);
+    }
+
+    private void InitializeWaves()
+    {
+        _isInitialized = true;
+
+        if (_config.InitialDelayDuration > 0f)
+        {
+            _currentWave = 0;
+            _currentPhase = WavePhase.Intermission;
+            _phaseTimer = _config.InitialDelayDuration;
+            IntermissionStarted?.Invoke(_phaseTimer);
+            OnStateTicked?.Invoke(_currentPhase, _currentWave, _phaseTimer);
+            return;
+        }
+
+        StartWave(1);
     }
 
     private void StartWave(int waveNumber)
