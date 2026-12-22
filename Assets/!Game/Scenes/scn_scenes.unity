@@ -11519,9 +11519,9 @@ MonoBehaviour:
   _waveClips:
   - {fileID: 8300000, guid: e4084634791999246b24c0cac7bc7d3b, type: 3}
   - {fileID: 8300000, guid: 7b7b3a87ef0635048b5e1d1ca28945c3, type: 3}
-  _menuTargetVolume: 0.7
-  _waveTargetVolume: 0.8
-  _hubTargetVolume: 0.75
+  _menuTargetVolume: 0.1
+  _waveTargetVolume: 0.25
+  _hubTargetVolume: 0.1
   _fadeInDuration: 1.5
   _fadeOutDuration: 1.5
 --- !u!4 &311268737 stripped
@@ -39693,6 +39693,8 @@ PlayableDirector:
     value: {fileID: 1651076914}
   - key: {fileID: 76181967432231542, guid: 77d918aabb98c774397664fb809afbc2, type: 2}
     value: {fileID: 1742300488}
+  - key: {fileID: -5640897236516215250, guid: 77d918aabb98c774397664fb809afbc2, type: 2}
+    value: {fileID: 1695722046}
   m_ExposedReferences:
     m_References: []
 --- !u!1 &1172932167
@@ -70880,7 +70882,7 @@ MonoBehaviour:
   _playerHealth: {fileID: 2130047643}
   _voiceSource: {fileID: 2113367404}
   _combatClips:
-  - {fileID: 8300000, guid: 4725cb2a1ce13214eb6b930e0c913996, type: 3}
+  - {fileID: 0}
   _waveCompleteClips:
   - {fileID: 8300000, guid: 4043efa281bad9c4587df3157f485be3, type: 3}
   _combatCooldown: 7
@@ -70912,14 +70914,14 @@ MonoBehaviour:
   _playerSfxGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   _playerVoiceGroup: {fileID: 9008625951938674746, guid: 61b11cb3eda9d064b837736b7bc35e40, type: 2}
   _jumpEffortClips:
-  - {fileID: 8300000, guid: 60a1011acbcc4ed4e84128eed6fc5e2f, type: 3}
+  - {fileID: 8300000, guid: 42390aceb0a61f84d8ec1a4f94cb0b07, type: 3}
   _hurtClips:
-  - {fileID: 8300000, guid: 1efd4c49f5995754c99398c98d336dac, type: 3}
+  - {fileID: 8300000, guid: 241ca63a5b761d74eac1174c832d88ef, type: 3}
   _deathClip: {fileID: 8300000, guid: ec2d8eb328cbc7c429c50ea55d4a7425, type: 3}
   _startupLandIgnoreTime: 0.15
   _stepVolume: 0.65
   _jumpSurfaceVolume: 0.7
-  _jumpEffortVolume: 0.8
+  _jumpEffortVolume: 0.1
   _landVolume: 0.75
   _wallBounceVolume: 0.85
   _slideMaxVolume: 0.7

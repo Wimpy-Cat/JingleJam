@@ -19,7 +19,7 @@ MonoBehaviour:
   _soundSets:
   - _surfaceType: 0
     _footstepClips:
-    - {fileID: 8300000, guid: 7ccd64c159ec14943ac4e5b1bbbb5a7e, type: 3}
+    - {fileID: 8300000, guid: 233050135842e044ea8587d35266b1a2, type: 3}
     _jumpClips: []
     _landClips: []
     _slideLoopClip: {fileID: 0}
