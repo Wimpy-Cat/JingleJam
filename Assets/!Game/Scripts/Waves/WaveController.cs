@@ -75,6 +75,18 @@ public class WaveController : MonoBehaviour
         _enemySpawner.AllEnemiesDefeated -= HandleAllEnemiesDefeated;
     }
 
+    public void SkipWaveToIntermission()
+    {
+        if (_currentPhase == WavePhase.Intermission)
+        {
+            return;
+        }
+
+        CompleteCurrentWave();
+        _enemySpawner.ForceKillAll();
+        OnStateTicked?.Invoke(_currentPhase, _currentWave, _phaseTimer);
+    }
+
     private void StartWave(int waveNumber)
     {
         _currentWave = waveNumber;

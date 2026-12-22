@@ -127,6 +127,14 @@ public class WaveEnemySpawner : MonoBehaviour
         }
     }
 
+    public void ForceKillAll()
+    {
+        for (int i = _activeEnemies.Count - 1; i >= 0; i--)
+        {
+            _activeEnemies[i].ForceKill();
+        }
+    }
+
     private void TickRelocationChecks(float interval)
     {
         if (_playerCamera == null)

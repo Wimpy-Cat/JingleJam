@@ -15,6 +15,9 @@ public class CheatConsole : MonoBehaviour
     [Header("Weapons")]
     [SerializeField] private WeaponConfig[] _allWeapons;
 
+    [Header("Waves")]
+    [SerializeField] private WaveController _waveController;
+
     private const string InputControlName = "CheatConsoleInput";
 
     private bool _isOpen;
@@ -52,7 +55,7 @@ public class CheatConsole : MonoBehaviour
             currentEvent.Use();
         }
 
-        GUILayout.BeginArea(new Rect(12f, 12f, 440f, 165f), GUI.skin.box);
+        GUILayout.BeginArea(new Rect(12f, 12f, 440f, 195f), GUI.skin.box);
 
         GUILayout.Label("Cheat Console (` / F1)");
 
@@ -98,6 +101,14 @@ public class CheatConsole : MonoBehaviour
         if (GUILayout.Button("Close"))
         {
             SetConsoleOpen(false);
+        }
+
+        GUILayout.EndHorizontal();
+        GUILayout.BeginHorizontal();
+
+        if (GUILayout.Button("Skip Wave"))
+        {
+            SkipWaveToHub();
         }
 
         GUILayout.EndHorizontal();
@@ -154,8 +165,13 @@ public class CheatConsole : MonoBehaviour
             case "maxammo":
                 RefillAmmo();
                 break;
+            case "skip":
+            case "skipwave":
+            case "hub":
+                SkipWaveToHub();
+                break;
             default:
-                _statusMessage = $"Unknown: {command} (god, noclip, weapons, killall, ammo)";
+                _statusMessage = $"Unknown: {command} (god, noclip, weapons, killall, ammo, skip)";
                 break;
         }
     }
@@ -274,5 +290,18 @@ public class CheatConsole : MonoBehaviour
     {
         _weaponController.RefillAllAmmo();
         _statusMessage = "Ammo refilled";
+    }
+
+    private void SkipWaveToHub()
+    {
+        if (_waveController.CurrentPhase == WavePhase.Intermission)
+        {
+            _statusMessage = "Already in hub phase";
+            return;
+        }
+
+        int skippedWave = _waveController.CurrentWave;
+        _waveController.SkipWaveToIntermission();
+        _statusMessage = $"Skipped wave {skippedWave} -> Hub";
     }
 }
