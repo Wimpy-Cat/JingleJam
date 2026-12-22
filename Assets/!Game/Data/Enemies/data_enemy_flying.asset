@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05954540b63c0d54da52cb300da09002, type: 3}
   m_Name: data_enemy_flying
   m_EditorClassIdentifier: Assembly-CSharp::EnemyConfig
-  _maxHealth: 60
+  _maxHealth: 30
   _moveSpeed: 7.5
   _rotationSpeed: 16
   _stoppingDistance: 1.5
@@ -20,10 +20,11 @@ MonoBehaviour:
   _knockbackDamping: 10
   _canBeKnockedDown: 1
   _knockdownDurationOverride: -1
+  _standUpDuration: 1.2
   _deathLaunchSpeed: 16
   _deathLaunchUpSpeed: 4.5
   _deathFlightMaxDuration: 1.1
-  _attackDamage: 12
+  _attackDamage: 10
   _attackRange: 3
   _attackCooldown: 1
   _pathUpdateInterval: 0.15
