@@ -70921,7 +70921,7 @@ MonoBehaviour:
   _startupLandIgnoreTime: 0.15
   _stepVolume: 0.65
   _jumpSurfaceVolume: 0.7
-  _jumpEffortVolume: 0.1
+  _jumpEffortVolume: 0.3
   _landVolume: 0.75
   _wallBounceVolume: 0.85
   _slideMaxVolume: 0.7

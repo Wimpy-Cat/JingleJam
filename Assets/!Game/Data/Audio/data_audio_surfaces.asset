@@ -20,10 +20,12 @@ MonoBehaviour:
   - _surfaceType: 0
     _footstepClips:
     - {fileID: 8300000, guid: 233050135842e044ea8587d35266b1a2, type: 3}
-    _jumpClips: []
+    _jumpClips:
+    - {fileID: 8300000, guid: 60a1011acbcc4ed4e84128eed6fc5e2f, type: 3}
     _landClips: []
-    _slideLoopClip: {fileID: 0}
-    _wallBounceClips: []
+    _slideLoopClip: {fileID: 8300000, guid: bd58a34617b7c25488e5f2a07eee53c3, type: 3}
+    _wallBounceClips:
+    - {fileID: 8300000, guid: 60a1011acbcc4ed4e84128eed6fc5e2f, type: 3}
   - _surfaceType: 1
     _footstepClips:
     - {fileID: 8300000, guid: 7ccd64c159ec14943ac4e5b1bbbb5a7e, type: 3}

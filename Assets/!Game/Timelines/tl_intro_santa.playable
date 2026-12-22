@@ -181,7 +181,7 @@ MonoBehaviour:
   - {fileID: 4251665982834403144}
   - {fileID: 76181967432231542}
   - {fileID: -5640897236516215250}
-  m_FixedDuration: 11.716666666666667
+  m_FixedDuration: 16.916666666666668
   m_EditorSettings:
     m_Framerate: 60
     m_ScenePreview: 1

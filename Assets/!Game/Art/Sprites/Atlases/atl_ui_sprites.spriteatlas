@@ -54,10 +54,13 @@ SpriteAtlas:
     - d99f1590f9329164c940522b10e9ccbd: 21300000
     - ad3747a14a47f8d4498af8f18e0e9662: 21300000
     - 1ccc4fa11048fab4c9b29ba5f9975116: 21300000
+    - 6dd175f3dfbfcf64fbe5a4a781307a1f: 21300000
     - d33540045b91b044da83ae0a10d899ca: 21300000
     - 3290e554749faf44794063f2c3c11346: 21300000
     - d971f1948b358904bb56761a414b017f: 21300000
+    - 9b829ba4dbe403947ae1d491e94f14ef: 21300000
     - 045c87f4eaf700e469f6589485182124: 21300000
+    - 30d1ccf498876db428141fb1fad9d629: 21300000
     - 8b0290354e3a3294daa59a85e7ebb70d: 21300000
     - 767f3085c23113a419d58fd199da1622: 21300000
     - f01a7695a3f4570448f724320789147f: 21300000
@@ -85,10 +88,13 @@ SpriteAtlas:
   - {fileID: 21300000, guid: d99f1590f9329164c940522b10e9ccbd, type: 3}
   - {fileID: 21300000, guid: ad3747a14a47f8d4498af8f18e0e9662, type: 3}
   - {fileID: 21300000, guid: 1ccc4fa11048fab4c9b29ba5f9975116, type: 3}
+  - {fileID: 21300000, guid: 6dd175f3dfbfcf64fbe5a4a781307a1f, type: 3}
   - {fileID: 21300000, guid: d33540045b91b044da83ae0a10d899ca, type: 3}
   - {fileID: 21300000, guid: 3290e554749faf44794063f2c3c11346, type: 3}
   - {fileID: 21300000, guid: d971f1948b358904bb56761a414b017f, type: 3}
+  - {fileID: 21300000, guid: 9b829ba4dbe403947ae1d491e94f14ef, type: 3}
   - {fileID: 21300000, guid: 045c87f4eaf700e469f6589485182124, type: 3}
+  - {fileID: 21300000, guid: 30d1ccf498876db428141fb1fad9d629, type: 3}
   - {fileID: 21300000, guid: 8b0290354e3a3294daa59a85e7ebb70d, type: 3}
   - {fileID: 21300000, guid: 767f3085c23113a419d58fd199da1622, type: 3}
   - {fileID: 21300000, guid: f01a7695a3f4570448f724320789147f, type: 3}
@@ -115,10 +121,13 @@ SpriteAtlas:
   - spr_weapon_rocket_launcher
   - spr_weapon_revolver
   - spr_weapon_minigun
+  - 5283161880253899933 (2)
   - spr_weapon_shotgun
   - spr_weapon_skin_gl_graffiti
   - spr_weapon_rifle
+  - 5283161880253900024
   - spr_text_stone_column_04
+  - 5285409101632448976 (1)
   - spr_weapon_grenade_launcher
   - spr_text_stone_column_06
   - spr_text_stone_column_08
