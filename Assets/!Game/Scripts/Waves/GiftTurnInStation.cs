@@ -13,6 +13,7 @@ public class GiftTurnInStation : MonoBehaviour, IInteractable
     [Header("Drop Settings")]
     [SerializeField] private Transform _playerTransform;
     [SerializeField] private Transform _chestDropPoint;
+    [SerializeField] private Transform _chestDropPointBack;
     [SerializeField] private float _dropDistanceInFront = 2.6f;
     [SerializeField] private float _groundY;
     [SerializeField] private float _groundClearanceOffset = 0.01f;
@@ -110,8 +111,9 @@ public class GiftTurnInStation : MonoBehaviour, IInteractable
         }
 
         forward.Normalize();
-        Vector3 dropPosition = _chestDropPoint != null
-            ? new Vector3(_chestDropPoint.position.x, SampleGroundY(_chestDropPoint.position), _chestDropPoint.position.z)
+        Transform selectedDropPoint = ResolveDropPoint();
+        Vector3 dropPosition = selectedDropPoint != null
+            ? new Vector3(selectedDropPoint.position.x, SampleGroundY(selectedDropPoint.position), selectedDropPoint.position.z)
             : FindClearDropPosition(forward);
         Vector3 lookDir = _playerTransform.position - dropPosition;
         lookDir.y = 0f;
@@ -157,6 +159,23 @@ public class GiftTurnInStation : MonoBehaviour, IInteractable
         fallbackPos = PushAwayFromObstacle(fallbackPos, _treeGiftDisplay.transform.position, _treeAvoidRadius);
         fallbackPos.y = SampleGroundY(fallbackPos);
         return fallbackPos;
+    }
+
+    private Transform ResolveDropPoint()
+    {
+        if (_chestDropPoint == null)
+        {
+            return _chestDropPointBack;
+        }
+
+        if (_chestDropPointBack == null)
+        {
+            return _chestDropPoint;
+        }
+
+        float frontSqr = HorizontalSqrDistance(_playerTransform.position, _chestDropPoint.position);
+        float backSqr = HorizontalSqrDistance(_playerTransform.position, _chestDropPointBack.position);
+        return backSqr < frontSqr ? _chestDropPointBack : _chestDropPoint;
     }
 
     private float SampleGroundY(Vector3 worldPos)

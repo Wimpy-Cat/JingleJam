@@ -80,6 +80,7 @@ public class DeathScreenUi : MonoBehaviour
 
         _isTransitioning = true;
         _canvasGroup.interactable = false;
+        Time.timeScale = 1f;
         ScreenFader.LoadSceneWithFade(SceneManager.GetActiveScene().name);
     }
 
@@ -92,6 +93,7 @@ public class DeathScreenUi : MonoBehaviour
 
         _isTransitioning = true;
         _canvasGroup.interactable = false;
+        Time.timeScale = 1f;
         ScreenFader.LoadSceneWithFade(_menuSceneName);
     }
 

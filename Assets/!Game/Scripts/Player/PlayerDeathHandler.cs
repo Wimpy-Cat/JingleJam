@@ -9,6 +9,7 @@ public class PlayerDeathHandler : MonoBehaviour
     [SerializeField] private DeathScreenUi _deathScreenUi;
 
     [Header("Player Controls")]
+    [SerializeField] private PlayerMovement _playerMovement;
     [SerializeField] private PlayerCameraController _cameraController;
     [SerializeField] private PlayerWeaponController _weaponController;
     [SerializeField] private PlayerMeleeAttacker _meleeAttacker;
@@ -42,6 +43,11 @@ public class PlayerDeathHandler : MonoBehaviour
 
     private async void ShowDeathScreenAsync()
     {
+        if (_playerMovement != null)
+        {
+            _playerMovement.enabled = false;
+        }
+
         _cameraController.SetUiBlocked(true);
         _weaponController.SetUiBlocked(true);
         _meleeAttacker.SetUiBlocked(true);
@@ -59,6 +65,7 @@ public class PlayerDeathHandler : MonoBehaviour
             }
         }
 
+        Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         _deathScreenUi.Show(_giftWallet.TotalCollected);

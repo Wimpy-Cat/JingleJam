@@ -18,9 +18,17 @@ public class WeaponChestAnimator : MonoBehaviour
     [SerializeField] private float _weaponHoverHeight = 1.05f;
     [SerializeField] private float _weaponSpinSpeed = 110f;
 
+    [Header("Collision")]
+    [SerializeField] private Collider[] _solidColliders;
+    [SerializeField] private LayerMask _playerLayerMask;
+    [SerializeField] private Vector3 _playerClearanceHalfExtents = new Vector3(1.95f, 1.0f, 1.0f);
+    [SerializeField] private Vector3 _playerClearanceOffset = new Vector3(0f, 0.8f, 0f);
+
+    private readonly Collider[] _playerOverlapBuffer = new Collider[2];
     private Quaternion _lidClosedRotation;
     private Vector3 _weaponSlotBaseLocalPos;
     private bool _isSpinning;
+    private bool _pendingSolidEnable;
 
     private void Awake()
     {
@@ -30,6 +38,12 @@ public class WeaponChestAnimator : MonoBehaviour
 
     private void Update()
     {
+        if (_pendingSolidEnable && !IsPlayerInsideChest())
+        {
+            SetSolidCollidersEnabled(true);
+            _pendingSolidEnable = false;
+        }
+
         if (!_isSpinning)
         {
             return;
@@ -41,6 +55,8 @@ public class WeaponChestAnimator : MonoBehaviour
     public void PrepareForDrop(Vector3 landingPosition, Quaternion facingRotation)
     {
         _isSpinning = false;
+        _pendingSolidEnable = false;
+        SetSolidCollidersEnabled(false);
         _lidTransform.localRotation = _lidClosedRotation;
         _weaponSlotTransform.localPosition = _weaponSlotBaseLocalPos;
         _weaponSlotTransform.localRotation = Quaternion.identity;
@@ -67,6 +83,7 @@ public class WeaponChestAnimator : MonoBehaviour
         }
 
         _chestRootTransform.position = landingPosition;
+        _pendingSolidEnable = true;
 
         if (_openDelay > 0f)
         {
@@ -108,5 +125,27 @@ public class WeaponChestAnimator : MonoBehaviour
 
         _weaponSlotTransform.localPosition = riseTarget;
         _isSpinning = true;
+    }
+
+    private void SetSolidCollidersEnabled(bool isEnabled)
+    {
+        for (int i = 0; i < _solidColliders.Length; i++)
+        {
+            _solidColliders[i].enabled = isEnabled;
+        }
+    }
+
+    private bool IsPlayerInsideChest()
+    {
+        Vector3 worldCenter = _chestRootTransform.TransformPoint(_playerClearanceOffset);
+        int hitCount = Physics.OverlapBoxNonAlloc(
+            worldCenter,
+            _playerClearanceHalfExtents,
+            _playerOverlapBuffer,
+            _chestRootTransform.rotation,
+            _playerLayerMask,
+            QueryTriggerInteraction.Ignore);
+
+        return hitCount > 0;
     }
 }

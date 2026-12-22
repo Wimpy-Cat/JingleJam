@@ -682,13 +682,17 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2329969440178998060, guid: a05ebf8e009720741bc0b94c60af15d6, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 0bacc086d1033974eba304b85b1ad685, type: 2}
+    - target: {fileID: -2329969440178998060, guid: a05ebf8e009720741bc0b94c60af15d6, type: 3}
       propertyPath: m_UpdateWhenOffscreen
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -2329969440178998060, guid: a05ebf8e009720741bc0b94c60af15d6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 7303bf5321a936d458e261f361d3d8b7, type: 2}
+      objectReference: {fileID: 2100000, guid: c18124be8dd16e045b3f171ca30d5ce3, type: 2}
     - target: {fileID: -2294735789494257598, guid: a05ebf8e009720741bc0b94c60af15d6, type: 3}
       propertyPath: m_Layer
       value: 8

@@ -43,6 +43,8 @@ public class PlayerCameraController : MonoBehaviour
     {
         GameSettings.EnsureLoaded();
         _playerCamera.fieldOfView = _config.BaseFov;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void Update()
@@ -63,6 +65,11 @@ public class PlayerCameraController : MonoBehaviour
     private void LateUpdate()
     {
         float deltaTime = Time.deltaTime;
+        if (deltaTime <= 0f)
+        {
+            return;
+        }
+
         UpdateCameraHeight(deltaTime);
         UpdateCameraShake(deltaTime);
         UpdateCameraTilt(deltaTime);
@@ -81,6 +88,8 @@ public class PlayerCameraController : MonoBehaviour
 
         if (isBlocked)
         {
+            _shakeTimer = 0f;
+            _shakeOffset = Vector3.zero;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             return;
