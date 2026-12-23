@@ -1,7 +1,10 @@
 {
   "name": "CoopGame.Editor",
   "rootNamespace": "CoopGame.Editor",
-  "references": [],
+  "references": [
+    "CoopGame",
+    "Unity.AI.Navigation"
+  ],
   "includePlatforms": [
     "Editor"
   ],
