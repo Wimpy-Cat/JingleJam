@@ -115,11 +115,10 @@ public class GiftTurnInStation : MonoBehaviour, IInteractable
         Vector3 dropPosition = selectedDropPoint != null
             ? new Vector3(selectedDropPoint.position.x, SampleGroundY(selectedDropPoint.position), selectedDropPoint.position.z)
             : FindClearDropPosition(forward);
-        Vector3 lookDir = _playerTransform.position - dropPosition;
-        lookDir.y = 0f;
-        Quaternion facingRotation = lookDir.sqrMagnitude > 0.001f
-            ? Quaternion.LookRotation(lookDir.normalized, Vector3.up)
-            : Quaternion.LookRotation(-forward, Vector3.up);
+        Quaternion facingRotation = selectedDropPoint != null
+            ? selectedDropPoint.rotation
+            : Quaternion.identity;
+        ;
 
         _chestController.StartDropSequence(dropPosition, facingRotation, rewardWeapon, rolledSkin);
         RefreshVisualState();

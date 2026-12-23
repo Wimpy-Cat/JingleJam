@@ -18,6 +18,10 @@ public class WeaponChestAnimator : MonoBehaviour
     [SerializeField] private float _weaponHoverHeight = 1.05f;
     [SerializeField] private float _weaponSpinSpeed = 110f;
 
+    [Header("Orientation")]
+    [SerializeField] private float _chestYawOffset = 180f;
+    [SerializeField] private float _weaponInitialYaw = 90f;
+
     [Header("Collision")]
     [SerializeField] private Collider[] _solidColliders;
     [SerializeField] private LayerMask _playerLayerMask;
@@ -59,8 +63,9 @@ public class WeaponChestAnimator : MonoBehaviour
         SetSolidCollidersEnabled(false);
         _lidTransform.localRotation = _lidClosedRotation;
         _weaponSlotTransform.localPosition = _weaponSlotBaseLocalPos;
-        _weaponSlotTransform.localRotation = Quaternion.identity;
-        _chestRootTransform.SetPositionAndRotation(landingPosition + Vector3.up * _dropHeight, facingRotation);
+        _weaponSlotTransform.localRotation = Quaternion.Euler(0f, _weaponInitialYaw, 0f);
+        Quaternion chestRotation = facingRotation * Quaternion.Euler(0f, _chestYawOffset, 0f);
+        _chestRootTransform.SetPositionAndRotation(landingPosition + Vector3.up * _dropHeight, chestRotation);
     }
 
     public void StopSpinning()

@@ -64,13 +64,15 @@ public class WeaponChestController : MonoBehaviour
         Material skin = _pendingSkin;
         bool storedInLocker = _weaponController.HasBonusWeapon;
 
+        int scaledAmmo = MetaProgression.GetScaledMaxAmmo(weapon);
+
         if (storedInLocker)
         {
-            _lockerStorage.StoreWeapon(weapon, weapon.MaxAmmo, skin);
+            _lockerStorage.StoreWeapon(weapon, scaledAmmo, skin);
         }
         else
         {
-            _weaponController.EquipBonusWeapon(weapon, weapon.MaxAmmo, skin);
+            _weaponController.EquipBonusWeapon(weapon, scaledAmmo, skin);
         }
 
         ResetChest();
