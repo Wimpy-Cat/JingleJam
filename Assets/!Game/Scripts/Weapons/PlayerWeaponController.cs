@@ -105,7 +105,7 @@ public class PlayerWeaponController : MonoBehaviour
 
     public void EquipWeapon(WeaponConfig newWeapon)
     {
-        int ammo = newWeapon.InfiniteAmmo ? -1 : newWeapon.MaxAmmo;
+        int ammo = MetaProgression.GetScaledMaxAmmo(newWeapon);
         ApplyWeaponState(newWeapon, ammo);
     }
 
@@ -190,13 +190,14 @@ public class PlayerWeaponController : MonoBehaviour
     {
         if (_bonusWeapon != null && !_bonusWeapon.InfiniteAmmo)
         {
-            _bonusAmmo = _bonusWeapon.MaxAmmo;
+            _bonusAmmo = MetaProgression.GetScaledMaxAmmo(_bonusWeapon);
         }
 
         if (_currentWeapon != null && !_currentWeapon.InfiniteAmmo)
         {
-            _currentAmmo = _currentWeapon.MaxAmmo;
-            AmmoChanged?.Invoke(_currentAmmo, _currentWeapon.MaxAmmo);
+            int scaledMax = MetaProgression.GetScaledMaxAmmo(_currentWeapon);
+            _currentAmmo = scaledMax;
+            AmmoChanged?.Invoke(_currentAmmo, scaledMax);
         }
     }
 
@@ -211,7 +212,7 @@ public class PlayerWeaponController : MonoBehaviour
         _semiAutoFireQueued = false;
 
         WeaponEquipped?.Invoke(_currentWeapon);
-        AmmoChanged?.Invoke(_currentAmmo, _currentWeapon.MaxAmmo);
+        AmmoChanged?.Invoke(_currentAmmo, MetaProgression.GetScaledMaxAmmo(_currentWeapon));
     }
 
     private void HandleSlot1Pressed()
@@ -337,6 +338,7 @@ public class PlayerWeaponController : MonoBehaviour
         thrownGo.transform.position = spawnPos;
         thrownGo.transform.rotation = Quaternion.LookRotation(direction);
 
+        float damageMult = MetaProgression.DamageMultiplier;
         ThrownWeaponProjectile projectile = thrownGo.AddComponent<ThrownWeaponProjectile>();
         projectile.Initialize(
             weapon,
@@ -346,8 +348,8 @@ public class PlayerWeaponController : MonoBehaviour
             _throwUpwardBoost,
             _throwGravity,
             _throwHitRadius,
-            _minThrowDamage,
-            _maxThrowDamage,
+            _minThrowDamage * damageMult,
+            _maxThrowDamage * damageMult,
             _minThrowKnockback,
             _maxThrowKnockback,
             _throwHitMask,
@@ -440,7 +442,7 @@ public class PlayerWeaponController : MonoBehaviour
                 if (closestHit.collider.TryGetComponent(out IDamageable damageable))
                 {
                     DamageInfo info = new DamageInfo(
-                        _currentWeapon.Damage,
+                        _currentWeapon.Damage * MetaProgression.DamageMultiplier,
                         closestHit.point,
                         closestHit.normal,
                         shotDirection * _currentWeapon.KnockbackImpulse,

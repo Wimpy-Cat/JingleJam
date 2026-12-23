@@ -5,6 +5,7 @@ public class Health : MonoBehaviour, IDamageable
 {
     [Header("Settings")]
     [SerializeField] private float _maxHealth = 100f;
+    [SerializeField] private bool _applyMetaHealthUpgrade;
 
     public event Action<DamageInfo> Damaged;
     public event Action<float> Healed;
@@ -22,6 +23,11 @@ public class Health : MonoBehaviour, IDamageable
 
     private void Awake()
     {
+        if (_applyMetaHealthUpgrade)
+        {
+            _maxHealth = Mathf.RoundToInt(_maxHealth * MetaProgression.HealthMultiplier);
+        }
+
         _currentHealth = _maxHealth;
         _isDead = false;
     }

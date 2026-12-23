@@ -73,6 +73,11 @@ public class MusicController : MonoBehaviour
             return;
         }
 
+        if (!_waveController.IsInitialized)
+        {
+            return;
+        }
+
         if (_waveController.CurrentPhase == WavePhase.Intermission)
         {
             StartTrack(_hubSource);

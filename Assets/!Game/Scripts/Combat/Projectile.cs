@@ -194,7 +194,7 @@ public class Projectile : MonoBehaviour
                 float falloff = 1f - Mathf.Clamp01(distance / _config.ExplosionRadius) * 0.5f;
 
                 DamageInfo info = new DamageInfo(
-                    _config.Damage * falloff,
+                    _config.Damage * MetaProgression.DamageMultiplier * falloff,
                     center,
                     -dir,
                     dir * (_config.KnockbackImpulse * falloff),
@@ -218,7 +218,7 @@ public class Projectile : MonoBehaviour
                 : transform.forward;
 
             DamageInfo info = new DamageInfo(
-                _config.Damage,
+                _config.Damage * MetaProgression.DamageMultiplier,
                 hitPoint,
                 hitNormal,
                 dir * _config.KnockbackImpulse,

@@ -35,6 +35,7 @@ public class WaveController : MonoBehaviour
     public WavePhase CurrentPhase => _currentPhase;
     public int CurrentWave => _currentWave;
     public float PhaseTimer => _phaseTimer;
+    public bool IsInitialized => _isInitialized;
 
     private void OnEnable()
     {

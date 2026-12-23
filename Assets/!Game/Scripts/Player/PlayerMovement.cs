@@ -193,7 +193,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         Vector3 horizontalVelocity = new Vector3(_velocity.x, 0f, _velocity.z);
-        float targetMaxSpeed = _config.RunSpeed * maxSpeedMultiplier;
+        float targetMaxSpeed = _config.RunSpeed * maxSpeedMultiplier * MetaProgression.SpeedMultiplier;
 
         if (wishDirection.sqrMagnitude > 0.01f)
         {
@@ -222,7 +222,8 @@ public class PlayerMovement : MonoBehaviour
         }
 
         Vector3 horizontalVelocity = new Vector3(_velocity.x, 0f, _velocity.z);
-        float effectiveAirCap = _config.AirSpeedCap * weightSpeedMultiplier;
+        float speedMeta = MetaProgression.SpeedMultiplier;
+        float effectiveAirCap = _config.AirSpeedCap * weightSpeedMultiplier * speedMeta;
         float currentSpeedInWishDir = Vector3.Dot(horizontalVelocity, wishDirection);
         float addSpeed = effectiveAirCap - currentSpeedInWishDir;
 
@@ -240,9 +241,10 @@ public class PlayerMovement : MonoBehaviour
         horizontalVelocity += wishDirection * accelSpeed;
 
         float newSpeed = horizontalVelocity.magnitude;
-        if (newSpeed > _config.MaxHorizontalSpeed)
+        float maxHorizontalSpeed = _config.MaxHorizontalSpeed * speedMeta;
+        if (newSpeed > maxHorizontalSpeed)
         {
-            horizontalVelocity *= _config.MaxHorizontalSpeed / newSpeed;
+            horizontalVelocity *= maxHorizontalSpeed / newSpeed;
         }
 
         _velocity.x = horizontalVelocity.x;

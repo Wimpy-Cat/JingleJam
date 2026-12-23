@@ -83,7 +83,7 @@ public class PlayerMeleeAttacker : MonoBehaviour
             {
                 isDamageableHit = true;
                 DamageInfo info = new DamageInfo(
-                    _meleeWeapon.Damage,
+                    _meleeWeapon.Damage * MetaProgression.DamageMultiplier,
                     hit.point,
                     hit.normal,
                     direction * _meleeWeapon.KnockbackImpulse,
