@@ -11521,7 +11521,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 7b7b3a87ef0635048b5e1d1ca28945c3, type: 3}
   _menuTargetVolume: 0.1
   _waveTargetVolume: 0.25
-  _hubTargetVolume: 0.1
+  _hubTargetVolume: 0.7
   _fadeInDuration: 1.5
   _fadeOutDuration: 1.5
 --- !u!4 &311268737 stripped
@@ -45209,6 +45209,8 @@ MonoBehaviour:
   _weaponRiseDuration: 0.55
   _weaponHoverHeight: 1.05
   _weaponSpinSpeed: 110
+  _chestYawOffset: 180
+  _weaponInitialYaw: 90
   _solidColliders:
   - {fileID: 2046198164}
   - {fileID: 2046198163}

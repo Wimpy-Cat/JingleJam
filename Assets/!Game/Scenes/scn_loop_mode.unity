@@ -2383,6 +2383,8 @@ MonoBehaviour:
   _weaponRiseDuration: 0.55
   _weaponHoverHeight: 1.05
   _weaponSpinSpeed: 110
+  _chestYawOffset: 180
+  _weaponInitialYaw: 90
   _solidColliders:
   - {fileID: 2046198164}
   - {fileID: 2046198163}
