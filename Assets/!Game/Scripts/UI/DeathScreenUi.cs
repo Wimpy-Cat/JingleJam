@@ -12,6 +12,7 @@ public class DeathScreenUi : MonoBehaviour
     [SerializeField] private CanvasGroup _canvasGroup;
     [SerializeField] private TMP_Text _giftsCollectedText;
     [SerializeField] private TMP_Text _enemiesKilledText;
+    [SerializeField] private TMP_Text _coinsEarnedText;
     [SerializeField] private Button _restartButton;
     [SerializeField] private Button _menuButton;
 
@@ -60,8 +61,19 @@ public class DeathScreenUi : MonoBehaviour
         _canvasGroup.interactable = false;
         _canvasGroup.blocksRaycasts = true;
 
+        int earnedCoins = _enemiesKilled * MetaProgression.CoinsPerKill;
+        MetaProgression.AddCoins(earnedCoins);
+
         SetCounterText(_giftsCollectedText, totalGiftsCollected);
         SetCounterText(_enemiesKilledText, _enemiesKilled);
+
+        if (_coinsEarnedText != null)
+        {
+            _sb.Clear();
+            _sb.Append('+');
+            _sb.Append(earnedCoins);
+            _coinsEarnedText.SetText(_sb);
+        }
 
         FadeInAsync();
     }

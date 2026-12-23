@@ -413,6 +413,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   _maxHealth: 100
+  _applyMetaHealthUpgrade: 1
 --- !u!114 &5318860512881979990
 MonoBehaviour:
   m_ObjectHideFlags: 0

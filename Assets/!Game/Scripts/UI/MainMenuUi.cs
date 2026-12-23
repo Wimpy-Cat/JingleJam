@@ -9,23 +9,34 @@ using UnityEngine.UI;
 public class MainMenuUi : MonoBehaviour
 {
     [Header("Scene Loading")]
-    [SerializeField] private string _gameSceneName = "scn_scenes";
+    [SerializeField] private string _storySceneName = "scn_scenes";
+    [SerializeField] private string _endlessSceneName = "scn_loop_mode";
 
     [Header("Audio (Optional Mixer)")]
     [SerializeField] private AudioMixer _audioMixer;
 
     [Header("Panels")]
     [SerializeField] private GameObject _mainPanel;
+    [SerializeField] private GameObject _modeSelectPanel;
+    [SerializeField] private GameObject _shopPanel;
+    [SerializeField] private MetaShopUi _shopUi;
     [SerializeField] private GameObject _settingsPanel;
     [SerializeField] private GameObject _creditsPanel;
     [SerializeField] private CreditsScroller _creditsScroller;
 
     [Header("Main Buttons")]
     [SerializeField] private Button _playButton;
+    [SerializeField] private Button _shopButton;
     [SerializeField] private Button _settingsButton;
     [SerializeField] private Button _creditsButton;
 
+    [Header("Mode Select Buttons")]
+    [SerializeField] private Button _storyModeButton;
+    [SerializeField] private Button _endlessModeButton;
+    [SerializeField] private Button _modeSelectBackButton;
+
     [Header("Back / Utility Buttons")]
+    [SerializeField] private Button _shopBackButton;
     [SerializeField] private Button _settingsBackButton;
     [SerializeField] private Button _resetDefaultsButton;
     [SerializeField] private Button _creditsBackButton;
@@ -58,10 +69,16 @@ public class MainMenuUi : MonoBehaviour
 
     private void OnEnable()
     {
-        _playButton.onClick.AddListener(HandlePlayClicked);
+        _playButton.onClick.AddListener(ShowModeSelectPanel);
+        _shopButton.onClick.AddListener(ShowShopPanel);
         _settingsButton.onClick.AddListener(ShowSettingsPanel);
         _creditsButton.onClick.AddListener(ShowCreditsPanel);
 
+        _storyModeButton.onClick.AddListener(HandleStoryModeClicked);
+        _endlessModeButton.onClick.AddListener(HandleEndlessModeClicked);
+        _modeSelectBackButton.onClick.AddListener(ShowMainPanel);
+
+        _shopBackButton.onClick.AddListener(ShowMainPanel);
         _settingsBackButton.onClick.AddListener(HandleSettingsBackClicked);
         _resetDefaultsButton.onClick.AddListener(HandleResetDefaultsClicked);
         _creditsBackButton.onClick.AddListener(ShowMainPanel);
@@ -93,10 +110,16 @@ public class MainMenuUi : MonoBehaviour
 
     private void OnDisable()
     {
-        _playButton.onClick.RemoveListener(HandlePlayClicked);
+        _playButton.onClick.RemoveListener(ShowModeSelectPanel);
+        _shopButton.onClick.RemoveListener(ShowShopPanel);
         _settingsButton.onClick.RemoveListener(ShowSettingsPanel);
         _creditsButton.onClick.RemoveListener(ShowCreditsPanel);
 
+        _storyModeButton.onClick.RemoveListener(HandleStoryModeClicked);
+        _endlessModeButton.onClick.RemoveListener(HandleEndlessModeClicked);
+        _modeSelectBackButton.onClick.RemoveListener(ShowMainPanel);
+
+        _shopBackButton.onClick.RemoveListener(ShowMainPanel);
         _settingsBackButton.onClick.RemoveListener(HandleSettingsBackClicked);
         _resetDefaultsButton.onClick.RemoveListener(HandleResetDefaultsClicked);
         _creditsBackButton.onClick.RemoveListener(ShowMainPanel);
@@ -108,19 +131,52 @@ public class MainMenuUi : MonoBehaviour
         _invertYToggle.onValueChanged.RemoveListener(HandleInvertYChanged);
     }
 
-    private void HandlePlayClicked()
+    private void HandleStoryModeClicked()
+    {
+        LoadGameScene(_storySceneName);
+    }
+
+    private void HandleEndlessModeClicked()
+    {
+        LoadGameScene(_endlessSceneName);
+    }
+
+    private void LoadGameScene(string sceneName)
     {
         GameSettings.Save();
         Time.timeScale = 1f;
-        ScreenFader.LoadSceneWithFade(_gameSceneName);
+        ScreenFader.LoadSceneWithFade(sceneName);
     }
 
     private void ShowMainPanel()
     {
         _creditsScroller.StopScrolling();
         _mainPanel.SetActive(true);
+        _modeSelectPanel.SetActive(false);
+        _shopPanel.SetActive(false);
         _settingsPanel.SetActive(false);
         _creditsPanel.SetActive(false);
+    }
+
+    private void ShowModeSelectPanel()
+    {
+        _creditsScroller.StopScrolling();
+        _mainPanel.SetActive(false);
+        _modeSelectPanel.SetActive(true);
+        _shopPanel.SetActive(false);
+        _settingsPanel.SetActive(false);
+        _creditsPanel.SetActive(false);
+    }
+
+    private void ShowShopPanel()
+    {
+        _creditsScroller.StopScrolling();
+        _mainPanel.SetActive(false);
+        _modeSelectPanel.SetActive(false);
+        _shopPanel.SetActive(true);
+        _settingsPanel.SetActive(false);
+        _creditsPanel.SetActive(false);
+        _shopUi.Refresh();
     }
 
     private void ShowSettingsPanel()
@@ -128,6 +184,8 @@ public class MainMenuUi : MonoBehaviour
         _creditsScroller.StopScrolling();
         SyncControlsFromSettings();
         _mainPanel.SetActive(false);
+        _modeSelectPanel.SetActive(false);
+        _shopPanel.SetActive(false);
         _settingsPanel.SetActive(true);
         _creditsPanel.SetActive(false);
     }
@@ -135,6 +193,8 @@ public class MainMenuUi : MonoBehaviour
     private void ShowCreditsPanel()
     {
         _mainPanel.SetActive(false);
+        _modeSelectPanel.SetActive(false);
+        _shopPanel.SetActive(false);
         _settingsPanel.SetActive(false);
         _creditsPanel.SetActive(true);
         _creditsScroller.StartScrolling();
