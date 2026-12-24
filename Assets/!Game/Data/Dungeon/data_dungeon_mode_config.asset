@@ -20,6 +20,7 @@ MonoBehaviour:
   - {fileID: 9168110732649607855, guid: 822a189e11a70d84eac888b1fa236955, type: 3}
   - {fileID: 1426909794119698341, guid: 67bcfcb3153773946be7cfc66d96e5c7, type: 3}
   - {fileID: 6099563784075675435, guid: a872a12123c5a124a9d029b8cdaa627b, type: 3}
+  - {fileID: 6508896466443855133, guid: ff395e2b42190364da042a07e82eaef9, type: 3}
   _passageStraightPrefab: {fileID: 1911134643284446180, guid: 54c1659b4e151d540bd67d8e24d338b9, type: 3}
   _passageCornerPrefab: {fileID: 5516065014218789884, guid: 2d724a21941cb4b42aa70e23581cf444, type: 3}
   _passageTJunctionPrefab: {fileID: 8627694242891387556, guid: e5bc842addbcdb54d81b90896442bd0b, type: 3}
