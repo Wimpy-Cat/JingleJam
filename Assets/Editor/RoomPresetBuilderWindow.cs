@@ -53,7 +53,16 @@ public class RoomPresetBuilderWindow : EditorWindow
     {
         if (_config == null)
         {
-            _config = AssetDatabase.LoadAssetAtPath<DungeonModeConfig>("Assets/!Game/Data/data_dungeon_mode_config.asset");
+            _config = AssetDatabase.LoadAssetAtPath<DungeonModeConfig>("Assets/!Game/Data/Dungeon/data_dungeon_mode_config.asset");
+            if (_config == null)
+            {
+                string[] guids = AssetDatabase.FindAssets("t:DungeonModeConfig");
+                if (guids.Length > 0)
+                {
+                    _config = AssetDatabase.LoadAssetAtPath<DungeonModeConfig>(AssetDatabase.GUIDToAssetPath(guids[0]));
+                }
+            }
+
             if (_config != null)
             {
                 _cellSize = _config.CellSize;
@@ -311,6 +320,12 @@ public class RoomPresetBuilderWindow : EditorWindow
         {
             CreateNewRoomPrefab();
         }
+
+        EditorGUILayout.Space(4f);
+        if (GUILayout.Button("Rebuild All Existing Room & Passage Prefabs", GUILayout.Height(26f)))
+        {
+            RebuildAllExistingPrefabs();
+        }
     }
 
     private void LoadFromPrefab(RoomModule prefab)
@@ -374,7 +389,7 @@ public class RoomPresetBuilderWindow : EditorWindow
         }
 
         _createHubTrigger = prefab.transform.Find("trg_hub_zone") != null;
-        _createRoof = HasGeneratedChildPrefix(prefab.transform, "roof_");
+        _createRoof = HasGeneratedChildPrefix(prefab.transform, "roof");
         _createFloor = HasGeneratedChildPrefix(prefab.transform, "floor");
         _createOuterWalls = HasGeneratedChildPrefix(prefab.transform, "wall_");
         if (!_createFloor && !_createOuterWalls)
@@ -382,6 +397,71 @@ public class RoomPresetBuilderWindow : EditorWindow
             _createFloor = true;
             _createOuterWalls = true;
         }
+    }
+
+    [MenuItem("Tools/Loop Mode/Rebuild All Existing Room & Passage Prefabs")]
+    public static void RebuildAllExistingPrefabs()
+    {
+        const string folder = "Assets/!Game/Prefabs/LevelGen";
+        string[] guids = AssetDatabase.FindAssets("t:Prefab", new[] { folder });
+        RoomPresetBuilderWindow tempWindow = CreateInstance<RoomPresetBuilderWindow>();
+        tempWindow._autoAddToPool = false;
+
+        int rebuiltCount = 0;
+        try
+        {
+            for (int i = 0; i < guids.Length; i++)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guids[i]);
+                GameObject prefabAsset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (prefabAsset == null)
+                {
+                    continue;
+                }
+
+                RoomModule module = prefabAsset.GetComponent<RoomModule>();
+                if (module == null)
+                {
+                    continue;
+                }
+
+                if (prefabAsset.name.StartsWith("pf_passage_"))
+                {
+                    if (RebuildPassagePrefab(path, prefabAsset.name, tempWindow._cellSize, tempWindow._doorWidth, tempWindow._wallHeight, tempWindow._wallThickness))
+                    {
+                        rebuiltCount++;
+                    }
+                    continue;
+                }
+
+                tempWindow._targetPrefab = module;
+                tempWindow.LoadFromPrefab(module);
+                tempWindow.UpdateExistingPrefab();
+                rebuiltCount++;
+            }
+        }
+        finally
+        {
+            DestroyImmediate(tempWindow);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log($"[RoomPresetBuilder] Rebuilt {rebuiltCount} room/passage prefabs with merged walls & floors.");
+    }
+
+    private struct Span
+    {
+        public float Start;
+        public float End;
+    }
+
+    private struct GridRect
+    {
+        public int MinX;
+        public int MinY;
+        public int Width;
+        public int Height;
     }
 
     private void CreateNewRoomPrefab()
@@ -395,7 +475,7 @@ public class RoomPresetBuilderWindow : EditorWindow
         GameObject root = new GameObject(cleanName);
         RoomModule module = root.AddComponent<RoomModule>();
 
-        BuildRoomGeometryAndData(root, module, activeCells, originCell);
+        BuildRoomGeometryAndData(root, module, activeCells, originCell, null, null, null, null);
 
         string assetPath = $"{_saveFolder.TrimEnd('/')}/{cleanName}.prefab";
         string uniquePath = AssetDatabase.GenerateUniqueAssetPath(assetPath);
@@ -425,8 +505,13 @@ public class RoomPresetBuilderWindow : EditorWindow
             module = contentsRoot.AddComponent<RoomModule>();
         }
 
+        Material floorMat = SampleMaterial(contentsRoot.transform, "floor");
+        Material wallMat = SampleMaterial(contentsRoot.transform, "wall_h_", "wall_v_", "wall_solid_", "wall_seg_");
+        Material plugMat = SampleMaterial(contentsRoot.transform, "wall_plug_");
+        Material roofMat = SampleMaterial(contentsRoot.transform, "roof");
+
         RemoveGeneratedChildren(contentsRoot.transform);
-        BuildRoomGeometryAndData(contentsRoot, module, activeCells, originCell);
+        BuildRoomGeometryAndData(contentsRoot, module, activeCells, originCell, floorMat, wallMat, plugMat, roofMat);
 
         GameObject savedPrefab = PrefabUtility.SaveAsPrefabAsset(contentsRoot, assetPath);
         PrefabUtility.UnloadPrefabContents(contentsRoot);
@@ -438,7 +523,11 @@ public class RoomPresetBuilderWindow : EditorWindow
     private void FinalizeSavedPrefab(GameObject savedPrefab, string assetPath)
     {
         RoomModule savedModule = savedPrefab.GetComponent<RoomModule>();
-        if (_autoAddToPool && _config != null && savedModule != null)
+        if (_autoAddToPool
+            && _config != null
+            && savedModule != null
+            && savedModule != _config.HubPrefab
+            && !savedModule.name.StartsWith("pf_passage_"))
         {
             AddToConfigPool(_config, savedModule);
         }
@@ -453,48 +542,45 @@ public class RoomPresetBuilderWindow : EditorWindow
         GameObject root,
         RoomModule module,
         List<Vector2Int> activeCells,
-        Vector2Int originCell)
+        Vector2Int originCell,
+        Material floorMat,
+        Material wallMat,
+        Material plugMat,
+        Material roofMat)
     {
         List<Vector2Int> localCells = new List<Vector2Int>(activeCells.Count);
-        List<RoomConnector> connectors = new List<RoomConnector>();
-
         for (int i = 0; i < activeCells.Count; i++)
         {
-            Vector2Int gridCell = activeCells[i];
-            Vector2Int localCell = gridCell - originCell;
-            localCells.Add(localCell);
+            localCells.Add(activeCells[i] - originCell);
+        }
 
-            Vector3 cellCenter = new Vector3(localCell.x * _cellSize, 0f, localCell.y * _cellSize);
-
-            if (_createFloor)
+        if (_createFloor || _createRoof)
+        {
+            List<GridRect> slabs = BuildMergedCellRectangles();
+            for (int i = 0; i < slabs.Count; i++)
             {
-                CreateBox(root.transform, $"floor_{localCell.x}_{localCell.y}", cellCenter + new Vector3(0f, -0.25f, 0f), Quaternion.identity, new Vector3(_cellSize, 0.5f, _cellSize));
-            }
+                GridRect rect = slabs[i];
+                float centerX = ((rect.MinX - originCell.x) + ((rect.Width - 1) * 0.5f)) * _cellSize;
+                float centerZ = ((rect.MinY - originCell.y) + ((rect.Height - 1) * 0.5f)) * _cellSize;
+                Vector3 size = new Vector3(rect.Width * _cellSize, 0.5f, rect.Height * _cellSize);
 
-            if (_createRoof)
-            {
-                CreateBox(root.transform, $"roof_{localCell.x}_{localCell.y}", cellCenter + new Vector3(0f, _wallHeight + 0.25f, 0f), Quaternion.identity, new Vector3(_cellSize, 0.5f, _cellSize));
-            }
-
-            for (int side = 0; side < 4; side++)
-            {
-                Vector2Int neighbor = gridCell + SideDirs[side];
-                if (IsCellActive(neighbor.x, neighbor.y))
+                if (_createFloor)
                 {
-                    continue;
+                    CreateBox(root.transform, $"floor_{i}", new Vector3(centerX, -0.25f, centerZ), Quaternion.identity, size, floorMat);
                 }
 
-                if (_doors[gridCell.x, gridCell.y, side])
+                if (_createRoof)
                 {
-                    RoomConnector connector = BuildDoorSide(root.transform, cellCenter, localCell, side);
-                    connectors.Add(connector);
-                }
-                else if (_createOuterWalls)
-                {
-                    BuildSolidSide(root.transform, cellCenter, localCell, side);
+                    CreateBox(root.transform, $"roof_{i}", new Vector3(centerX, _wallHeight + 0.25f, centerZ), Quaternion.identity, size, roofMat);
                 }
             }
         }
+
+        List<RoomConnector> connectors = new List<RoomConnector>();
+        BuildMergedHorizontalWalls(root.transform, originCell, 0, wallMat, plugMat, connectors);
+        BuildMergedHorizontalWalls(root.transform, originCell, 2, wallMat, plugMat, connectors);
+        BuildMergedVerticalWalls(root.transform, originCell, 1, wallMat, plugMat, connectors);
+        BuildMergedVerticalWalls(root.transform, originCell, 3, wallMat, plugMat, connectors);
 
         if (_createHubTrigger)
         {
@@ -525,6 +611,509 @@ public class RoomPresetBuilderWindow : EditorWindow
         moduleSo.ApplyModifiedPropertiesWithoutUndo();
     }
 
+    private void BuildMergedHorizontalWalls(
+        Transform parent,
+        Vector2Int originCell,
+        int side,
+        Material wallMat,
+        Material plugMat,
+        List<RoomConnector> connectors)
+    {
+        float halfCell = _cellSize * 0.5f;
+        float halfDoor = _doorWidth * 0.5f;
+        int neighborDeltaY = side == 0 ? 1 : -1;
+        Vector3 dir = SideToVector(side);
+        Quaternion rot = Quaternion.Euler(0f, side * 90f, 0f);
+
+        List<Span> spans = new List<Span>(GridSize * 2);
+
+        for (int gy = 0; gy < GridSize; gy++)
+        {
+            spans.Clear();
+            float zCenter = (gy - originCell.y) * _cellSize;
+            float zWall = zCenter + (dir.z * (halfCell - (_wallThickness * 0.5f)));
+            float zConnector = zCenter + (dir.z * halfCell);
+
+            for (int gx = 0; gx < GridSize; gx++)
+            {
+                if (!IsCellActive(gx, gy) || IsCellActive(gx, gy + neighborDeltaY))
+                {
+                    continue;
+                }
+
+                float xCenter = (gx - originCell.x) * _cellSize;
+                float xMin = xCenter - halfCell;
+                float xMax = xCenter + halfCell;
+
+                if (_doors[gx, gy, side])
+                {
+                    RoomConnector connector = CreateConnectorAndPlug(
+                        parent,
+                        new Vector2Int(gx - originCell.x, gy - originCell.y),
+                        side,
+                        new Vector3(xCenter, 0f, zConnector),
+                        new Vector3(xCenter, _wallHeight * 0.5f, zWall),
+                        rot,
+                        plugMat);
+                    connectors.Add(connector);
+
+                    if (_createOuterWalls)
+                    {
+                        float segAEnd = xCenter - halfDoor;
+                        if (segAEnd - xMin > 0.001f)
+                        {
+                            spans.Add(new Span { Start = xMin, End = segAEnd });
+                        }
+
+                        float segBStart = xCenter + halfDoor;
+                        if (xMax - segBStart > 0.001f)
+                        {
+                            spans.Add(new Span { Start = segBStart, End = xMax });
+                        }
+                    }
+                }
+                else if (_createOuterWalls)
+                {
+                    spans.Add(new Span { Start = xMin, End = xMax });
+                }
+            }
+
+            MergeAdjacentSpans(spans);
+            for (int i = 0; i < spans.Count; i++)
+            {
+                float length = spans[i].End - spans[i].Start;
+                float midX = (spans[i].Start + spans[i].End) * 0.5f;
+                CreateBox(
+                    parent,
+                    $"wall_h_{side}_{gy}_{i}",
+                    new Vector3(midX, _wallHeight * 0.5f, zWall),
+                    rot,
+                    new Vector3(length, _wallHeight, _wallThickness),
+                    wallMat);
+            }
+        }
+    }
+
+    private void BuildMergedVerticalWalls(
+        Transform parent,
+        Vector2Int originCell,
+        int side,
+        Material wallMat,
+        Material plugMat,
+        List<RoomConnector> connectors)
+    {
+        float halfCell = _cellSize * 0.5f;
+        float halfDoor = _doorWidth * 0.5f;
+        int neighborDeltaX = side == 1 ? 1 : -1;
+        Vector3 dir = SideToVector(side);
+        Quaternion rot = Quaternion.Euler(0f, side * 90f, 0f);
+
+        List<Span> spans = new List<Span>(GridSize * 2);
+
+        for (int gx = 0; gx < GridSize; gx++)
+        {
+            spans.Clear();
+            float xCenter = (gx - originCell.x) * _cellSize;
+            float xWall = xCenter + (dir.x * (halfCell - (_wallThickness * 0.5f)));
+            float xConnector = xCenter + (dir.x * halfCell);
+
+            for (int gy = 0; gy < GridSize; gy++)
+            {
+                if (!IsCellActive(gx, gy) || IsCellActive(gx + neighborDeltaX, gy))
+                {
+                    continue;
+                }
+
+                float zCenter = (gy - originCell.y) * _cellSize;
+                bool trimSouth = _createOuterWalls && !IsCellActive(gx, gy - 1);
+                bool trimNorth = _createOuterWalls && !IsCellActive(gx, gy + 1);
+                float zMin = zCenter - halfCell + (trimSouth ? _wallThickness : 0f);
+                float zMax = zCenter + halfCell - (trimNorth ? _wallThickness : 0f);
+
+                if (_doors[gx, gy, side])
+                {
+                    RoomConnector connector = CreateConnectorAndPlug(
+                        parent,
+                        new Vector2Int(gx - originCell.x, gy - originCell.y),
+                        side,
+                        new Vector3(xConnector, 0f, zCenter),
+                        new Vector3(xWall, _wallHeight * 0.5f, zCenter),
+                        rot,
+                        plugMat);
+                    connectors.Add(connector);
+
+                    if (_createOuterWalls)
+                    {
+                        float segAEnd = Mathf.Min(zMax, zCenter - halfDoor);
+                        if (segAEnd - zMin > 0.001f)
+                        {
+                            spans.Add(new Span { Start = zMin, End = segAEnd });
+                        }
+
+                        float segBStart = Mathf.Max(zMin, zCenter + halfDoor);
+                        if (zMax - segBStart > 0.001f)
+                        {
+                            spans.Add(new Span { Start = segBStart, End = zMax });
+                        }
+                    }
+                }
+                else if (_createOuterWalls && zMax - zMin > 0.001f)
+                {
+                    spans.Add(new Span { Start = zMin, End = zMax });
+                }
+            }
+
+            MergeAdjacentSpans(spans);
+            for (int i = 0; i < spans.Count; i++)
+            {
+                float length = spans[i].End - spans[i].Start;
+                float midZ = (spans[i].Start + spans[i].End) * 0.5f;
+                CreateBox(
+                    parent,
+                    $"wall_v_{side}_{gx}_{i}",
+                    new Vector3(xWall, _wallHeight * 0.5f, midZ),
+                    rot,
+                    new Vector3(length, _wallHeight, _wallThickness),
+                    wallMat);
+            }
+        }
+    }
+
+    private RoomConnector CreateConnectorAndPlug(
+        Transform parent,
+        Vector2Int localCell,
+        int side,
+        Vector3 connectorPos,
+        Vector3 plugPos,
+        Quaternion rot,
+        Material plugMat)
+    {
+        GameObject plug = null;
+        if (_createOuterWalls)
+        {
+            plug = CreateBox(
+                parent,
+                $"wall_plug_{localCell.x}_{localCell.y}_{side}",
+                plugPos,
+                rot,
+                new Vector3(_doorWidth, _wallHeight, _wallThickness),
+                plugMat);
+            plug.SetActive(false);
+        }
+
+        GameObject connObj = new GameObject($"connector_{localCell.x}_{localCell.y}_{side}");
+        connObj.transform.SetParent(parent, false);
+        connObj.transform.localPosition = connectorPos;
+        connObj.transform.localRotation = rot;
+
+        RoomConnector connector = connObj.AddComponent<RoomConnector>();
+        if (plug != null)
+        {
+            SerializedObject connSo = new SerializedObject(connector);
+            connSo.FindProperty("_wallPlug").objectReferenceValue = plug;
+            connSo.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        return connector;
+    }
+
+    private static void MergeAdjacentSpans(List<Span> spans)
+    {
+        if (spans.Count <= 1)
+        {
+            return;
+        }
+
+        int writeIndex = 0;
+        for (int i = 1; i < spans.Count; i++)
+        {
+            if (Mathf.Abs(spans[writeIndex].End - spans[i].Start) < 0.001f)
+            {
+                Span merged = spans[writeIndex];
+                merged.End = spans[i].End;
+                spans[writeIndex] = merged;
+                continue;
+            }
+
+            writeIndex++;
+            spans[writeIndex] = spans[i];
+        }
+
+        int removeCount = spans.Count - (writeIndex + 1);
+        if (removeCount > 0)
+        {
+            spans.RemoveRange(writeIndex + 1, removeCount);
+        }
+    }
+
+    private List<GridRect> BuildMergedCellRectangles()
+    {
+        bool[,] covered = new bool[GridSize, GridSize];
+        List<GridRect> rects = new List<GridRect>();
+
+        for (int gy = 0; gy < GridSize; gy++)
+        {
+            for (int gx = 0; gx < GridSize; gx++)
+            {
+                if (!_cells[gx, gy] || covered[gx, gy])
+                {
+                    continue;
+                }
+
+                int width = 1;
+                while (gx + width < GridSize && _cells[gx + width, gy] && !covered[gx + width, gy])
+                {
+                    width++;
+                }
+
+                int height = 1;
+                while (gy + height < GridSize)
+                {
+                    bool rowValid = true;
+                    for (int x = gx; x < gx + width; x++)
+                    {
+                        if (!_cells[x, gy + height] || covered[x, gy + height])
+                        {
+                            rowValid = false;
+                            break;
+                        }
+                    }
+
+                    if (!rowValid)
+                    {
+                        break;
+                    }
+
+                    height++;
+                }
+
+                for (int y = gy; y < gy + height; y++)
+                {
+                    for (int x = gx; x < gx + width; x++)
+                    {
+                        covered[x, y] = true;
+                    }
+                }
+
+                rects.Add(new GridRect
+                {
+                    MinX = gx,
+                    MinY = gy,
+                    Width = width,
+                    Height = height
+                });
+            }
+        }
+
+        return rects;
+    }
+
+    private static bool RebuildPassagePrefab(
+        string assetPath,
+        string prefabName,
+        float cellSize,
+        float doorWidth,
+        float wallHeight,
+        float wallThickness)
+    {
+        int[] openSides;
+        if (prefabName == "pf_passage_straight")
+        {
+            openSides = new[] { 0, 2 };
+        }
+        else if (prefabName == "pf_passage_corner")
+        {
+            openSides = new[] { 0, 1 };
+        }
+        else if (prefabName == "pf_passage_t")
+        {
+            openSides = new[] { 0, 1, 3 };
+        }
+        else if (prefabName == "pf_passage_cross")
+        {
+            openSides = new[] { 0, 1, 2, 3 };
+        }
+        else
+        {
+            return false;
+        }
+
+        GameObject root = PrefabUtility.LoadPrefabContents(assetPath);
+        Material floorMat = SampleMaterial(root.transform, "floor");
+        Material wallMat = SampleMaterial(root.transform, "wall_");
+
+        for (int i = root.transform.childCount - 1; i >= 0; i--)
+        {
+            Transform child = root.transform.GetChild(i);
+            if (child.name.StartsWith("floor")
+                || child.name.StartsWith("wall_")
+                || child.name.StartsWith("connector_"))
+            {
+                DestroyImmediate(child.gameObject);
+            }
+        }
+
+        RoomModule module = root.GetComponent<RoomModule>();
+        if (module == null)
+        {
+            module = root.AddComponent<RoomModule>();
+        }
+
+        float halfCell = cellSize * 0.5f;
+        float halfDoor = doorWidth * 0.5f;
+        float armLen = halfCell - halfDoor;
+
+        HashSet<int> openSet = new HashSet<int>(openSides);
+        List<RoomConnector> connectors = new List<RoomConnector>();
+
+        // Merged non-overlapping floor slabs for passages
+        if (prefabName == "pf_passage_straight")
+        {
+            CreateBox(root.transform, "floor_ns", new Vector3(0f, -0.25f, 0f), Quaternion.identity, new Vector3(doorWidth, 0.5f, cellSize), floorMat);
+        }
+        else if (prefabName == "pf_passage_corner")
+        {
+            float armCenter = halfDoor + (armLen * 0.5f);
+            CreateBox(root.transform, "floor_n", new Vector3(0f, -0.25f, (halfCell - halfDoor) * 0.5f), Quaternion.identity, new Vector3(doorWidth, 0.5f, halfCell + halfDoor), floorMat);
+            CreateBox(root.transform, "floor_e", new Vector3(armCenter, -0.25f, 0f), Quaternion.identity, new Vector3(armLen, 0.5f, doorWidth), floorMat);
+        }
+        else if (prefabName == "pf_passage_t")
+        {
+            float armCenter = halfDoor + (armLen * 0.5f);
+            CreateBox(root.transform, "floor_ew", new Vector3(0f, -0.25f, 0f), Quaternion.identity, new Vector3(cellSize, 0.5f, doorWidth), floorMat);
+            CreateBox(root.transform, "floor_n", new Vector3(0f, -0.25f, armCenter), Quaternion.identity, new Vector3(doorWidth, 0.5f, armLen), floorMat);
+        }
+        else
+        {
+            float armCenter = halfDoor + (armLen * 0.5f);
+            CreateBox(root.transform, "floor_ns", new Vector3(0f, -0.25f, 0f), Quaternion.identity, new Vector3(doorWidth, 0.5f, cellSize), floorMat);
+            CreateBox(root.transform, "floor_w", new Vector3(-armCenter, -0.25f, 0f), Quaternion.identity, new Vector3(armLen, 0.5f, doorWidth), floorMat);
+            CreateBox(root.transform, "floor_e", new Vector3(armCenter, -0.25f, 0f), Quaternion.identity, new Vector3(armLen, 0.5f, doorWidth), floorMat);
+        }
+
+        // Merged non-overlapping walls for passages
+        float wallPosOffset = halfDoor + (wallThickness * 0.5f);
+        float wallY = wallHeight * 0.5f;
+
+        if (prefabName == "pf_passage_straight")
+        {
+            CreateBox(root.transform, "wall_west", new Vector3(-wallPosOffset, wallY, 0f), Quaternion.Euler(0f, 270f, 0f), new Vector3(cellSize, wallHeight, wallThickness), wallMat);
+            CreateBox(root.transform, "wall_east", new Vector3(wallPosOffset, wallY, 0f), Quaternion.Euler(0f, 90f, 0f), new Vector3(cellSize, wallHeight, wallThickness), wallMat);
+        }
+        else if (prefabName == "pf_passage_corner")
+        {
+            float outerWestLen = halfCell + halfDoor + wallThickness;
+            float outerWestCenterZ = (halfCell - (halfDoor + wallThickness)) * 0.5f;
+            CreateBox(root.transform, "wall_outer_west", new Vector3(-wallPosOffset, wallY, outerWestCenterZ), Quaternion.Euler(0f, 270f, 0f), new Vector3(outerWestLen, wallHeight, wallThickness), wallMat);
+
+            float outerSouthLen = halfCell + halfDoor;
+            float outerSouthCenterX = (halfCell - halfDoor) * 0.5f;
+            CreateBox(root.transform, "wall_outer_south", new Vector3(outerSouthCenterX, wallY, -wallPosOffset), Quaternion.Euler(0f, 180f, 0f), new Vector3(outerSouthLen, wallHeight, wallThickness), wallMat);
+
+            BuildTrimmedInnerCorner(root.transform, 1, 1, halfDoor, armLen, wallHeight, wallThickness, wallMat);
+        }
+        else if (prefabName == "pf_passage_t")
+        {
+            CreateBox(root.transform, "wall_south", new Vector3(0f, wallY, -wallPosOffset), Quaternion.Euler(0f, 180f, 0f), new Vector3(cellSize, wallHeight, wallThickness), wallMat);
+            BuildTrimmedInnerCorner(root.transform, -1, 1, halfDoor, armLen, wallHeight, wallThickness, wallMat);
+            BuildTrimmedInnerCorner(root.transform, 1, 1, halfDoor, armLen, wallHeight, wallThickness, wallMat);
+        }
+        else
+        {
+            BuildTrimmedInnerCorner(root.transform, -1, 1, halfDoor, armLen, wallHeight, wallThickness, wallMat);
+            BuildTrimmedInnerCorner(root.transform, 1, 1, halfDoor, armLen, wallHeight, wallThickness, wallMat);
+            BuildTrimmedInnerCorner(root.transform, -1, -1, halfDoor, armLen, wallHeight, wallThickness, wallMat);
+            BuildTrimmedInnerCorner(root.transform, 1, -1, halfDoor, armLen, wallHeight, wallThickness, wallMat);
+        }
+
+        for (int side = 0; side < 4; side++)
+        {
+            if (!openSet.Contains(side))
+            {
+                continue;
+            }
+
+            Vector3 dir = SideToVectorStatic(side);
+            Quaternion rot = Quaternion.Euler(0f, side * 90f, 0f);
+            GameObject connObj = new GameObject($"connector_{side}");
+            connObj.transform.SetParent(root.transform, false);
+            connObj.transform.localPosition = dir * halfCell;
+            connObj.transform.localRotation = rot;
+            connectors.Add(connObj.AddComponent<RoomConnector>());
+        }
+
+        SerializedObject moduleSo = new SerializedObject(module);
+        SerializedProperty cellsProp = moduleSo.FindProperty("_occupiedLocalCells");
+        cellsProp.arraySize = 1;
+        cellsProp.GetArrayElementAtIndex(0).vector2IntValue = Vector2Int.zero;
+
+        SerializedProperty connProp = moduleSo.FindProperty("_connectors");
+        connProp.arraySize = connectors.Count;
+        for (int i = 0; i < connectors.Count; i++)
+        {
+            connProp.GetArrayElementAtIndex(i).objectReferenceValue = connectors[i];
+        }
+
+        moduleSo.ApplyModifiedPropertiesWithoutUndo();
+
+        PrefabUtility.SaveAsPrefabAsset(root, assetPath);
+        PrefabUtility.UnloadPrefabContents(root);
+        return true;
+    }
+
+    private static void BuildTrimmedInnerCorner(
+        Transform parent,
+        int signX,
+        int signZ,
+        float halfDoor,
+        float armLen,
+        float wallHeight,
+        float wallThickness,
+        Material wallMat)
+    {
+        float wallY = wallHeight * 0.5f;
+        float wallOffset = halfDoor + (wallThickness * 0.5f);
+        float horizCenterX = signX * (halfDoor + (armLen * 0.5f));
+        CreateBox(
+            parent,
+            $"wall_corner_h_{signX}_{signZ}",
+            new Vector3(horizCenterX, wallY, signZ * wallOffset),
+            Quaternion.identity,
+            new Vector3(armLen, wallHeight, wallThickness),
+            wallMat);
+
+        float vertLen = Mathf.Max(0.05f, armLen - wallThickness);
+        float vertCenterZ = signZ * (halfDoor + wallThickness + (vertLen * 0.5f));
+        CreateBox(
+            parent,
+            $"wall_corner_v_{signX}_{signZ}",
+            new Vector3(signX * wallOffset, wallY, vertCenterZ),
+            Quaternion.Euler(0f, 90f, 0f),
+            new Vector3(vertLen, wallHeight, wallThickness),
+            wallMat);
+    }
+
+    private static Material SampleMaterial(Transform root, params string[] prefixes)
+    {
+        for (int i = 0; i < root.childCount; i++)
+        {
+            Transform child = root.GetChild(i);
+            for (int p = 0; p < prefixes.Length; p++)
+            {
+                if (child.name.StartsWith(prefixes[p]))
+                {
+                    MeshRenderer renderer = child.GetComponent<MeshRenderer>();
+                    if (renderer != null && renderer.sharedMaterial != null)
+                    {
+                        return renderer.sharedMaterial;
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
     private void RemoveGeneratedChildren(Transform root)
     {
         for (int i = root.childCount - 1; i >= 0; i--)
@@ -543,6 +1132,8 @@ public class RoomPresetBuilderWindow : EditorWindow
             || childName == "trg_hub_zone"
             || childName.StartsWith("floor_")
             || childName.StartsWith("roof_")
+            || childName.StartsWith("wall_h_")
+            || childName.StartsWith("wall_v_")
             || childName.StartsWith("wall_solid_")
             || childName.StartsWith("wall_seg_")
             || childName.StartsWith("wall_plug_")
@@ -562,71 +1153,13 @@ public class RoomPresetBuilderWindow : EditorWindow
         return false;
     }
 
-    private RoomConnector BuildDoorSide(Transform parent, Vector3 cellCenter, Vector2Int localCell, int side)
-    {
-        float halfCell = _cellSize * 0.5f;
-        Vector3 dir = SideToVector(side);
-        Quaternion rot = Quaternion.Euler(0f, side * 90f, 0f);
-        Vector3 right = rot * Vector3.right;
-        Vector3 wallBasePos = cellCenter + (dir * (halfCell - (_wallThickness * 0.5f))) + new Vector3(0f, _wallHeight * 0.5f, 0f);
-
-        GameObject plug = null;
-        if (_createOuterWalls)
-        {
-            float segmentWidth = (_cellSize - _doorWidth) * 0.5f;
-            float segmentOffset = (_doorWidth * 0.5f) + (segmentWidth * 0.5f);
-
-            for (int s = -1; s <= 1; s += 2)
-            {
-                CreateBox(
-                    parent,
-                    $"wall_seg_{localCell.x}_{localCell.y}_{side}_{s}",
-                    wallBasePos + (right * segmentOffset * s),
-                    rot,
-                    new Vector3(segmentWidth, _wallHeight, _wallThickness));
-            }
-
-            plug = CreateBox(
-                parent,
-                $"wall_plug_{localCell.x}_{localCell.y}_{side}",
-                wallBasePos,
-                rot,
-                new Vector3(_doorWidth, _wallHeight, _wallThickness));
-            plug.SetActive(false);
-        }
-
-        GameObject connObj = new GameObject($"connector_{localCell.x}_{localCell.y}_{side}");
-        connObj.transform.SetParent(parent, false);
-        connObj.transform.localPosition = cellCenter + (dir * halfCell);
-        connObj.transform.localRotation = rot;
-
-        RoomConnector connector = connObj.AddComponent<RoomConnector>();
-        if (plug != null)
-        {
-            SerializedObject connSo = new SerializedObject(connector);
-            connSo.FindProperty("_wallPlug").objectReferenceValue = plug;
-            connSo.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        return connector;
-    }
-
-    private void BuildSolidSide(Transform parent, Vector3 cellCenter, Vector2Int localCell, int side)
-    {
-        float halfCell = _cellSize * 0.5f;
-        Vector3 dir = SideToVector(side);
-        Quaternion rot = Quaternion.Euler(0f, side * 90f, 0f);
-        Vector3 pos = cellCenter + (dir * (halfCell - (_wallThickness * 0.5f))) + new Vector3(0f, _wallHeight * 0.5f, 0f);
-
-        CreateBox(
-            parent,
-            $"wall_solid_{localCell.x}_{localCell.y}_{side}",
-            pos,
-            rot,
-            new Vector3(_cellSize, _wallHeight, _wallThickness));
-    }
-
-    private GameObject CreateBox(Transform parent, string objectName, Vector3 localPos, Quaternion localRot, Vector3 scale)
+    private static GameObject CreateBox(
+        Transform parent,
+        string objectName,
+        Vector3 localPos,
+        Quaternion localRot,
+        Vector3 scale,
+        Material material)
     {
         GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
         box.name = objectName;
@@ -634,6 +1167,15 @@ public class RoomPresetBuilderWindow : EditorWindow
         box.transform.localPosition = localPos;
         box.transform.localRotation = localRot;
         box.transform.localScale = scale;
+        if (material != null)
+        {
+            MeshRenderer renderer = box.GetComponent<MeshRenderer>();
+            if (renderer != null)
+            {
+                renderer.sharedMaterial = material;
+            }
+        }
+
         return box;
     }
 
@@ -989,6 +1531,11 @@ public class RoomPresetBuilderWindow : EditorWindow
     }
 
     private Vector3 SideToVector(int side)
+    {
+        return SideToVectorStatic(side);
+    }
+
+    private static Vector3 SideToVectorStatic(int side)
     {
         if (side == 0)
         {

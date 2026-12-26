@@ -12,15 +12,23 @@ namespace CoopGame.Editor.Core
             "^[a-z0-9]+(_[a-z0-9]+)*$",
             RegexOptions.Compiled);
 
-        private static readonly Regex CamelBoundaryRegex1 = new Regex(
-            "([a-z])([A-Z0-9])",
+        private static readonly Regex StrictSnakeCaseWithDotCopyRegex = new Regex(
+            @"^[a-z0-9]+(_[a-z0-9]+)*(\.[1-9]\d*)?$",
             RegexOptions.Compiled);
 
-        private static readonly Regex CamelBoundaryRegex2 = new Regex(
+        private static readonly Regex CamelBoundaryLowerToUpperRegex = new Regex(
+            "([a-z])([A-Z])",
+            RegexOptions.Compiled);
+
+        private static readonly Regex CamelBoundaryAcronymToWordRegex = new Regex(
             "([A-Z]+)([A-Z][a-z])",
             RegexOptions.Compiled);
 
-        private static readonly Regex DigitLetterBoundaryRegex = new Regex(
+        private static readonly Regex LetterToDigitBoundaryRegex = new Regex(
+            "([a-zA-Z])([0-9])",
+            RegexOptions.Compiled);
+
+        private static readonly Regex DigitToLetterBoundaryRegex = new Regex(
             "([0-9])([a-zA-Z])",
             RegexOptions.Compiled);
 
@@ -35,6 +43,26 @@ namespace CoopGame.Editor.Core
         private static readonly Regex TrailingUnderscoreNumberRegex = new Regex(
             @"^(?<base>.+?)(?<suffix>_(?<num>\d+))\s*$",
             RegexOptions.Compiled);
+
+        private static readonly Regex VersionBaseEndingRegex = new Regex(
+            @"(?:^|[_\-\s])v?\d+$",
+            RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+        private static readonly HashSet<string> CompactAlphaDigitPrefixes = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "lod",
+            "uv",
+            "mp",
+            "ps"
+        };
+
+        private static readonly HashSet<string> CompactDigitAlphaSuffixes = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "d",
+            "k",
+            "bit",
+            "fps"
+        };
 
         private static readonly Dictionary<char, string> CyrillicTranslitMap = new Dictionary<char, string>
         {
@@ -52,9 +80,21 @@ namespace CoopGame.Editor.Core
             return !string.IsNullOrEmpty(value) && StrictSnakeCaseRegex.IsMatch(value);
         }
 
-        public static void CollectSnakeCaseIssues(string value, List<string> issues)
+        public static bool IsStrictSnakeCaseAllowingDotCopy(string value)
         {
-            if (IsStrictSnakeCase(value))
+            return !string.IsNullOrEmpty(value) && StrictSnakeCaseWithDotCopyRegex.IsMatch(value);
+        }
+
+        public static void CollectSnakeCaseIssues(string value, List<string> issues, bool allowDotCopySuffix = false)
+        {
+            if (allowDotCopySuffix)
+            {
+                if (IsStrictSnakeCaseAllowingDotCopy(value))
+                {
+                    return;
+                }
+            }
+            else if (IsStrictSnakeCase(value))
             {
                 return;
             }
@@ -69,7 +109,11 @@ namespace CoopGame.Editor.Core
                 issues.Add("пробелы");
             }
 
-            if (value.Contains("-") || value.Contains(".") || value.Contains("(") || value.Contains(")"))
+            string checkedForPunctuation = allowDotCopySuffix ? StripValidDotCopyForIssueCheck(value) : value;
+            if (checkedForPunctuation.Contains("-") ||
+                checkedForPunctuation.Contains(".") ||
+                checkedForPunctuation.Contains("(") ||
+                checkedForPunctuation.Contains(")"))
             {
                 issues.Add("дефисы, точки или скобки");
             }
@@ -111,9 +155,24 @@ namespace CoopGame.Editor.Core
             }
 
             Match match = TrailingDotNumberRegex.Match(rawName);
+            if (match.Success)
+            {
+                string candidateBase = match.Groups["base"].Value;
+                bool looksLikeDecimalVersion = VersionBaseEndingRegex.IsMatch(candidateBase);
+                bool isZeroDotSuffix = int.TryParse(match.Groups["num"].Value, out int dotNumber) && dotNumber <= 0;
+                if (looksLikeDecimalVersion || isZeroDotSuffix)
+                {
+                    match = Match.Empty;
+                }
+            }
+
             if (!match.Success)
             {
                 match = TrailingParenNumberRegex.Match(rawName);
+                if (match.Success && int.TryParse(match.Groups["num"].Value, out int parenNumber) && parenNumber <= 0)
+                {
+                    match = Match.Empty;
+                }
             }
 
             if (!match.Success && includeUnderscoreSuffix)
@@ -135,6 +194,55 @@ namespace CoopGame.Editor.Core
             return match.Groups["base"].Value.TrimEnd();
         }
 
+        public static bool TryMatchAssetInstanceCopyName(
+            string instanceName,
+            string assetBaseName,
+            out int copyIndex,
+            out string rawSuffix)
+        {
+            copyIndex = 0;
+            rawSuffix = string.Empty;
+
+            if (string.IsNullOrEmpty(instanceName) || string.IsNullOrEmpty(assetBaseName))
+            {
+                return false;
+            }
+
+            if (string.Equals(instanceName, assetBaseName, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            if (!instanceName.StartsWith(assetBaseName, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            string remainder = instanceName.Substring(assetBaseName.Length);
+            if (remainder.StartsWith(".", StringComparison.Ordinal))
+            {
+                string numberPart = remainder.Substring(1).Trim();
+                if (int.TryParse(numberPart, out int dotCopy) && dotCopy > 0)
+                {
+                    copyIndex = dotCopy;
+                    rawSuffix = remainder;
+                    return true;
+                }
+            }
+
+            Match parenMatch = Regex.Match(remainder, @"^\s*\((?<num>\d+)\)\s*$");
+            if (parenMatch.Success &&
+                int.TryParse(parenMatch.Groups["num"].Value, out int parenCopy) &&
+                parenCopy > 0)
+            {
+                copyIndex = parenCopy;
+                rawSuffix = remainder;
+                return true;
+            }
+
+            return false;
+        }
+
         public static string FormatDotCopyName(string baseName, int copyNumber)
         {
             if (string.IsNullOrEmpty(baseName))
@@ -142,62 +250,70 @@ namespace CoopGame.Editor.Core
                 return string.Empty;
             }
 
-            return copyNumber > 0 ? $"{baseName}.{copyNumber}" : baseName;
+            if (copyNumber > 0)
+            {
+                return $"{baseName}.{copyNumber}";
+            }
+
+            return baseName;
         }
 
         public static List<string> TokenizeToSnakeParts(string input)
         {
-            var result = new List<string>();
+            List<string> result = new List<string>();
             if (string.IsNullOrWhiteSpace(input))
             {
                 return result;
             }
 
-            var sb = new StringBuilder(input.Length * 2);
-            for (int i = 0; i < input.Length; i++)
+            StringBuilder stringBuilder = new StringBuilder(input.Length * 2);
+            for (int charIndex = 0; charIndex < input.Length; charIndex++)
             {
-                char c = input[i];
-                char lower = char.ToLowerInvariant(c);
+                char currentChar = input[charIndex];
+                char lowerChar = char.ToLowerInvariant(currentChar);
 
-                if (CyrillicTranslitMap.TryGetValue(lower, out string translit))
+                if (CyrillicTranslitMap.TryGetValue(lowerChar, out string transliterated))
                 {
-                    if (char.IsUpper(c) && translit.Length > 0)
+                    if (char.IsUpper(currentChar) && transliterated.Length > 0)
                     {
-                        sb.Append(char.ToUpperInvariant(translit[0]));
-                        if (translit.Length > 1)
+                        stringBuilder.Append(char.ToUpperInvariant(transliterated[0]));
+                        if (transliterated.Length > 1)
                         {
-                            sb.Append(translit.Substring(1));
+                            stringBuilder.Append(transliterated.Substring(1));
                         }
                     }
                     else
                     {
-                        sb.Append(translit);
+                        stringBuilder.Append(transliterated);
                     }
                 }
-                else if (c <= 127 && char.IsLetterOrDigit(c))
+                else if (currentChar <= 127 && char.IsLetterOrDigit(currentChar))
                 {
-                    sb.Append(c);
+                    stringBuilder.Append(currentChar);
                 }
                 else
                 {
-                    sb.Append(' ');
+                    stringBuilder.Append(' ');
                 }
             }
 
-            string normalized = CamelBoundaryRegex1.Replace(sb.ToString(), "$1 $2");
-            normalized = CamelBoundaryRegex2.Replace(normalized, "$1 $2");
-            normalized = DigitLetterBoundaryRegex.Replace(normalized, "$1 $2");
+            string normalized = CamelBoundaryLowerToUpperRegex.Replace(stringBuilder.ToString(), "$1 $2");
+            normalized = CamelBoundaryAcronymToWordRegex.Replace(normalized, "$1 $2");
+            normalized = LetterToDigitBoundaryRegex.Replace(normalized, "$1 $2");
+            normalized = DigitToLetterBoundaryRegex.Replace(normalized, "$1 $2");
 
             string[] rawParts = normalized.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            for (int i = 0; i < rawParts.Length; i++)
+            List<string> loweredParts = new List<string>(rawParts.Length);
+            for (int index = 0; index < rawParts.Length; index++)
             {
-                string part = rawParts[i].ToLowerInvariant();
+                string part = rawParts[index].ToLowerInvariant();
                 if (!string.IsNullOrEmpty(part))
                 {
-                    result.Add(part);
+                    loweredParts.Add(part);
                 }
             }
 
+            MergeCompactTechnicalTokens(loweredParts, result);
             return result;
         }
 
@@ -208,11 +324,11 @@ namespace CoopGame.Editor.Core
                 return;
             }
 
-            int lastIdx = tokens.Count - 1;
-            if (int.TryParse(tokens[lastIdx], out int trailingNum) &&
-                tokens[lastIdx].Length == 1)
+            int lastIndex = tokens.Count - 1;
+            if (int.TryParse(tokens[lastIndex], out int trailingNumber) &&
+                tokens[lastIndex].Length == 1)
             {
-                tokens[lastIdx] = trailingNum.ToString("D2");
+                tokens[lastIndex] = trailingNumber.ToString("D2");
             }
         }
 
@@ -235,30 +351,100 @@ namespace CoopGame.Editor.Core
             }
 
             string[] segments = normalized.Split('/');
-            string current = segments[0];
-            for (int i = 1; i < segments.Length; i++)
+            string currentPath = segments[0];
+            for (int segmentIndex = 1; segmentIndex < segments.Length; segmentIndex++)
             {
-                string next = $"{current}/{segments[i]}";
-                if (!AssetDatabase.IsValidFolder(next))
+                string nextPath = $"{currentPath}/{segments[segmentIndex]}";
+                if (!AssetDatabase.IsValidFolder(nextPath))
                 {
-                    string guid = AssetDatabase.CreateFolder(current, segments[i]);
-                    if (string.IsNullOrEmpty(guid))
+                    string createdGuid = AssetDatabase.CreateFolder(currentPath, segments[segmentIndex]);
+                    if (string.IsNullOrEmpty(createdGuid))
                     {
                         return false;
                     }
                 }
 
-                current = next;
+                currentPath = nextPath;
             }
 
             return AssetDatabase.IsValidFolder(normalized);
         }
 
+        private static void MergeCompactTechnicalTokens(List<string> sourceTokens, List<string> mergedTokens)
+        {
+            int index = 0;
+            while (index < sourceTokens.Count)
+            {
+                string currentToken = sourceTokens[index];
+                if (index + 1 < sourceTokens.Count)
+                {
+                    string nextToken = sourceTokens[index + 1];
+
+                    // Merge "lod" + "0" -> "lod0", "uv" + "2" -> "uv2", "mp" + "3" -> "mp3"
+                    if (CompactAlphaDigitPrefixes.Contains(currentToken) &&
+                        IsSingleOrDoubleDigit(nextToken) &&
+                        nextToken.Length == 1)
+                    {
+                        mergedTokens.Add(currentToken + nextToken);
+                        index += 2;
+                        continue;
+                    }
+
+                    // Merge "2" + "d" -> "2d", "3" + "d" -> "3d", "4" + "k" -> "4k"
+                    if (IsAllDigits(currentToken) &&
+                        currentToken.Length <= 2 &&
+                        CompactDigitAlphaSuffixes.Contains(nextToken))
+                    {
+                        mergedTokens.Add(currentToken + nextToken);
+                        index += 2;
+                        continue;
+                    }
+                }
+
+                mergedTokens.Add(currentToken);
+                index++;
+            }
+        }
+
+        private static string StripValidDotCopyForIssueCheck(string value)
+        {
+            Match match = Regex.Match(value, @"^(?<stem>.+)\.[1-9]\d*$");
+            if (match.Success)
+            {
+                return match.Groups["stem"].Value;
+            }
+
+            return value;
+        }
+
+        private static bool IsSingleOrDoubleDigit(string token)
+        {
+            return !string.IsNullOrEmpty(token) && token.Length <= 2 && IsAllDigits(token);
+        }
+
+        private static bool IsAllDigits(string token)
+        {
+            if (string.IsNullOrEmpty(token))
+            {
+                return false;
+            }
+
+            for (int index = 0; index < token.Length; index++)
+            {
+                if (!char.IsDigit(token[index]))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         private static bool HasUppercase(string value)
         {
-            for (int i = 0; i < value.Length; i++)
+            for (int index = 0; index < value.Length; index++)
             {
-                if (char.IsUpper(value[i]))
+                if (char.IsUpper(value[index]))
                 {
                     return true;
                 }
@@ -269,9 +455,9 @@ namespace CoopGame.Editor.Core
 
         private static bool HasNonAscii(string value)
         {
-            for (int i = 0; i < value.Length; i++)
+            for (int index = 0; index < value.Length; index++)
             {
-                if (value[i] > 127)
+                if (value[index] > 127)
                 {
                     return true;
                 }
